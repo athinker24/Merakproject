@@ -1,6 +1,6 @@
 # Dünyam tektonik hikâyesi (yeni sürüm)
 
-Bu belge kendi başına okunur; atlasın tektonik katmanını (tektonik/OZET.md, TEKTONIK.md, levhalar.py) eski hikâyeden bu hikâyeye geçirmek için hazırlandı. Kaynak: Merakproject deposu, tarih/olaylar.py (tek kaynak). Arazi: sahibin Merak ana haritası (dunyam_ana_16k.png). Koordinatlar o görüntünün pikselidir (16000 × 7719, x sağa, y aşağı); atlas kendi enlem ve boylamına kendi kaydıyla çevirir.
+Bu belge kendi başına okunur; atlasın tektonik katmanını (tektonik/OZET.md, TEKTONIK.md, levhalar.py) eski hikâyeden bu hikâyeye geçirmek için hazırlandı. Kaynak: Merakproject deposu, tarih/olaylar.py (tek kaynak). Arazi: sahibin son Merak haritası (kıyıları gerçek karşılıklarına göre düzeltilmiş sürüm, 16000 × 7719). Levha dosyalarındaki koordinatlar o görüntünün pikselidir (x sağa, y aşağı). Yer adlarının enlem ve boylamı atlasın kaydıyla verildi: kıta 60,0°K ile 7,1°G arasında.
 
 ## Eski hikâyeden farkı
 
@@ -9,6 +9,37 @@ Eski atlas hikâyesindeki adlar ve olaylar (Duvar, Alt Kıta, İber, Ege, Yarım
 ## Parçalar
 
 1 kuzeybatı (Ulu Dağlar, Ak Kalkan, Mavi Dağlar); 2 kuzey (Çanak Sıraları, Uzak Sıra, Tuzak Çanağı, Kaynak Sırası, Boz Kalkan); şerit: 2'nin güney kuşağı (Mor Sıradağları); 3 doğu dil (Kızıl Basamaklar, Doğu Yay Dağları); 4 güneybatı (Köprü Dağları, Köz Yaylası, Köz Masifleri, Sarı Sıradağları); 5 Sarı'nın doğu şeridi (Sarı Ön Havzası); 6 iç denizdeki ada; 7 Uzun Yarımada.
+
+## Yer adları (atlas enlem ve boylamı)
+
+Konumlar etiketli haritadaki ad yerleridir; sıradağlar için yaklaşık orta noktası, deniz yapıları için en derin oluğun üstü.
+
+| ad | enlem | boylam | hikâyedeki karşılığı |
+|---|---|---|---|
+| ULU DAĞLAR | 45.6° | -38.8° | 1'in batı kenarında 1100 MYÖ çarpışma kuşağı |
+| Ak Kalkan | 46.8° | -30.9° |  |
+| MAVİ DAĞLAR | 45.3° | -11.8° | 1 ile 2'nin 430 MYÖ çarpışma dikişi |
+| UZAK SIRA | 44.7° | 26.4° | eski dikişler boyunca yeniden yükselme |
+| Boz Kalkan | 57.9° | 20.0° |  |
+| Tuzak Çanağı | 42.5° | 14.2° | kıvrılmamış sert blok; bozkır |
+| ÇANAK SIRALARI | 49.8° | 7.6° | Mor çarpışmasının uzak etkisi |
+| KAYNAK SIRASI | 43.9° | -2.8° | 2 milyar yıllık dikiş; 30 MYÖ yeniden sıkışma, 12 MYÖ Kaynak eşiği |
+| MOR SIRADAĞLARI | 35.3° | 15.9° | 3'ün 2'ye çarpması, 50 MYÖ'den beri |
+| Kızıl Basamaklar | 19.8° | 7.5° |  |
+| DOĞU YAY DAĞLARI | 16.6° | 21.2° | Doğu dalmasının volkan yayı, 60 MYÖ'den beri |
+| Köz Yaylası | 16.4° | -35.0° |  |
+| Köz Masifleri | 5.2° | -31.0° |  |
+| SARI SIRADAĞLARI | 8.6° | -12.3° | 5'in 4'e çarpması, 8 MYÖ'den beri |
+| Sarı Ön Havzası | 7.3° | -8.0° |  |
+| Uzun Yarımada Sırtı | 8.3° | -0.7° |  |
+| KÖPRÜ DAĞLARI | 24.4° | -39.8° | 1 ile 4 arası kara köprüsünün sıkışması, 130 ile 55 MYÖ |
+| Köprü Kıstağı | 25.4° | -28.1° | 3 MYÖ kapanan boğaz (Panama benzeri) |
+| Batı Körfezi | 22.7° | -32.8° | Kıstağın batısında okyanusa açık körfez |
+| Ada Hendeği | 16.7° | -6.2° | doğu iç deniz tabanı 6'nın altına dalıyor, 25 MYÖ'den beri |
+| Doğu Havzası | 31.1° | -4.5° | eski Mor Okyanusu kalıntısı, Doğu Havza Levhası |
+| Doğu Hendeği | 26.9° | 33.5° | Doğu Okyanusu 3'ün altına dalıyor; güneyi tortuyla dolu |
+| Güneydoğu Kanalı | 9.1° | 2.8° | 22 MYÖ'den beri açılan yarık |
+| İÇ DENİZ | 29.3° | -5.1° |  |
 
 ## Dönemler ve olaylar
 
@@ -131,7 +162,7 @@ Süper kıta batıdan ve güneyden yarıldı. 190 milyon yıl önce 1 ile 4'ün 
 
 ### Mor çarpışması (50 ile 25 milyon yıl önce)
 
-3, 2'ye (İnce Şerit'in güney kenarına) önce doğu ucundan, yaklaşık 50 milyon yıl önce çarptı. Çarpışma batıya doğru ilerledi ve 35 milyon yıl önce batı ucuna ulaştı. 3 saat yönünün tersine yavaşça dönerek geldiği için doğu ucu hep daha hızlı sıkıştı. 3'ün kuzey kenarı 2'nin altına daldı ve yaklaşık 1000 km genişliğinde ince ve sıcak bir kıta kenarı bu dalmada kayboldu. İnce olduğu için dalmaya direnmedi ve kabuk az kalınlaştı: çarpışma dar bir Mor Sıradağları kuşağı (bugün en yüksek doruklar 6 km dolayı) ve arkasında 1 km dolayında alçak bir yayla (Şerit Yaylası) yükseltti; Kafkas ölçeğinde, Himalaya ölçeğinde değil. Sıkışmanın küçük bir kısmı kuzeye iletildi ve Uzak Sıra eski dikişler boyunca yeniden yükseldi. Batı ucu yavaş kapandığı için orada kapanmamış bir deniz kolu kaldı: bugünkü üçgen koy. Yeni Mor Okyanusu'nun 3'ün batısında kalan parçası kuşatıldı; doğu iç denizin tabanı bu eski okyanusun kalıntısıdır.
+3, 2'ye (İnce Şerit'in güney kenarına) önce doğu ucundan, yaklaşık 50 milyon yıl önce çarptı. Çarpışma batıya doğru ilerledi ve 35 milyon yıl önce batı ucuna ulaştı. 3 saat yönünün tersine yavaşça dönerek geldiği için doğu ucu hep daha hızlı sıkıştı. 3'ün kuzey kenarı 2'nin altına daldı ve yaklaşık 1000 km genişliğinde ince ve sıcak bir kıta kenarı bu dalmada kayboldu. İnce olduğu için dalmaya direnmedi ve kabuk az kalınlaştı: çarpışma dar bir Mor Sıradağları kuşağı (bugün en yüksek doruk 6,4 km, sırt boyunca çoğunlukla 4 ile 5 km) ve arkasında 1 km dolayında alçak bir yayla (Şerit Yaylası) yükseltti; Kafkas ölçeğinde, Himalaya ölçeğinde değil. Sıkışmanın küçük bir kısmı kuzeye iletildi ve Uzak Sıra eski dikişler boyunca yeniden yükseldi. Batı ucu yavaş kapandığı için orada kapanmamış bir deniz kolu kaldı: bugünkü üçgen koy. Yeni Mor Okyanusu'nun 3'ün batısında kalan parçası kuşatıldı; doğu iç denizin tabanı bu eski okyanusun kalıntısıdır: bugünkü Doğu Havzası (en derin yaklaşık 3,4 km).
 
 - **50 MYÖ, Doğu ucunda ilk temas:** 3'ün kuzeydoğu köşesi İnce Şerit'e değer.
 - **45 MYÖ, Doğu kıvrımı:** 3'ün doğu köşesi 2'yi iterken Mor kuşağının doğu ucu kuzeydoğuya bükülür; sıra orada daralarak söner, arkasında geniş yayla oluşmaz.
@@ -150,21 +181,23 @@ Süper kıta batıdan ve güneyden yarıldı. 190 milyon yıl önce 1 ile 4'ün 
 
 Doğu iç denizin okyanus tabanı 6'nın altına dalmaya başladı ve dalan levha güneye doğru geri çekildi. Üstteki 6 gerildi; parmak biçimli yarımadaları ve aralarındaki körfezler bu gerilmenin yükselmiş bloklar ile çöküntüler halindeki izidir. 6, 4'ten koparak güneye kaydı ve güney açığında küçük volkan adaları yükseldi. Aynı dönemde 4'ün doğu kenarının altına dalan levhanın çekişi 5'i batıya sürükledi: 5, 22 milyon yıl önce 3'ten koptu ve arkasında güneydoğu kanalı yarık olarak açıldı. Kanalın kuzeyinde 8 milyon yıldan beri okyanus kabuğu oluşuyor. 5 dönerek ilerlediği için güney ucu önce, yaklaşık 8 milyon yıl önce 4'e çarptı; Sarı Sıradağları en yüksek güney orta kesimdedir ve kuzeye doğru alçalır. 5'in güney ucu kanal fayı boyunca kesildi ve kuzeybatıya sürüklenen 7 oldu. 7, 5'e sıkışarak bastırdığı için dar ve dik bir dağ sırtı taşır; kuzeyindeki dar girinti ilerlemeden kalmış bir yarık koludur.
 
-- **25 MYÖ, Ada Hendeği:** Doğu iç deniz tabanı 6'nın altına kuzeye dalar; geri çekilme başlar.
+- **25 MYÖ, Ada Hendeği:** Doğu iç deniz tabanı 6'nın altına kuzeye dalar; geri çekilme başlar. Hendek bugün 6'nın güneydoğusunda, 5'in kuzey kıyısı açığında yaklaşık 6,5 km derinlikte.
 - **22 MYÖ, 5 kopar:** 5, 3'ten ayrılır; güneydoğu kanalı yarığı açılır.
 - **20 MYÖ, Kanal Fayı ve 7:** 5'in güney ucu kesilir, 7 kuzeybatıya kaymaya başlar.
 - **18 MYÖ, 6, 4'ten kopar:** Ada bloğu güneye çekilirken 4'ten ayrılır; parmak biçimli horst ve graben dizisi.
 - **15 MYÖ, Güney kubbesi:** Ekvator kuşağındaki kara (4'ün ve 3'ün güneyi, 5, 7) geniş bir manto kabarmasının üstünde yaklaşık 500 m yükselir; kıyılar basamaklı kalır, içeri yayla olur (Afrika ve Brezilya yaylaları benzeri).
 - **14 MYÖ, Sarı yayı:** 4'ün doğu kenarında volkanlar (5'in önündeki okyanus kabuğu dalar).
+- **12 MYÖ, Kaynak eşiği:** Mor çarpışmasının batıya iletilen sıkışması Kaynak Sırası'nın güney ucunu iç deniz kıyısı boyunca yaklaşık 1 km'lik bir eşik olarak kaldırır. Eşik iç denizin nemini Tuzak Çanağı'ndan keser; çanağın batısı bozkırlaşır.
 - **12 MYÖ, Ada Bloğu bağımsızlaşır:** 6 kendi hareketi olan bir mikro levha olur.
 - **10 MYÖ, Ada yayı volkanları:** 6'nın güney açığında volkan adaları.
 - **9 MYÖ, Güney omzu kalkar:** Güneydoğu Kanalı açılırken 3'ün güney yarımadasının batı kenarı yükselir: kanala bakan dik basamak, kuzeydoğuya eğik yayla (Kızıldeniz kıyısındaki Asir ve Yemen dağları benzeri).
 - **8 MYÖ, Sarı çarpışması:** 5'in güney ucu 4'e çarpar; çarpışma kuzeye ilerler.
 - **8 MYÖ, Kanalda okyanus kabuğu:** Güneydoğu kanalının kuzeyinde deniz tabanı yayılması.
+- **6 MYÖ, Doğu Hendeği dolar:** Doğu Yay Dağları'ndan inen tortu, 3'ün doğu kıyısı önündeki hendeği güneyde doldurur; dalma sürer ama açık oluk yalnız 3'ün kuzeydoğu açığında kalır (bugün en derin yaklaşık 6,5 km). Barbados ve Makran gibi tortuyla örtülü dalma.
 - **6 MYÖ, Uzun Yarımada sırtı yükselir:** 7'nin 5'e bastırmasıyla dar sırt.
 - **5 MYÖ, Sarı Sıradağları hızla yükselir:** Genç, dik, hızla aşınan dağlar; Tayvan benzeri.
-- **4 MYÖ, Mor Sıradağları bugünkü yüksekliğinde:** En yüksek doruklar 6 km dolayı; arkadaki yayla ortalama 1 km.
-- **3 MYÖ, Köprü Kıstağı kapanır:** 1 ile 4 arasındaki boğaz, Köprü Dağları'nın doğusunda dar bir kara şeridiyle kapanır (Panama benzeri): Sarı çarpışmasının 4'ü kuzeye sıkıştırması ve makas yarığının en dar yerinde biriken tortu. İç denizin batı okyanusuna bağlantısı kesilir; Batı Körfezi okyanusun bir körfezi olarak kalır, iç deniz yalnız güneydoğu kanalıyla açık denize bağlanır. 1 ile 4 arasında kara canlıları geçişi başlar.
+- **4 MYÖ, Mor Sıradağları bugünkü yüksekliğinde:** En yüksek doruk 6,4 km, sırt çoğunlukla 4 ile 5 km; arkadaki yayla ortalama 1 km.
+- **3 MYÖ, Köprü Kıstağı kapanır:** 1 ile 4 arasındaki boğaz, Köprü Dağları'nın doğusunda, Batı Körfezi'nin doğu ağzında 1'in güney kıyısını 4'ün kuzey kıyısına bağlayan dar bir kara şeridiyle kapanır (Panama benzeri): Sarı çarpışmasının 4'ü kuzeye sıkıştırması ve makas yarığının en dar yerinde biriken tortu. İç denizin batı okyanusuna bağlantısı kesilir; Batı Körfezi okyanusun bir körfezi olarak kalır, iç deniz yalnız güneydoğu kanalıyla açık denize bağlanır. 1 ile 4 arasında kara canlıları geçişi başlar.
 - **3 MYÖ, Kanal çekme havzaları:** Kanal fayı boyunca derin, dik kenarlı havzalar.
 
 ### Buzul çağları ve bugün (2.6 ile 0 milyon yıl önce)
@@ -186,13 +219,13 @@ Kuzey Levhası sabit; yön pusula açısı; hız cm/yıl. Tohum: levhanın için
 
 | kimlik | levha | kapsam | yön | hız | doğu, kuzey | tohum |
 |---|---|---|---|---|---|---|
-| 1 | Kuzey Levhası | 1, 2 (şerit dahil), 4; Köprü Kıstağı; iç denizin batısı; kuzey, batı ve güney sahanlıkları | sabit | 0.0 | [0.0, 0.0] | [7270, 2438] |
-| 2 | Doğu Dil Levhası | 3 ve doğu kıyısının önü, Doğu Hendeği'ne kadar | 0° | 1.8 | [np.float64(0.0), np.float64(1.8)] | [8556, 3328] |
+| 1 | Kuzey Levhası | 1, 2 (şerit dahil), 4; Köprü Kıstağı; iç denizin batısı; kuzey, batı ve güney sahanlıkları | sabit | 0.0 | [0.0, 0.0] | [7272, 2438] |
+| 2 | Doğu Dil Levhası | 3 ve doğu kıyısının önü, Doğu Hendeği'ne kadar | 0° | 1.8 | [np.float64(0.0), np.float64(1.8)] | [8554, 3328] |
 | 3 | Orta Blok | 5 (Sarı Sıradağları'nın doğu şeridi, Sarı Ön Havzası) | 270° | 2.8 | [np.float64(-2.8), np.float64(-0.0)] | [7816, 3846] |
-| 4 | Uzun Yarımada Bloğu | 7 (Uzun Yarımada) | 315° | 4.6 | [np.float64(-3.25), np.float64(3.25)] | [8126, 3754] |
-| 5 | Ada Bloğu | 6 (iç denizdeki ada) | 180° | 0.7 | [np.float64(0.0), np.float64(-0.7)] | [7626, 2910] |
+| 4 | Uzun Yarımada Bloğu | 7 (Uzun Yarımada) | 315° | 4.6 | [np.float64(-3.25), np.float64(3.25)] | [8130, 3760] |
+| 5 | Ada Bloğu | 6 (iç denizdeki ada) | 180° | 0.7 | [np.float64(0.0), np.float64(-0.7)] | [7628, 2910] |
 | 6 | Doğu Havza Levhası | iç denizin doğusu ve güneyi (eski Mor Okyanusu kalıntısı) | 315° | 0.8 | [np.float64(-0.57), np.float64(0.57)] | [7960, 3018] |
-| 7 | Doğu Okyanusu Levhası | Doğu Hendeği'nin dışındaki okyanus | 270° | 6.5 | [np.float64(-6.5), np.float64(-0.0)] | [12548, 4034] |
+| 7 | Doğu Okyanusu Levhası | Doğu Hendeği'nin dışındaki okyanus | 270° | 6.5 | [np.float64(-6.5), np.float64(-0.0)] | [12548, 4036] |
 | 8 | Batı Okyanusu Levhası | batıda, uzak sırtın ötesi | 270° | 2.4 | [np.float64(-2.4), np.float64(-0.0)] | [3078, 2920] |
 | 9 | Kutup Levhası | kuzeyde, uzak sırtın ötesi | 0° | 0.6 | [np.float64(0.0), np.float64(0.6)] | [4800, 758] |
 | 10 | Güney Okyanusu Levhası | güneyde, uzak sırtın ötesi | 180° | 1.5 | [np.float64(0.0), np.float64(-1.5)] | [4380, 6018] |
@@ -210,22 +243,22 @@ Batı Okyanusu, Kutup ve Güney Okyanusu levhaları (8, 9, 10) yer tutucudur: ha
 | Kuzey Levhası / Kutup Levhası | ayrılma (Divergent) | 6797 | kuzey okyanus sırtı (uzak) |
 | Doğu Okyanusu Levhası / Güney Okyanusu Levhası | yanal (Transform) | 6742 |  |
 | Kuzey Levhası / Batı Okyanusu Levhası | ayrılma (Divergent) | 5533 | batı okyanus sırtı (uzak) |
-| Kuzey Levhası / Doğu Okyanusu Levhası | yanal (Transform) | 5190 | 2'nin doğu açığı |
+| Kuzey Levhası / Doğu Okyanusu Levhası | yanal (Transform) | 5427 | 2'nin doğu açığı |
 | Doğu Dil Levhası / Doğu Okyanusu Levhası | dalma (Subduction) | 3389 | Doğu Hendeği: Doğu Okyanusu 3'ün altına dalıyor; Doğu Yay Dağları |
-| Kuzey Levhası / Ada Bloğu | ayrılma (Divergent) | 3314 | adanın kuzey ve batısı: yay ardı gerilmesi, 6 güneye çekiliyor |
+| Kuzey Levhası / Ada Bloğu | ayrılma (Divergent) | 3353 | adanın kuzey ve batısı: yay ardı gerilmesi, 6 güneye çekiliyor |
 | Kuzey Levhası / Güney Okyanusu Levhası | ayrılma (Divergent) | 3306 | güney okyanus sırtı (uzak) |
-| Doğu Dil Levhası / Uzun Yarımada Bloğu | ayrılma (Divergent) | 3167 | Güneydoğu Kanalı: 22 MYÖ'den beri açılan yarık, kuzeyinde okyanus kabuğu (Kızıldeniz benzeri) |
+| Doğu Dil Levhası / Uzun Yarımada Bloğu | ayrılma (Divergent) | 3033 | Güneydoğu Kanalı: 22 MYÖ'den beri açılan yarık, kuzeyinde okyanus kabuğu (Kızıldeniz benzeri) |
 | Doğu Okyanusu Levhası / Kutup Levhası | yanal (Transform) | 3002 |  |
-| Kuzey Levhası / Doğu Dil Levhası | kıta çarpışması (Continental collision) | 2978 | Mor Sıradağları: 3, 2'nin altına giriyor (Himalaya benzeri, 50 MYÖ'den beri) |
-| Kuzey Levhası / Orta Blok | kıta çarpışması (Continental collision) | 2950 | Sarı Sıradağları: 5, 4'ün altına giriyor (Zagros benzeri, 8 MYÖ'den beri) |
-| Kuzey Levhası / Doğu Havza Levhası | yanal (Transform) | 2871 |  |
-| Doğu Dil Levhası / Doğu Havza Levhası | yanal (Transform) | 2768 |  |
-| Orta Blok / Uzun Yarımada Bloğu | yanal (Transform) | 2753 | Kanal fayı: 7, 5'e göre kuzeybatıya kayıyor (Ölü Deniz fayı benzeri) |
-| Ada Bloğu / Doğu Havza Levhası | dalma (Subduction) | 1548 | Ada Hendeği: doğu iç deniz tabanı 6'nın altına dalıyor |
-| Orta Blok / Doğu Havza Levhası | yanal (Transform) | 1275 |  |
-| Doğu Dil Levhası / Güney Okyanusu Levhası | ayrılma (Divergent) | 1264 |  |
-| Orta Blok / Güney Okyanusu Levhası | ayrılma (Divergent) | 604 |  |
-| Doğu Dil Levhası / Orta Blok | ayrılma (Divergent) | 154 | Güneydoğu Kanalı'nın kuzey ucu |
+| Kuzey Levhası / Orta Blok | kıta çarpışması (Continental collision) | 2966 | Sarı Sıradağları: 5, 4'ün altına giriyor (Zagros benzeri, 8 MYÖ'den beri) |
+| Kuzey Levhası / Doğu Dil Levhası | kıta çarpışması (Continental collision) | 2962 | Mor Sıradağları: 3, 2'nin altına giriyor (Himalaya benzeri, 50 MYÖ'den beri) |
+| Kuzey Levhası / Doğu Havza Levhası | yanal (Transform) | 2776 |  |
+| Doğu Dil Levhası / Doğu Havza Levhası | yanal (Transform) | 2753 |  |
+| Orta Blok / Uzun Yarımada Bloğu | yanal (Transform) | 2662 | Kanal fayı: 7, 5'e göre kuzeybatıya kayıyor (Ölü Deniz fayı benzeri) |
+| Ada Bloğu / Doğu Havza Levhası | dalma (Subduction) | 1627 | Ada Hendeği: doğu iç deniz tabanı 6'nın altına dalıyor |
+| Orta Blok / Doğu Havza Levhası | yanal (Transform) | 1366 |  |
+| Doğu Dil Levhası / Güney Okyanusu Levhası | ayrılma (Divergent) | 1260 |  |
+| Orta Blok / Güney Okyanusu Levhası | ayrılma (Divergent) | 608 |  |
+| Doğu Dil Levhası / Orta Blok | ayrılma (Divergent) | 300 | Güneydoğu Kanalı'nın kuzey ucu |
 
 Atlasın Bird (2003) sınıflandırması türü göreli hızdan hesaplar; yukarıdaki hızlarla hesaplanan tür bu tablodakinden ayrılırsa hız değil tablo esas alınmalı ya da fark not edilmeli.
 

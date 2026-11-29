@@ -67,7 +67,7 @@ LEVHALAR = [
     ("Ada Bloğu", "mikro", "6", "güneye yaklaşık 0,7 cm/yıl; yay ardı gerilmesi"),
     ("Doğu Havza Levhası", "mikro (okyanusal)", "doğu iç denizin tabanı, eski Mor Okyanusu kalıntısı", "kuzeybatıya 0,8 cm/yıl; 6'nın altına dalıyor"),
     ("Kaçış Bloğu", "mikro", "2'nin güneydoğu köşesi", "doğuya yaklaşık 1,2 cm/yıl; Büyük Kaçış Fayı boyunca sol yanal"),
-    ("Doğu Okyanusu Levhası", "büyük (okyanusal)", "doğudaki açık okyanus", "batıya yaklaşık 6,5 cm/yıl; 3'ün doğu kıyısının altına dalıyor"),
+    ("Doğu Okyanusu Levhası", "büyük (okyanusal)", "doğudaki açık okyanus", "batıya yaklaşık 6,5 cm/yıl; 3'ün doğu kıyısının altına dalıyor (açık hendek yalnız kuzeydoğu açığında)"),
     ("Batı Okyanusu Levhası", "büyük (okyanusal)", "batıdaki okyanus", "sırt çerçeve dışında, yılda 2,4 cm açılma; kıyılar edilgen kenar"),
     ("Güney Okyanusu Levhası", "büyük (okyanusal)", "güneydeki okyanus", "sırt çerçeve dışında; 4 ve 5 kıyıları edilgen kenar"),
     ("Kutup Levhası", "küçük (okyanusal)", "kuzey okyanusu", "Kuzey Levhası'ndan yılda 0,6 cm ayrılıyor; sırt çerçeve dışında"),
@@ -250,11 +250,12 @@ DONEMLER = [
             "batıya doğru ilerledi ve 35 milyon yıl önce batı ucuna ulaştı. 3 saat yönünün tersine yavaşça dönerek "
             "geldiği için doğu ucu hep daha hızlı sıkıştı. 3'ün kuzey kenarı 2'nin altına daldı ve yaklaşık 1000 km "
             "genişliğinde ince ve sıcak bir kıta kenarı bu dalmada kayboldu. İnce olduğu için dalmaya direnmedi ve kabuk "
-            "az kalınlaştı: çarpışma dar bir Mor Sıradağları kuşağı (bugün en yüksek doruklar 6 km dolayı) ve "
+            "az kalınlaştı: çarpışma dar bir Mor Sıradağları kuşağı (bugün en yüksek doruk 6,4 km, sırt boyunca çoğunlukla 4 ile 5 km) ve "
             "arkasında 1 km dolayında alçak bir yayla (Şerit Yaylası) yükseltti; Kafkas ölçeğinde, Himalaya ölçeğinde "
             "değil. Sıkışmanın küçük bir kısmı kuzeye iletildi ve Uzak Sıra eski dikişler boyunca yeniden yükseldi. Batı ucu yavaş "
             "kapandığı için orada kapanmamış bir deniz kolu kaldı: bugünkü üçgen koy. Yeni Mor Okyanusu'nun 3'ün batısında "
-            "kalan parçası kuşatıldı; doğu iç denizin tabanı bu eski okyanusun kalıntısıdır."),
+            "kalan parçası kuşatıldı; doğu iç denizin tabanı bu eski okyanusun kalıntısıdır: bugünkü Doğu Havzası (en derin "
+            "yaklaşık 3,4 km)."),
         "olaylar": [
             (45, "Doğu kıvrımı", "3'ün doğu köşesi 2'yi iterken Mor kuşağının doğu ucu kuzeydoğuya bükülür; sıra orada daralarak söner, arkasında geniş yayla oluşmaz."),
             (50, "Doğu ucunda ilk temas", "3'ün kuzeydoğu köşesi İnce Şerit'e değer."),
@@ -282,7 +283,7 @@ DONEMLER = [
             "kanal fayı boyunca kesildi ve kuzeybatıya sürüklenen 7 oldu. 7, 5'e sıkışarak bastırdığı için dar ve "
             "dik bir dağ sırtı taşır; kuzeyindeki dar girinti ilerlemeden kalmış bir yarık koludur."),
         "olaylar": [
-            (25, "Ada Hendeği", "Doğu iç deniz tabanı 6'nın altına kuzeye dalar; geri çekilme başlar."),
+            (25, "Ada Hendeği", "Doğu iç deniz tabanı 6'nın altına kuzeye dalar; geri çekilme başlar. Hendek bugün 6'nın güneydoğusunda, 5'in kuzey kıyısı açığında yaklaşık 6,5 km derinlikte."),
             (22, "5 kopar", "5, 3'ten ayrılır; güneydoğu kanalı yarığı açılır."),
             (20, "Kanal Fayı ve 7", "5'in güney ucu kesilir, 7 kuzeybatıya kaymaya başlar."),
             (18, "6, 4'ten kopar", "Ada bloğu güneye çekilirken 4'ten ayrılır; parmak biçimli horst ve graben dizisi."),
@@ -292,8 +293,13 @@ DONEMLER = [
             (9, "Güney omzu kalkar", "Güneydoğu Kanalı açılırken 3'ün güney yarımadasının batı kenarı yükselir: kanala bakan dik basamak, kuzeydoğuya eğik yayla (Kızıldeniz kıyısındaki Asir ve Yemen dağları benzeri)."),
             (8, "Kanalda okyanus kabuğu", "Güneydoğu kanalının kuzeyinde deniz tabanı yayılması."),
             (5, "Sarı Sıradağları hızla yükselir", "Genç, dik, hızla aşınan dağlar; Tayvan benzeri."),
-            (4, "Mor Sıradağları bugünkü yüksekliğinde", "En yüksek doruklar 6 km dolayı; arkadaki yayla ortalama 1 km."),
-            (3, "Köprü Kıstağı kapanır", "1 ile 4 arasındaki boğaz, Köprü Dağları'nın doğusunda dar bir kara şeridiyle kapanır (Panama benzeri): "
+            (4, "Mor Sıradağları bugünkü yüksekliğinde", "En yüksek doruk 6,4 km, sırt çoğunlukla 4 ile 5 km; arkadaki yayla ortalama 1 km."),
+            (12, "Kaynak eşiği", "Mor çarpışmasının batıya iletilen sıkışması Kaynak Sırası'nın güney ucunu iç deniz kıyısı boyunca yaklaşık "
+                "1 km'lik bir eşik olarak kaldırır. Eşik iç denizin nemini Tuzak Çanağı'ndan keser; çanağın batısı bozkırlaşır."),
+            (6, "Doğu Hendeği dolar", "Doğu Yay Dağları'ndan inen tortu, 3'ün doğu kıyısı önündeki hendeği güneyde doldurur; dalma sürer ama "
+                "açık oluk yalnız 3'ün kuzeydoğu açığında kalır (bugün en derin yaklaşık 6,5 km). Barbados ve Makran gibi tortuyla örtülü dalma."),
+            (3, "Köprü Kıstağı kapanır", "1 ile 4 arasındaki boğaz, Köprü Dağları'nın doğusunda, Batı Körfezi'nin doğu ağzında 1'in güney kıyısını 4'ün kuzey "
+                "kıyısına bağlayan dar bir kara şeridiyle kapanır (Panama benzeri): "
                 "Sarı çarpışmasının 4'ü kuzeye sıkıştırması ve makas yarığının en dar yerinde biriken tortu. İç denizin batı okyanusuna "
                 "bağlantısı kesilir; Batı Körfezi okyanusun bir körfezi olarak kalır, iç deniz yalnız güneydoğu kanalıyla açık denize bağlanır. "
                 "1 ile 4 arasında kara canlıları geçişi başlar."),

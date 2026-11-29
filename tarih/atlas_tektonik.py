@@ -126,9 +126,9 @@ def main():
 def hikaye(lev, sin):
     t = ["# Dünyam tektonik hikâyesi (yeni sürüm)", "",
          "Bu belge kendi başına okunur; atlasın tektonik katmanını (tektonik/OZET.md, TEKTONIK.md, levhalar.py) eski hikâyeden "
-         "bu hikâyeye geçirmek için hazırlandı. Kaynak: Merakproject deposu, tarih/olaylar.py (tek kaynak). Arazi: sahibin Merak ana "
-         "haritası (dunyam_ana_16k.png). Koordinatlar o görüntünün pikselidir (16000 × 7719, x sağa, y aşağı); atlas kendi enlem ve "
-         "boylamına kendi kaydıyla çevirir.", "",
+         "bu hikâyeye geçirmek için hazırlandı. Kaynak: Merakproject deposu, tarih/olaylar.py (tek kaynak). Arazi: sahibin son Merak "
+         "haritası (kıyıları gerçek karşılıklarına göre düzeltilmiş sürüm, 16000 × 7719). Levha dosyalarındaki koordinatlar o görüntünün "
+         "pikselidir (x sağa, y aşağı). Yer adlarının enlem ve boylamı atlasın kaydıyla verildi: kıta 60,0°K ile 7,1°G arasında.", "",
          "## Eski hikâyeden farkı", "",
          "Eski atlas hikâyesindeki adlar ve olaylar (Duvar, Alt Kıta, İber, Ege, Yarımada, Güneybatı ve batıdan gelen And tipi çarpışma) "
          "geçersizdir. Yeni hikâyede kıta yedi parçadan oluşur ve bugün iki çarpışma etkindir: 3, 2'nin altına (Mor Sıradağları); "
@@ -137,7 +137,36 @@ def hikaye(lev, sin):
          "1 kuzeybatı (Ulu Dağlar, Ak Kalkan, Mavi Dağlar); 2 kuzey (Çanak Sıraları, Uzak Sıra, Tuzak Çanağı, Kaynak Sırası, Boz Kalkan); "
          "şerit: 2'nin güney kuşağı (Mor Sıradağları); 3 doğu dil (Kızıl Basamaklar, Doğu Yay Dağları); 4 güneybatı (Köprü Dağları, "
          "Köz Yaylası, Köz Masifleri, Sarı Sıradağları); 5 Sarı'nın doğu şeridi (Sarı Ön Havzası); 6 iç denizdeki ada; 7 Uzun Yarımada.", ""]
-    t += ["## Dönemler ve olaylar", ""]
+    t += ["## Yer adları (atlas enlem ve boylamı)", "",
+          "Konumlar etiketli haritadaki ad yerleridir; sıradağlar için yaklaşık orta noktası, deniz yapıları için en derin oluğun üstü.", "",
+          "| ad | enlem | boylam | hikâyedeki karşılığı |", "|---|---|---|---|"]
+    import benzer as B_
+    import harita_son as HS
+    SXa, OXa = 0.26200, 1540.908
+    def ll(x, y):
+        mx, my = x * 3808 / 2000, y * 3808 / 2000
+        return 90 - (my * HS.SY + HS.OY) * 180 / 2048, (mx * SXa + OXa) * 360 / 4096 - 180
+    ek = {"KÖPRÜ DAĞLARI": ((108, 812), "1 ile 4 arası kara köprüsünün sıkışması, 130 ile 55 MYÖ"),
+          "Köprü Kıstağı": ((375, 789), "3 MYÖ kapanan boğaz (Panama benzeri)"),
+          "Batı Körfezi": ((268, 850), "Kıstağın batısında okyanusa açık körfez"),
+          "Ada Hendeği": ((875, 987), "doğu iç deniz tabanı 6'nın altına dalıyor, 25 MYÖ'den beri"),
+          "Doğu Havzası": ((913, 660), "eski Mor Okyanusu kalıntısı, Doğu Havza Levhası"),
+          "Doğu Hendeği": ((1781, 755), "Doğu Okyanusu 3'ün altına dalıyor; güneyi tortuyla dolu"),
+          "Güneydoğu Kanalı": ((1080, 1160), "22 MYÖ'den beri açılan yarık"), "İÇ DENİZ": ((900, 700), "")}
+    acik = {"MOR SIRADAĞLARI": "3'ün 2'ye çarpması, 50 MYÖ'den beri", "SARI SIRADAĞLARI": "5'in 4'e çarpması, 8 MYÖ'den beri",
+            "KAYNAK SIRASI": "2 milyar yıllık dikiş; 30 MYÖ yeniden sıkışma, 12 MYÖ Kaynak eşiği",
+            "ÇANAK SIRALARI": "Mor çarpışmasının uzak etkisi", "UZAK SIRA": "eski dikişler boyunca yeniden yükselme",
+            "Tuzak Çanağı": "kıvrılmamış sert blok; bozkır", "MAVİ DAĞLAR": "1 ile 2'nin 430 MYÖ çarpışma dikişi",
+            "ULU DAĞLAR": "1'in batı kenarında 1100 MYÖ çarpışma kuşağı", "DOĞU YAY DAĞLARI": "Doğu dalmasının volkan yayı, 60 MYÖ'den beri"}
+    gor = set()
+    for ad, (x, y), _ in B_.etiketler():
+        if ad in ek or ad in gor:
+            continue
+        gor.add(ad); la, lo = ll(x, y)
+        t.append(f"| {ad} | {la:.1f}° | {lo:.1f}° | {acik.get(ad, '')} |")
+    for ad, ((x, y), a) in ek.items():
+        la, lo = ll(x, y); t.append(f"| {ad} | {la:.1f}° | {lo:.1f}° | {a} |")
+    t += ["", "## Dönemler ve olaylar", ""]
     for dn in O.DONEMLER:
         if not dn:
             continue

@@ -50,7 +50,7 @@
    "Doğu Okyanusu Levhası"
   ],
   "tur": "yanal (Transform)",
-  "uzunluk_km_yaklasik": 5190,
+  "uzunluk_km_yaklasik": 5427,
   "aciklama": "2'nin doğu açığı"
  },
  {
@@ -68,7 +68,7 @@
    "Ada Bloğu"
   ],
   "tur": "ayrılma (Divergent)",
-  "uzunluk_km_yaklasik": 3314,
+  "uzunluk_km_yaklasik": 3353,
   "aciklama": "adanın kuzey ve batısı: yay ardı gerilmesi, 6 güneye çekiliyor"
  },
  {
@@ -86,7 +86,7 @@
    "Uzun Yarımada Bloğu"
   ],
   "tur": "ayrılma (Divergent)",
-  "uzunluk_km_yaklasik": 3167,
+  "uzunluk_km_yaklasik": 3033,
   "aciklama": "Güneydoğu Kanalı: 22 MYÖ'den beri açılan yarık, kuzeyinde okyanus kabuğu (Kızıldeniz benzeri)"
  },
  {
@@ -101,20 +101,20 @@
  {
   "levhalar": [
    "Kuzey Levhası",
-   "Doğu Dil Levhası"
+   "Orta Blok"
   ],
   "tur": "kıta çarpışması (Continental collision)",
-  "uzunluk_km_yaklasik": 2978,
-  "aciklama": "Mor Sıradağları: 3, 2'nin altına giriyor (Himalaya benzeri, 50 MYÖ'den beri)"
+  "uzunluk_km_yaklasik": 2966,
+  "aciklama": "Sarı Sıradağları: 5, 4'ün altına giriyor (Zagros benzeri, 8 MYÖ'den beri)"
  },
  {
   "levhalar": [
    "Kuzey Levhası",
-   "Orta Blok"
+   "Doğu Dil Levhası"
   ],
   "tur": "kıta çarpışması (Continental collision)",
-  "uzunluk_km_yaklasik": 2950,
-  "aciklama": "Sarı Sıradağları: 5, 4'ün altına giriyor (Zagros benzeri, 8 MYÖ'den beri)"
+  "uzunluk_km_yaklasik": 2962,
+  "aciklama": "Mor Sıradağları: 3, 2'nin altına giriyor (Himalaya benzeri, 50 MYÖ'den beri)"
  },
  {
   "levhalar": [
@@ -122,7 +122,7 @@
    "Doğu Havza Levhası"
   ],
   "tur": "yanal (Transform)",
-  "uzunluk_km_yaklasik": 2871,
+  "uzunluk_km_yaklasik": 2776,
   "aciklama": ""
  },
  {
@@ -131,7 +131,7 @@
    "Doğu Havza Levhası"
   ],
   "tur": "yanal (Transform)",
-  "uzunluk_km_yaklasik": 2768,
+  "uzunluk_km_yaklasik": 2753,
   "aciklama": ""
  },
  {
@@ -140,7 +140,7 @@
    "Uzun Yarımada Bloğu"
   ],
   "tur": "yanal (Transform)",
-  "uzunluk_km_yaklasik": 2753,
+  "uzunluk_km_yaklasik": 2662,
   "aciklama": "Kanal fayı: 7, 5'e göre kuzeybatıya kayıyor (Ölü Deniz fayı benzeri)"
  },
  {
@@ -149,7 +149,7 @@
    "Doğu Havza Levhası"
   ],
   "tur": "dalma (Subduction)",
-  "uzunluk_km_yaklasik": 1548,
+  "uzunluk_km_yaklasik": 1627,
   "aciklama": "Ada Hendeği: doğu iç deniz tabanı 6'nın altına dalıyor"
  },
  {
@@ -158,7 +158,7 @@
    "Doğu Havza Levhası"
   ],
   "tur": "yanal (Transform)",
-  "uzunluk_km_yaklasik": 1275,
+  "uzunluk_km_yaklasik": 1366,
   "aciklama": ""
  },
  {
@@ -167,7 +167,7 @@
    "Güney Okyanusu Levhası"
   ],
   "tur": "ayrılma (Divergent)",
-  "uzunluk_km_yaklasik": 1264,
+  "uzunluk_km_yaklasik": 1260,
   "aciklama": ""
  },
  {
@@ -176,7 +176,7 @@
    "Güney Okyanusu Levhası"
   ],
   "tur": "ayrılma (Divergent)",
-  "uzunluk_km_yaklasik": 604,
+  "uzunluk_km_yaklasik": 608,
   "aciklama": ""
  },
  {
@@ -185,7 +185,7 @@
    "Orta Blok"
   ],
   "tur": "ayrılma (Divergent)",
-  "uzunluk_km_yaklasik": 154,
+  "uzunluk_km_yaklasik": 300,
   "aciklama": "Güneydoğu Kanalı'nın kuzey ucu"
  }
 ]
