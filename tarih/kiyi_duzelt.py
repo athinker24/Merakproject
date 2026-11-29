@@ -129,13 +129,13 @@ def main():
     s2 = np.where(deniz & ~an, E, 0); w2 = (deniz & ~an).astype(np.float32)
     reg2 = ndimage.gaussian_filter(s2, 30) / np.maximum(ndimage.gaussian_filter(w2, 30), 1e-3)
     wa = np.clip(ndimage.gaussian_filter(an.astype(np.float32), 8) * 1.6, 0, 1)
-    E = np.where(deniz & reg_alan, E * (1 - wa) + reg2 * wa, E)
+    E = np.where(deniz & reg_alan, np.maximum(E, E * (1 - wa) + reg2 * wa), E)   # yalnız sığlaştır, çevre derinleşmesin
     E = np.where(deniz, np.minimum(E, -40), E)
     rapor["yarik_piksel"] = int(an.sum())
     # yaz: kara Merak kodlamasıyla, deniz yalnız değişen yerde yeniden kodlanır
     yeni = g.copy()
     yeni[land] = kodla(E[land]).astype(np.int32)
-    dz = deniz & reg_alan
+    dz = deniz & reg_alan & (wa > 1e-3)                  # yalnız gerçekten değişen pikseller yeniden kodlanır
     yeni[dz] = deniz_kodla(E[dz]).astype(np.int32)
     out = g_tam.copy(); out[Y0:Y1, X0:X1] = yeni
     Image.fromarray(out.astype(np.uint16)).save(sys.argv[2])
