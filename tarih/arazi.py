@@ -360,11 +360,14 @@ def renk(tablo, z):
     return np.stack([np.interp(z, tablo[:, 0], tablo[:, i]) for i in (1, 2, 3)], -1)
 
 
-def ciz(z, kara, P, A, gol, olcek=2, h_m=H_M, nehir=None, kar_kurak=0.0, kar_bolge=False, kenar_ciz=True):
-    """Tam çözünürlükte (maske boyutu) gölgeli kabartma ve hipsometrik renk."""
+def ciz(z, kara, P, A, gol, olcek=2, h_m=H_M, nehir=None, kar_kurak=0.0, kar_bolge=False, kenar_ciz=True, kiyi=None):
+    """Tam çözünürlükte (maske boyutu) gölgeli kabartma ve hipsometrik renk. kiyi: maske yerine kullanılacak kara dizisi (z boyutunda)."""
     ny, nx = z.shape[0] * olcek, z.shape[1] * olcek
     zb = ndimage.zoom(z, olcek, order=3)[:ny, :nx]
-    kb = np.asarray(Image.open("maske.png").convert("L").resize((nx, ny), Image.BILINEAR)) > 127
+    if kiyi is None:
+        kb = np.asarray(Image.open("maske.png").convert("L").resize((nx, ny), Image.BILINEAR)) > 127
+    else:
+        kb = np.asarray(Image.fromarray(kiyi.astype(np.uint8) * 255).resize((nx, ny), Image.BILINEAR)) > 127
     # büyütmeye ince ayrıntı: yerel engebeyle orantılı küçük ölçekli gürültü
     eng = ndimage.zoom(ndimage.generic_gradient_magnitude(z, ndimage.sobel), olcek, order=1)[:ny, :nx] / (8 * h_m)
     r2 = np.random.default_rng(5)
