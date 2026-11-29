@@ -739,7 +739,7 @@ def etiketler():
     return out
 
 
-def etiketle(im, enlem_y=None, km_px=None):
+def etiketle(im, enlem_y=None, km_px=None, cikar=(), ekle=()):
     """enlem_y: enlem → çizim çerçevesi (2000 px) satırı; km_px: çizim pikseli km (ölçek çubuğu). Verilmezse tarihin ölçeği."""
     W, H = im.size; s = W / O.GEN
     enlem_y = enlem_y or (lambda la: (50 - la) * 111.2 / O.KM_PX)
@@ -760,6 +760,8 @@ def etiketle(im, enlem_y=None, km_px=None):
             ("KUZEY OKYANUSU", (1100, 18), 22, False), ("DOĞU OKYANUSU", (1660, 1100), 22, False),
             ("GÜNEY OKYANUSU", (800, 1470), 22, False), ("Doğu Hendeği", (1590, 1250), 14, False)]
     yazi += [(t, (x - len(t) * n * 0.3, y - n * 0.6), n, False) for t, (x, y), n in etiketler() + (TASARIM["etiket"] if TASARIM.get("etkin") else [])]
+    yazi = [q for q in yazi if q[0] not in cikar]
+    yazi += [(t, (x - len(t) * n * 0.3, y - n * 0.6), n, k) for t, (x, y), n, k in ekle]   # ekle: metnin ortası
     for t, (x, y), n, k in yazi:
         d.text((x * s, y * s), t, fill=(25, 25, 25), font=f(n, k), stroke_width=max(1, int(2.5 * s)), stroke_fill=(250, 250, 245))
     kat = Image.new("RGBA", (int(260 * s), int(40 * s)), (0, 0, 0, 0))

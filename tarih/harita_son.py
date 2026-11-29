@@ -33,7 +33,21 @@ O.enlem = atlas_enlem                          # kar çizgisi ve yağış da atl
 KM_PX_ATLAS = SY * 180 / 2048 * 111.2 * MASKE_GEN / O.GEN
 
 
+def etiket_bas(im):
+    """Adlar atlasa verilen tektonik hikâyeye göre (atlas_tektonik/HIKAYE.md); konumlar sahibin son haritasında ölçüldü (2000 px çerçeve)."""
+    cikar = {"Batı Körfezi", "KÖPRÜ DAĞLARI", "Doğu Hendeği"}
+    ekle = [("KÖPRÜ DAĞLARI", (108, 812), 14, False),          # 4'ün kuzeybatı lobu; 130-55 MYÖ kara köprüsü sıkışması
+            ("Batı Körfezi", (268, 850), 15, False),            # Kıstak'ın batısında okyanusa açık körfez
+            ("Köprü Kıstağı", (432, 832), 12, False),           # 3 MYÖ kapanan boğaz (Panama benzeri); kıstak (362, 792)
+            ("Ada Hendeği", (888, 962), 12, False),            # doğu iç deniz tabanı 6'nın altına dalıyor (en derin −6,5 km)
+            ("Doğu Havzası", (905, 640), 12, False),            # eski Mor Okyanusu kalıntısı, Doğu Havza Levhası
+            ("Doğu Hendeği", (1781, 755), 14, False)]           # Doğu Okyanusu 3'ün altına dalıyor; ölçülen en derin oluk
+    return B.etiketle(im.copy(), enlem_y=atlas_satir, km_px=KM_PX_ATLAS, cikar=cikar, ekle=ekle)
+
+
 def main():
+    if sys.argv[1] == "--etiket":                    # yalnız adları yeniden bas (arazi çizimi değişmeden)
+        etiket_bas(Image.open("cikti/topografya_son.png").convert("RGB")).save("cikti/topografya_son_etiketli.png"); return
     g = np.asarray(Image.open(sys.argv[1])).astype(np.int32); H, W = g.shape
     m16 = coz(g)
     orta = ndimage.median_filter(m16, 5)
@@ -66,15 +80,7 @@ def main():
     OL = 2                                                        # yüksek çözünürlük: 7616 × 5828
     im, _, _ = AR.ciz(zt, kt, Pt, None, gol, OL, AR.H_M / 2, nh, kar_kurak=0.0, kar_bolge=True, kiyi=kt)
     im.save("cikti/topografya_son.png")
-    et = B.etiketle(im.copy(), enlem_y=atlas_satir, km_px=KM_PX_ATLAS)
-    d = ImageDraw.Draw(et); sc = et.size[0] / O.GEN
-    f = ImageFont.truetype(B.YAZI, int(12 * sc))
-    # Köprü Kıstağı: Merak 16k (7020, 2920) → maske çerçevesi
-    y8k, x8k = (2920 + 0.5) * 3859 / H - 0.5, (7020 + 0.5) * 8000 / W - 0.5
-    kyy, kxx = y8k * sy + oy - r0, x8k * s + ox - c0
-    k_ = et.size[0] / nx
-    d.text(((kxx * ksx + kox) * k_, (kyy * ksy + koy) * k_ + 22 * sc), "Köprü Kıstağı", font=f, fill=(255, 255, 255), anchor="mm",
-           stroke_width=max(1, int(2 * sc)), stroke_fill=(0, 0, 0))
+    et = etiket_bas(im)
     et.save("cikti/topografya_son_etiketli.png")
     np.save("cikti/son_harita_z.npy", zt)
 
