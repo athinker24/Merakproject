@@ -15,6 +15,22 @@ import arazi as AR
 import benzer as B
 
 Image.MAX_IMAGE_PIXELS = None
+# Atlas enlemi (atlas_cikti.py kaydı): maske satırı → atlas tuval satırı = satır·SY + OY, enlem = 90 − tuval·180/2048.
+# Üst kenar 60,0°K, alt kenar 7,1°G; atlas gezegeninde bir maske pikseli 0,02303° (yaklaşık 2,56 km).
+SY, OY = 0.262088002, 341.325717
+MASKE_GEN = 3808
+
+
+def atlas_enlem(y2000):
+    return 90 - (np.asarray(y2000, float) * MASKE_GEN / O.GEN * SY + OY) * 180 / 2048
+
+
+def atlas_satir(la):
+    return ((90 - la) * 2048 / 180 - OY) / SY * O.GEN / MASKE_GEN
+
+
+O.enlem = atlas_enlem                          # kar çizgisi ve yağış da atlas enlemiyle
+KM_PX_ATLAS = SY * 180 / 2048 * 111.2 * MASKE_GEN / O.GEN
 
 
 def main():
@@ -40,7 +56,7 @@ def main():
     import gc; gc.collect()
     kara = np.asarray(Image.fromarray(kt.astype(np.uint8) * 255).resize((AR.NX, AR.NY), Image.BOX)) > 127
     zg = ndimage.zoom(np.where(kt, zt, 0), (AR.NY / ny, AR.NX / nx), order=1)[:AR.NY, :AR.NX]
-    lat = O.enlem(AR.RR / AR.G)
+    lat = atlas_enlem(AR.RR / AR.G)
     P = AR.yagis(kara, np.where(kara, zg, 0.0), lat)
     Pt = ndimage.zoom(P, (ny / AR.NY, nx / AR.NX), order=1)[:ny, :nx]
     pur = ndimage.gaussian_filter(np.random.default_rng(12).standard_normal(zt.shape), 3.0)
@@ -50,7 +66,7 @@ def main():
     OL = 2                                                        # yüksek çözünürlük: 7616 × 5828
     im, _, _ = AR.ciz(zt, kt, Pt, None, gol, OL, AR.H_M / 2, nh, kar_kurak=0.0, kar_bolge=True, kiyi=kt)
     im.save("cikti/topografya_son.png")
-    et = B.etiketle(im.copy())
+    et = B.etiketle(im.copy(), enlem_y=atlas_satir, km_px=KM_PX_ATLAS)
     d = ImageDraw.Draw(et); sc = et.size[0] / O.GEN
     f = ImageFont.truetype(B.YAZI, int(12 * sc))
     # Köprü Kıstağı: Merak 16k (7020, 2920) → maske çerçevesi

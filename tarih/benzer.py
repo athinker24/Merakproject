@@ -739,14 +739,17 @@ def etiketler():
     return out
 
 
-def etiketle(im):
+def etiketle(im, enlem_y=None, km_px=None):
+    """enlem_y: enlem → çizim çerçevesi (2000 px) satırı; km_px: çizim pikseli km (ölçek çubuğu). Verilmezse tarihin ölçeği."""
     W, H = im.size; s = W / O.GEN
+    enlem_y = enlem_y or (lambda la: (50 - la) * 111.2 / O.KM_PX)
+    km_px = km_px or O.KM_PX
     d = ImageDraw.Draw(im)
     YK = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
     f = lambda n, k=False: ImageFont.truetype(YK if k else YAZI, int(n * s))
     import arazi as AR
-    for la in range(-5, 55, 5):
-        y = (50 - la) * 111.2 / O.KM_PX * s
+    for la in range(-30, 90, 5):
+        y = enlem_y(la) * s
         if 0 < y < H:
             for x in range(0, W, int(24 * s)):
                 d.line([(x, y), (x + 10 * s, y)], fill=(255, 255, 255), width=max(1, int(s)))
@@ -773,7 +776,7 @@ def etiketle(im):
         d.line([(xx, y0 + gh), (xx, y0 + gh + 4 * s)], fill=(255, 255, 255))
         d.text((xx - 10 * s, y0 + gh + 5 * s), f"{zz}", fill=(255, 255, 255), font=f(9))
     d.text((x0, y0 - 16 * s), "yükseklik (m)", fill=(255, 255, 255), font=f(11))
-    x0, y0 = 1650 * s, 1480 * s; L = 1000 / O.KM_PX * s
+    x0, y0 = 1650 * s, 1480 * s; L = 1000 / km_px * s
     d.rectangle([x0, y0, x0 + L, y0 + 6 * s], fill=(255, 255, 255)); d.rectangle([x0, y0, x0 + L / 2, y0 + 6 * s], fill=(30, 30, 30))
     d.text((x0, y0 - 18 * s), "0        500      1000 km", fill=(255, 255, 255), font=f(12))
     return im
