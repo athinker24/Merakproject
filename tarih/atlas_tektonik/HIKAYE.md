@@ -162,7 +162,7 @@ Süper kıta batıdan ve güneyden yarıldı. 190 milyon yıl önce 1 ile 4'ün 
 
 ### Mor çarpışması (50 ile 25 milyon yıl önce)
 
-3, 2'ye (İnce Şerit'in güney kenarına) önce doğu ucundan, yaklaşık 50 milyon yıl önce çarptı. Çarpışma batıya doğru ilerledi ve 35 milyon yıl önce batı ucuna ulaştı. 3 saat yönünün tersine yavaşça dönerek geldiği için doğu ucu hep daha hızlı sıkıştı. 3'ün kuzey kenarı 2'nin altına daldı ve yaklaşık 1000 km genişliğinde ince ve sıcak bir kıta kenarı bu dalmada kayboldu. İnce olduğu için dalmaya direnmedi ve kabuk az kalınlaştı: çarpışma dar bir Mor Sıradağları kuşağı (bugün en yüksek doruk 6,4 km, sırt boyunca çoğunlukla 4 ile 5 km) ve arkasında 1 km dolayında alçak bir yayla (Şerit Yaylası) yükseltti; Kafkas ölçeğinde, Himalaya ölçeğinde değil. Sıkışmanın küçük bir kısmı kuzeye iletildi ve Uzak Sıra eski dikişler boyunca yeniden yükseldi. Batı ucu yavaş kapandığı için orada kapanmamış bir deniz kolu kaldı: bugünkü üçgen koy. Yeni Mor Okyanusu'nun 3'ün batısında kalan parçası kuşatıldı; doğu iç denizin tabanı bu eski okyanusun kalıntısıdır: bugünkü Doğu Havzası (en derin yaklaşık 3,4 km).
+3, 2'ye (İnce Şerit'in güney kenarına) önce doğu ucundan, yaklaşık 50 milyon yıl önce çarptı. Çarpışma batıya doğru ilerledi ve 35 milyon yıl önce batı ucuna ulaştı. 3 saat yönünün tersine yavaşça dönerek geldiği için doğu ucu hep daha hızlı sıkıştı. 3'ün kuzey kenarı 2'nin altına daldı ve yaklaşık 1000 km genişliğinde ince ve sıcak bir kıta kenarı bu dalmada kayboldu. İnce olduğu için dalmaya direnmedi ve kabuk az kalınlaştı: çarpışma dar bir Mor Sıradağları kuşağı (bugün en yüksek doruk 6,4 km, sırt boyunca çoğunlukla 4 ile 5 km; atlasın yaklaşık 10 km'lik hücrelerinde doruk 5,5 km) ve arkasında 1 km dolayında alçak bir yayla (Şerit Yaylası) yükseltti; Kafkas ölçeğinde, Himalaya ölçeğinde değil. Sıkışmanın küçük bir kısmı kuzeye iletildi ve Uzak Sıra eski dikişler boyunca yeniden yükseldi. Batı ucu yavaş kapandığı için orada kapanmamış bir deniz kolu kaldı: bugünkü üçgen koy. Yeni Mor Okyanusu'nun 3'ün batısında kalan parçası kuşatıldı; doğu iç denizin tabanı bu eski okyanusun kalıntısıdır: bugünkü Doğu Havzası (en derin yaklaşık 3,4 km).
 
 - **50 MYÖ, Doğu ucunda ilk temas:** 3'ün kuzeydoğu köşesi İnce Şerit'e değer.
 - **45 MYÖ, Doğu kıvrımı:** 3'ün doğu köşesi 2'yi iterken Mor kuşağının doğu ucu kuzeydoğuya bükülür; sıra orada daralarak söner, arkasında geniş yayla oluşmaz.
@@ -187,7 +187,7 @@ Doğu iç denizin okyanus tabanı 6'nın altına dalmaya başladı ve dalan levh
 - **18 MYÖ, 6, 4'ten kopar:** Ada bloğu güneye çekilirken 4'ten ayrılır; parmak biçimli horst ve graben dizisi.
 - **15 MYÖ, Güney kubbesi:** Ekvator kuşağındaki kara (4'ün ve 3'ün güneyi, 5, 7) geniş bir manto kabarmasının üstünde yaklaşık 500 m yükselir; kıyılar basamaklı kalır, içeri yayla olur (Afrika ve Brezilya yaylaları benzeri).
 - **14 MYÖ, Sarı yayı:** 4'ün doğu kenarında volkanlar (5'in önündeki okyanus kabuğu dalar).
-- **12 MYÖ, Kaynak eşiği:** Mor çarpışmasının batıya iletilen sıkışması Kaynak Sırası'nın güney ucunu iç deniz kıyısı boyunca yaklaşık 1 km'lik bir eşik olarak kaldırır. Eşik iç denizin nemini Tuzak Çanağı'ndan keser; çanağın batısı bozkırlaşır.
+- **12 MYÖ, Kaynak eşiği:** Mor çarpışmasının batıya iletilen sıkışması Kaynak Sırası'nın güney ucunu iç deniz kıyısı boyunca yaklaşık 1 km'lik bir eşik olarak kaldırır; eşik üçgen koyun başında Mor'un batı ucuna kaynaşır. Çanaktan iç denize en alçak geçit yaklaşık 1000 m. Eşik iç denizin nemini Tuzak Çanağı'ndan keser; çanağın batısı bozkırlaşır.
 - **12 MYÖ, Ada Bloğu bağımsızlaşır:** 6 kendi hareketi olan bir mikro levha olur.
 - **10 MYÖ, Ada yayı volkanları:** 6'nın güney açığında volkan adaları.
 - **9 MYÖ, Güney omzu kalkar:** Güneydoğu Kanalı açılırken 3'ün güney yarımadasının batı kenarı yükselir: kanala bakan dik basamak, kuzeydoğuya eğik yayla (Kızıldeniz kıyısındaki Asir ve Yemen dağları benzeri).
@@ -196,7 +196,7 @@ Doğu iç denizin okyanus tabanı 6'nın altına dalmaya başladı ve dalan levh
 - **6 MYÖ, Doğu Hendeği dolar:** Doğu Yay Dağları'ndan inen tortu, 3'ün doğu kıyısı önündeki hendeği güneyde doldurur; dalma sürer ama açık oluk yalnız 3'ün kuzeydoğu açığında kalır (bugün en derin yaklaşık 6,5 km). Barbados ve Makran gibi tortuyla örtülü dalma.
 - **6 MYÖ, Uzun Yarımada sırtı yükselir:** 7'nin 5'e bastırmasıyla dar sırt.
 - **5 MYÖ, Sarı Sıradağları hızla yükselir:** Genç, dik, hızla aşınan dağlar; Tayvan benzeri.
-- **4 MYÖ, Mor Sıradağları bugünkü yüksekliğinde:** En yüksek doruk 6,4 km, sırt çoğunlukla 4 ile 5 km; arkadaki yayla ortalama 1 km.
+- **4 MYÖ, Mor Sıradağları bugünkü yüksekliğinde:** En yüksek doruk 6,4 km (atlas çözünürlüğünde 5,5 km), sırt çoğunlukla 4 ile 5 km; arkadaki yayla ortalama 1 km.
 - **3 MYÖ, Köprü Kıstağı kapanır:** 1 ile 4 arasındaki boğaz, Köprü Dağları'nın doğusunda, Batı Körfezi'nin doğu ağzında 1'in güney kıyısını 4'ün kuzey kıyısına bağlayan dar bir kara şeridiyle kapanır (Panama benzeri): Sarı çarpışmasının 4'ü kuzeye sıkıştırması ve makas yarığının en dar yerinde biriken tortu. İç denizin batı okyanusuna bağlantısı kesilir; Batı Körfezi okyanusun bir körfezi olarak kalır, iç deniz yalnız güneydoğu kanalıyla açık denize bağlanır. 1 ile 4 arasında kara canlıları geçişi başlar.
 - **3 MYÖ, Kanal çekme havzaları:** Kanal fayı boyunca derin, dik kenarlı havzalar.
 
