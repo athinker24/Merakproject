@@ -187,7 +187,7 @@ Doğu iç denizin okyanus tabanı 6'nın altına dalmaya başladı ve dalan levh
 - **18 MYÖ, 6, 4'ten kopar:** Ada bloğu güneye çekilirken 4'ten ayrılır; parmak biçimli horst ve graben dizisi.
 - **15 MYÖ, Güney kubbesi:** Ekvator kuşağındaki kara (4'ün ve 3'ün güneyi, 5, 7) geniş bir manto kabarmasının üstünde yaklaşık 500 m yükselir; kıyılar basamaklı kalır, içeri yayla olur (Afrika ve Brezilya yaylaları benzeri).
 - **14 MYÖ, Sarı yayı:** 4'ün doğu kenarında volkanlar (5'in önündeki okyanus kabuğu dalar).
-- **12 MYÖ, Kaynak eşiği:** Mor çarpışmasının batıya iletilen sıkışması Kaynak Sırası'nın güney ucunu iç deniz kıyısı boyunca yaklaşık 1 km'lik bir eşik olarak kaldırır; eşik üçgen koyun başında Mor'un batı ucuna kaynaşır. Çanaktan iç denize en alçak geçit yaklaşık 1000 m. Eşik iç denizin nemini Tuzak Çanağı'ndan keser; çanağın batısı bozkırlaşır.
+- **12 MYÖ, Kaynak eşiği:** Mor çarpışmasının batıya iletilen sıkışması Kaynak Sırası'nın güney ucunu iç deniz kıyısı boyunca yaklaşık 1 km'lik bir eşik olarak kaldırır; eşik üçgen koyun başında Mor'un batı ucuna kaynaşır. Çanaktan iç denize en alçak geçit yaklaşık 1000 m. Eşik Tuzak Çanağı'nı iç denizden fiziksel olarak ayırır ve çanağın batı lobunu kapalı tutar. Çanağın batısındaki bozkırın asıl sebebi eşik değil, denizden uzaklık ve baskın rüzgâr düzenidir (atlas modelinde eşik bozkır payını değiştirmedi).
 - **12 MYÖ, Ada Bloğu bağımsızlaşır:** 6 kendi hareketi olan bir mikro levha olur.
 - **10 MYÖ, Ada yayı volkanları:** 6'nın güney açığında volkan adaları.
 - **9 MYÖ, Güney omzu kalkar:** Güneydoğu Kanalı açılırken 3'ün güney yarımadasının batı kenarı yükselir: kanala bakan dik basamak, kuzeydoğuya eğik yayla (Kızıldeniz kıyısındaki Asir ve Yemen dağları benzeri).
@@ -224,7 +224,7 @@ Kuzey Levhası sabit; yön pusula açısı; hız cm/yıl. Tohum: levhanın için
 | 3 | Orta Blok | 5 (Sarı Sıradağları'nın doğu şeridi, Sarı Ön Havzası) | 270° | 2.8 | [np.float64(-2.8), np.float64(-0.0)] | [7816, 3846] |
 | 4 | Uzun Yarımada Bloğu | 7 (Uzun Yarımada) | 315° | 4.6 | [np.float64(-3.25), np.float64(3.25)] | [8130, 3760] |
 | 5 | Ada Bloğu | 6 (iç denizdeki ada) | 180° | 0.7 | [np.float64(0.0), np.float64(-0.7)] | [7628, 2910] |
-| 6 | Doğu Havza Levhası | iç denizin doğusu ve güneyi (eski Mor Okyanusu kalıntısı) | 315° | 0.8 | [np.float64(-0.57), np.float64(0.57)] | [7960, 3018] |
+| 6 | Doğu Havza Levhası | iç denizin doğusu ve güneyi (eski Mor Okyanusu kalıntısı) | 270° | 0.5 | [np.float64(-0.5), np.float64(-0.0)] | [7960, 3018] |
 | 7 | Doğu Okyanusu Levhası | Doğu Hendeği'nin dışındaki okyanus | 270° | 6.5 | [np.float64(-6.5), np.float64(-0.0)] | [12548, 4036] |
 | 8 | Batı Okyanusu Levhası | batıda, uzak sırtın ötesi | 270° | 2.4 | [np.float64(-2.4), np.float64(-0.0)] | [3078, 2920] |
 | 9 | Kutup Levhası | kuzeyde, uzak sırtın ötesi | 0° | 0.6 | [np.float64(0.0), np.float64(0.6)] | [4800, 758] |
@@ -239,28 +239,28 @@ Batı Okyanusu, Kutup ve Güney Okyanusu levhaları (8, 9, 10) yer tutucudur: ha
 | levhalar | tür | uzunluk (km, yaklaşık) | açıklama |
 |---|---|---|---|
 | Batı Okyanusu Levhası / Kutup Levhası | yanal (Transform) | 12166 |  |
-| Batı Okyanusu Levhası / Güney Okyanusu Levhası | yanal (Transform) | 12166 |  |
+| Batı Okyanusu Levhası / Güney Okyanusu Levhası | ayrılma (Divergent) | 12166 |  |
 | Kuzey Levhası / Kutup Levhası | ayrılma (Divergent) | 6797 | kuzey okyanus sırtı (uzak) |
-| Doğu Okyanusu Levhası / Güney Okyanusu Levhası | yanal (Transform) | 6742 |  |
+| Doğu Okyanusu Levhası / Güney Okyanusu Levhası | dalma (Subduction) | 6742 |  |
 | Kuzey Levhası / Batı Okyanusu Levhası | ayrılma (Divergent) | 5533 | batı okyanus sırtı (uzak) |
-| Kuzey Levhası / Doğu Okyanusu Levhası | yanal (Transform) | 5427 | 2'nin doğu açığı |
+| Kuzey Levhası / Doğu Okyanusu Levhası | dalma (Subduction) | 5427 | 2'nin doğu açığı: Doğu Okyanusu batıya 6,5 cm/yıl kıtanın doğu kenarına dik yaklaşır, dalma (Doğu Hendeği'nin kuzeye devamı) |
 | Doğu Dil Levhası / Doğu Okyanusu Levhası | dalma (Subduction) | 3389 | Doğu Hendeği: Doğu Okyanusu 3'ün altına dalıyor; Doğu Yay Dağları |
-| Kuzey Levhası / Ada Bloğu | ayrılma (Divergent) | 3353 | adanın kuzey ve batısı: yay ardı gerilmesi, 6 güneye çekiliyor |
+| Kuzey Levhası / Ada Bloğu | ayrılma (Divergent) | 3353 | Ada'nın çevresi: ada güneye çekilirken kuzey kolu ayrılma (yay ardı gerilmesi), batı ve doğu kolları yanal |
 | Kuzey Levhası / Güney Okyanusu Levhası | ayrılma (Divergent) | 3306 | güney okyanus sırtı (uzak) |
 | Doğu Dil Levhası / Uzun Yarımada Bloğu | ayrılma (Divergent) | 3033 | Güneydoğu Kanalı: 22 MYÖ'den beri açılan yarık, kuzeyinde okyanus kabuğu (Kızıldeniz benzeri) |
-| Doğu Okyanusu Levhası / Kutup Levhası | yanal (Transform) | 3002 |  |
+| Doğu Okyanusu Levhası / Kutup Levhası | dalma (Subduction) | 3002 |  |
 | Kuzey Levhası / Orta Blok | kıta çarpışması (Continental collision) | 2966 | Sarı Sıradağları: 5, 4'ün altına giriyor (Zagros benzeri, 8 MYÖ'den beri) |
 | Kuzey Levhası / Doğu Dil Levhası | kıta çarpışması (Continental collision) | 2962 | Mor Sıradağları: 3, 2'nin altına giriyor (Himalaya benzeri, 50 MYÖ'den beri) |
-| Kuzey Levhası / Doğu Havza Levhası | yanal (Transform) | 2776 |  |
-| Doğu Dil Levhası / Doğu Havza Levhası | yanal (Transform) | 2753 |  |
+| Kuzey Levhası / Doğu Havza Levhası | yanal (Transform) | 2776 | iç denizin kuzey kıyısı: Doğu Havza batıya 0,5 cm/yıl, sınıra paralel kayma baskın (karışık, yaklaşık %46 yanal) |
+| Doğu Dil Levhası / Doğu Havza Levhası | yanal (Transform) | 2753 | Doğu Havza'nın doğu kenarı: yanal ve ayrılma karışık (yaklaşık %37 ve %37), zayıf hareket |
 | Orta Blok / Uzun Yarımada Bloğu | yanal (Transform) | 2662 | Kanal fayı: 7, 5'e göre kuzeybatıya kayıyor (Ölü Deniz fayı benzeri) |
 | Ada Bloğu / Doğu Havza Levhası | dalma (Subduction) | 1627 | Ada Hendeği: doğu iç deniz tabanı 6'nın altına dalıyor |
-| Orta Blok / Doğu Havza Levhası | yanal (Transform) | 1366 |  |
+| Orta Blok / Doğu Havza Levhası | ayrılma (Divergent) | 1366 | Orta Blok'un kuzey kıyısı: Orta Blok batıya giderken Doğu Havza'dan uzaklaşır; Güneydoğu Kanalı açılmasının kuzey kolu, ayrılma (hikâye tasarımı) |
 | Doğu Dil Levhası / Güney Okyanusu Levhası | ayrılma (Divergent) | 1260 |  |
 | Orta Blok / Güney Okyanusu Levhası | ayrılma (Divergent) | 608 |  |
 | Doğu Dil Levhası / Orta Blok | ayrılma (Divergent) | 300 | Güneydoğu Kanalı'nın kuzey ucu |
 
-Atlasın Bird (2003) sınıflandırması türü göreli hızdan hesaplar; yukarıdaki hızlarla hesaplanan tür bu tablodakinden ayrılırsa hız değil tablo esas alınmalı ya da fark not edilmeli.
+Atlasın Bird (2003) sınıflandırması türü göreli hızdan hesaplar. `sinirlar.json` içinde her sınır için hızlardan beklenen yaklaşık dağılım (`beklenen_yaklasik_pay`: yanal, yaklaşma, ayrılma) var; düz hızlarla ve sınır yönelimiyle hesaplandı, atlasın sınıflandırıcısıyla dört sınırda 5 puan içinde uyuşmuştu. Küçük, C biçimli levhalarda (Doğu Havza) tek bir hız tüm kenarlarda tek tür vermez; tablodaki tür dağılımın baskın kısmıdır. Hesaplanan baskın tür tablodakinden ayrılırsa fark TEKTONIK.md'ye not edilmeli.
 
 ## Dosyalar
 

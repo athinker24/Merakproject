@@ -9,7 +9,6 @@ Arazi değişti: sahibin son Merak haritası, kıyıları alçaltılmış ve Kay
    onları da yeniden üret. kontrol.png'de kırmızı denizden karaya, mavi karadan denize dönen pikseller.
 Kaynak eşiği: önceki arazide Tuzak Çanağı'nın batı lobu üçgen koyun başındaki bir gedikten iç denize açıktı. Gedik kapatıldı;
 bu tuvalde çanak tabanından (41,7°K 4,8°D) iç denize en alçak geçit 991 m (36,2°K 0,3°D), 2 ve 4 kat kaba ızgarada 1011 ve 1052 m.
-Aynı yöntemle önceki tuvalde geçit 882 m çıkıyordu, senin ölçtüğün 550 m değil; ölçtüğün yolu (başlangıç noktası, geçit noktası,
-ızgara) yaz ki karşılaştırayım. Kendi model ızgaranda geçidi yeniden ölç. Mor'un doruğu tuvalde 5500 m: 16k haritadaki 6,4 km'lik tek doruk bu çözünürlükte yumuşuyor;
+Önceki tuvalde aynı yöntemle geçit 882 m (senin 875 m ölçümünle uyumlu). Mor'un doruğu tuvalde 5500 m: 16k haritadaki 6,4 km'lik tek doruk bu çözünürlükte yumuşuyor;
 max_elev_m bir sınır değil, tuvalin en yüksek değeri.
 Bitince kara payını, iklim bölgelerinin ve bozkırın değişimini sayılarla bildir.

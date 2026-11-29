@@ -6,16 +6,26 @@
   ],
   "tur": "yanal (Transform)",
   "uzunluk_km_yaklasik": 12166,
-  "aciklama": ""
+  "aciklama": "",
+  "beklenen_yaklasik_pay": {
+   "yanal": 1.0,
+   "yaklasma": 0.0,
+   "ayrilma": 0.0
+  }
  },
  {
   "levhalar": [
    "Batı Okyanusu Levhası",
    "Güney Okyanusu Levhası"
   ],
-  "tur": "yanal (Transform)",
+  "tur": "ayrılma (Divergent)",
   "uzunluk_km_yaklasik": 12166,
-  "aciklama": ""
+  "aciklama": "",
+  "beklenen_yaklasik_pay": {
+   "yanal": 0.0,
+   "yaklasma": 0.0,
+   "ayrilma": 1.0
+  }
  },
  {
   "levhalar": [
@@ -24,16 +34,26 @@
   ],
   "tur": "ayrılma (Divergent)",
   "uzunluk_km_yaklasik": 6797,
-  "aciklama": "kuzey okyanus sırtı (uzak)"
+  "aciklama": "kuzey okyanus sırtı (uzak)",
+  "beklenen_yaklasik_pay": {
+   "yanal": 0.0,
+   "yaklasma": 0.0,
+   "ayrilma": 1.0
+  }
  },
  {
   "levhalar": [
    "Doğu Okyanusu Levhası",
    "Güney Okyanusu Levhası"
   ],
-  "tur": "yanal (Transform)",
+  "tur": "dalma (Subduction)",
   "uzunluk_km_yaklasik": 6742,
-  "aciklama": ""
+  "aciklama": "",
+  "beklenen_yaklasik_pay": {
+   "yanal": 0.0,
+   "yaklasma": 1.0,
+   "ayrilma": 0.0
+  }
  },
  {
   "levhalar": [
@@ -42,16 +62,26 @@
   ],
   "tur": "ayrılma (Divergent)",
   "uzunluk_km_yaklasik": 5533,
-  "aciklama": "batı okyanus sırtı (uzak)"
+  "aciklama": "batı okyanus sırtı (uzak)",
+  "beklenen_yaklasik_pay": {
+   "yanal": 0.0,
+   "yaklasma": 0.0,
+   "ayrilma": 1.0
+  }
  },
  {
   "levhalar": [
    "Kuzey Levhası",
    "Doğu Okyanusu Levhası"
   ],
-  "tur": "yanal (Transform)",
+  "tur": "dalma (Subduction)",
   "uzunluk_km_yaklasik": 5427,
-  "aciklama": "2'nin doğu açığı"
+  "aciklama": "2'nin doğu açığı: Doğu Okyanusu batıya 6,5 cm/yıl kıtanın doğu kenarına dik yaklaşır, dalma (Doğu Hendeği'nin kuzeye devamı)",
+  "beklenen_yaklasik_pay": {
+   "yanal": 0.05,
+   "yaklasma": 0.87,
+   "ayrilma": 0.08
+  }
  },
  {
   "levhalar": [
@@ -60,7 +90,12 @@
   ],
   "tur": "dalma (Subduction)",
   "uzunluk_km_yaklasik": 3389,
-  "aciklama": "Doğu Hendeği: Doğu Okyanusu 3'ün altına dalıyor; Doğu Yay Dağları"
+  "aciklama": "Doğu Hendeği: Doğu Okyanusu 3'ün altına dalıyor; Doğu Yay Dağları",
+  "beklenen_yaklasik_pay": {
+   "yanal": 0.0,
+   "yaklasma": 1.0,
+   "ayrilma": 0.0
+  }
  },
  {
   "levhalar": [
@@ -69,7 +104,12 @@
   ],
   "tur": "ayrılma (Divergent)",
   "uzunluk_km_yaklasik": 3353,
-  "aciklama": "adanın kuzey ve batısı: yay ardı gerilmesi, 6 güneye çekiliyor"
+  "aciklama": "Ada'nın çevresi: ada güneye çekilirken kuzey kolu ayrılma (yay ardı gerilmesi), batı ve doğu kolları yanal",
+  "beklenen_yaklasik_pay": {
+   "yanal": 0.18,
+   "yaklasma": 0.34,
+   "ayrilma": 0.49
+  }
  },
  {
   "levhalar": [
@@ -78,7 +118,12 @@
   ],
   "tur": "ayrılma (Divergent)",
   "uzunluk_km_yaklasik": 3306,
-  "aciklama": "güney okyanus sırtı (uzak)"
+  "aciklama": "güney okyanus sırtı (uzak)",
+  "beklenen_yaklasik_pay": {
+   "yanal": 0.0,
+   "yaklasma": 0.0,
+   "ayrilma": 1.0
+  }
  },
  {
   "levhalar": [
@@ -87,16 +132,26 @@
   ],
   "tur": "ayrılma (Divergent)",
   "uzunluk_km_yaklasik": 3033,
-  "aciklama": "Güneydoğu Kanalı: 22 MYÖ'den beri açılan yarık, kuzeyinde okyanus kabuğu (Kızıldeniz benzeri)"
+  "aciklama": "Güneydoğu Kanalı: 22 MYÖ'den beri açılan yarık, kuzeyinde okyanus kabuğu (Kızıldeniz benzeri)",
+  "beklenen_yaklasik_pay": {
+   "yanal": 0.25,
+   "yaklasma": 0.03,
+   "ayrilma": 0.72
+  }
  },
  {
   "levhalar": [
    "Doğu Okyanusu Levhası",
    "Kutup Levhası"
   ],
-  "tur": "yanal (Transform)",
+  "tur": "dalma (Subduction)",
   "uzunluk_km_yaklasik": 3002,
-  "aciklama": ""
+  "aciklama": "",
+  "beklenen_yaklasik_pay": {
+   "yanal": 0.0,
+   "yaklasma": 1.0,
+   "ayrilma": 0.0
+  }
  },
  {
   "levhalar": [
@@ -105,7 +160,12 @@
   ],
   "tur": "kıta çarpışması (Continental collision)",
   "uzunluk_km_yaklasik": 2966,
-  "aciklama": "Sarı Sıradağları: 5, 4'ün altına giriyor (Zagros benzeri, 8 MYÖ'den beri)"
+  "aciklama": "Sarı Sıradağları: 5, 4'ün altına giriyor (Zagros benzeri, 8 MYÖ'den beri)",
+  "beklenen_yaklasik_pay": {
+   "yanal": 0.0,
+   "yaklasma": 1.0,
+   "ayrilma": 0.0
+  }
  },
  {
   "levhalar": [
@@ -114,7 +174,12 @@
   ],
   "tur": "kıta çarpışması (Continental collision)",
   "uzunluk_km_yaklasik": 2962,
-  "aciklama": "Mor Sıradağları: 3, 2'nin altına giriyor (Himalaya benzeri, 50 MYÖ'den beri)"
+  "aciklama": "Mor Sıradağları: 3, 2'nin altına giriyor (Himalaya benzeri, 50 MYÖ'den beri)",
+  "beklenen_yaklasik_pay": {
+   "yanal": 0.16,
+   "yaklasma": 0.84,
+   "ayrilma": 0.0
+  }
  },
  {
   "levhalar": [
@@ -123,7 +188,12 @@
   ],
   "tur": "yanal (Transform)",
   "uzunluk_km_yaklasik": 2776,
-  "aciklama": ""
+  "aciklama": "iç denizin kuzey kıyısı: Doğu Havza batıya 0,5 cm/yıl, sınıra paralel kayma baskın (karışık, yaklaşık %46 yanal)",
+  "beklenen_yaklasik_pay": {
+   "yanal": 0.46,
+   "yaklasma": 0.33,
+   "ayrilma": 0.21
+  }
  },
  {
   "levhalar": [
@@ -132,7 +202,12 @@
   ],
   "tur": "yanal (Transform)",
   "uzunluk_km_yaklasik": 2753,
-  "aciklama": ""
+  "aciklama": "Doğu Havza'nın doğu kenarı: yanal ve ayrılma karışık (yaklaşık %37 ve %37), zayıf hareket",
+  "beklenen_yaklasik_pay": {
+   "yanal": 0.37,
+   "yaklasma": 0.26,
+   "ayrilma": 0.37
+  }
  },
  {
   "levhalar": [
@@ -141,7 +216,12 @@
   ],
   "tur": "yanal (Transform)",
   "uzunluk_km_yaklasik": 2662,
-  "aciklama": "Kanal fayı: 7, 5'e göre kuzeybatıya kayıyor (Ölü Deniz fayı benzeri)"
+  "aciklama": "Kanal fayı: 7, 5'e göre kuzeybatıya kayıyor (Ölü Deniz fayı benzeri)",
+  "beklenen_yaklasik_pay": {
+   "yanal": 0.63,
+   "yaklasma": 0.15,
+   "ayrilma": 0.23
+  }
  },
  {
   "levhalar": [
@@ -150,16 +230,26 @@
   ],
   "tur": "dalma (Subduction)",
   "uzunluk_km_yaklasik": 1627,
-  "aciklama": "Ada Hendeği: doğu iç deniz tabanı 6'nın altına dalıyor"
+  "aciklama": "Ada Hendeği: doğu iç deniz tabanı 6'nın altına dalıyor",
+  "beklenen_yaklasik_pay": {
+   "yanal": 0.18,
+   "yaklasma": 0.82,
+   "ayrilma": 0.0
+  }
  },
  {
   "levhalar": [
    "Orta Blok",
    "Doğu Havza Levhası"
   ],
-  "tur": "yanal (Transform)",
+  "tur": "ayrılma (Divergent)",
   "uzunluk_km_yaklasik": 1366,
-  "aciklama": ""
+  "aciklama": "Orta Blok'un kuzey kıyısı: Orta Blok batıya giderken Doğu Havza'dan uzaklaşır; Güneydoğu Kanalı açılmasının kuzey kolu, ayrılma (hikâye tasarımı)",
+  "beklenen_yaklasik_pay": {
+   "yanal": 0.3,
+   "yaklasma": 0.2,
+   "ayrilma": 0.51
+  }
  },
  {
   "levhalar": [
@@ -168,7 +258,12 @@
   ],
   "tur": "ayrılma (Divergent)",
   "uzunluk_km_yaklasik": 1260,
-  "aciklama": ""
+  "aciklama": "",
+  "beklenen_yaklasik_pay": {
+   "yanal": 0.0,
+   "yaklasma": 0.0,
+   "ayrilma": 1.0
+  }
  },
  {
   "levhalar": [
@@ -177,7 +272,12 @@
   ],
   "tur": "ayrılma (Divergent)",
   "uzunluk_km_yaklasik": 608,
-  "aciklama": ""
+  "aciklama": "",
+  "beklenen_yaklasik_pay": {
+   "yanal": 0.0,
+   "yaklasma": 0.0,
+   "ayrilma": 1.0
+  }
  },
  {
   "levhalar": [
@@ -186,6 +286,11 @@
   ],
   "tur": "ayrılma (Divergent)",
   "uzunluk_km_yaklasik": 300,
-  "aciklama": "Güneydoğu Kanalı'nın kuzey ucu"
+  "aciklama": "Güneydoğu Kanalı'nın kuzey ucu",
+  "beklenen_yaklasik_pay": {
+   "yanal": 0.16,
+   "yaklasma": 0.03,
+   "ayrilma": 0.81
+  }
  }
 ]

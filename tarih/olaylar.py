@@ -65,7 +65,7 @@ LEVHALAR = [
     ("Orta Blok", "mikro", "5", "batıya yaklaşık 2,8 cm/yıl, saat yönünde dönüş; 4'ün altına dalıyor"),
     ("Uzun Yarımada Bloğu", "mikro", "7", "kuzeybatıya yaklaşık 4,6 cm/yıl; 3'e göre kanal fayı boyunca yanal kayma"),
     ("Ada Bloğu", "mikro", "6", "güneye yaklaşık 0,7 cm/yıl; yay ardı gerilmesi"),
-    ("Doğu Havza Levhası", "mikro (okyanusal)", "doğu iç denizin tabanı, eski Mor Okyanusu kalıntısı", "kuzeybatıya 0,8 cm/yıl; 6'nın altına dalıyor"),
+    ("Doğu Havza Levhası", "mikro (okyanusal)", "doğu iç denizin tabanı, eski Mor Okyanusu kalıntısı", "batıya 0,5 cm/yıl; 6'nın altına dalıyor; kuzey kıyısında yanal ağırlıklı, güneyde Güneydoğu Kanalı'nın ucunda ayrılma"),
     ("Kaçış Bloğu", "mikro", "2'nin güneydoğu köşesi", "doğuya yaklaşık 1,2 cm/yıl; Büyük Kaçış Fayı boyunca sol yanal"),
     ("Doğu Okyanusu Levhası", "büyük (okyanusal)", "doğudaki açık okyanus", "batıya yaklaşık 6,5 cm/yıl; 3'ün doğu kıyısının altına dalıyor (açık hendek yalnız kuzeydoğu açığında)"),
     ("Batı Okyanusu Levhası", "büyük (okyanusal)", "batıdaki okyanus", "sırt çerçeve dışında, yılda 2,4 cm açılma; kıyılar edilgen kenar"),
@@ -296,7 +296,8 @@ DONEMLER = [
             (4, "Mor Sıradağları bugünkü yüksekliğinde", "En yüksek doruk 6,4 km (atlas çözünürlüğünde 5,5 km), sırt çoğunlukla 4 ile 5 km; arkadaki yayla ortalama 1 km."),
             (12, "Kaynak eşiği", "Mor çarpışmasının batıya iletilen sıkışması Kaynak Sırası'nın güney ucunu iç deniz kıyısı boyunca yaklaşık "
                 "1 km'lik bir eşik olarak kaldırır; eşik üçgen koyun başında Mor'un batı ucuna kaynaşır. Çanaktan iç denize en alçak geçit yaklaşık "
-                "1000 m. Eşik iç denizin nemini Tuzak Çanağı'ndan keser; çanağın batısı bozkırlaşır."),
+                "1000 m. Eşik Tuzak Çanağı'nı iç denizden fiziksel olarak ayırır ve çanağın batı lobunu kapalı tutar. Çanağın batısındaki bozkırın asıl "
+                "sebebi eşik değil, denizden uzaklık ve baskın rüzgâr düzenidir (atlas modelinde eşik bozkır payını değiştirmedi)."),
             (6, "Doğu Hendeği dolar", "Doğu Yay Dağları'ndan inen tortu, 3'ün doğu kıyısı önündeki hendeği güneyde doldurur; dalma sürer ama "
                 "açık oluk yalnız 3'ün kuzeydoğu açığında kalır (bugün en derin yaklaşık 6,5 km). Barbados ve Makran gibi tortuyla örtülü dalma."),
             (3, "Köprü Kıstağı kapanır", "1 ile 4 arasındaki boğaz, Köprü Dağları'nın doğusunda, Batı Körfezi'nin doğu ağzında 1'in güney kıyısını 4'ün kuzey "

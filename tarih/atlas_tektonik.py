@@ -33,8 +33,11 @@ ACIKLAMA = {(1, 2): "Mor Sıradağları: 3, 2'nin altına giriyor (Himalaya benz
             (1, 3): "Sarı Sıradağları: 5, 4'ün altına giriyor (Zagros benzeri, 8 MYÖ'den beri)",
             (2, 4): "Güneydoğu Kanalı: 22 MYÖ'den beri açılan yarık, kuzeyinde okyanus kabuğu (Kızıldeniz benzeri)",
             (2, 3): "Güneydoğu Kanalı'nın kuzey ucu", (3, 4): "Kanal fayı: 7, 5'e göre kuzeybatıya kayıyor (Ölü Deniz fayı benzeri)",
-            (1, 5): "adanın kuzey ve batısı: yay ardı gerilmesi, 6 güneye çekiliyor", (5, 6): "Ada Hendeği: doğu iç deniz tabanı 6'nın altına dalıyor",
-            (2, 7): "Doğu Hendeği: Doğu Okyanusu 3'ün altına dalıyor; Doğu Yay Dağları", (1, 7): "2'nin doğu açığı",
+            (1, 5): "Ada'nın çevresi: ada güneye çekilirken kuzey kolu ayrılma (yay ardı gerilmesi), batı ve doğu kolları yanal", (5, 6): "Ada Hendeği: doğu iç deniz tabanı 6'nın altına dalıyor",
+            (1, 6): "iç denizin kuzey kıyısı: Doğu Havza batıya 0,5 cm/yıl, sınıra paralel kayma baskın (karışık, yaklaşık %46 yanal)",
+            (2, 6): "Doğu Havza'nın doğu kenarı: yanal ve ayrılma karışık (yaklaşık %37 ve %37), zayıf hareket",
+            (3, 6): "Orta Blok'un kuzey kıyısı: Orta Blok batıya giderken Doğu Havza'dan uzaklaşır; Güneydoğu Kanalı açılmasının kuzey kolu, ayrılma (hikâye tasarımı)",
+            (2, 7): "Doğu Hendeği: Doğu Okyanusu 3'ün altına dalıyor; Doğu Yay Dağları", (1, 7): "2'nin doğu açığı: Doğu Okyanusu batıya 6,5 cm/yıl kıtanın doğu kenarına dik yaklaşır, dalma (Doğu Hendeği'nin kuzeye devamı)",
             (1, 8): "batı okyanus sırtı (uzak)", (1, 9): "kuzey okyanus sırtı (uzak)", (1, 10): "güney okyanus sırtı (uzak)"}
 
 
@@ -91,6 +94,23 @@ def main():
             continue
         sin.append({"levhalar": [ad[a_], ad[b_]], "tur": TR.get(ML.KENAR.get((a_, b_)), "belirsiz"),
                     "uzunluk_km_yaklasik": int(n * 5 * 0.79), "aciklama": ACIKLAMA.get((a_, b_), "")})
+    # amaçlanan türün hızlardan beklenen dağılımı: düz (küresel olmayan) yaklaşık hesap; Bird 20° ölçütü, atlasın sınıflandırıcısıyla
+    # dört sınırda 5 puan içinde uyuşmuştu. Sınır pikseli başına yönelim, göreli hızın sınıra dik bileşeni.
+    Vh = {k: ((0.0, 0.0) if a is None else (h * np.sin(np.radians(a)), h * np.cos(np.radians(a)))) for k, (_, (a, h), _) in ML.LEV.items()}
+    ind = {k: ndimage.gaussian_filter((pl == k).astype(float), 5) for k in ML.LEV}
+    for s_ in sin:
+        a_, b_ = [k for k, v in ML.LEV.items() if v[0] == s_["levhalar"][0]][0], [k for k, v in ML.LEV.items() if v[0] == s_["levhalar"][1]][0]
+        A_, B_ = pl == a_, pl == b_
+        ys, xs = np.nonzero(A_ & ndimage.binary_dilation(B_, iterations=2))
+        if len(ys) < 40:
+            continue
+        gy_, gx_ = np.gradient(ind[b_]); nv = np.stack([gx_[ys, xs], -gy_[ys, xs]], 1); nn = np.linalg.norm(nv, axis=1); ok = nn > 1e-4
+        nv = nv[ok] / nn[ok, None]; vr = np.array(Vh[a_]) - np.array(Vh[b_]); sp = np.linalg.norm(vr)
+        if sp < 1e-6:
+            continue
+        comp = nv @ vr; tr = np.abs(comp) / sp < np.sin(np.radians(20))
+        s_["beklenen_yaklasik_pay"] = {"yanal": round(float(tr.mean()), 2), "yaklasma": round(float(((~tr) & (comp > 0)).mean()), 2),
+                                       "ayrilma": round(float(((~tr) & (comp < 0)).mean()), 2)}
     json.dump(sin, open(f"{CIK}/sinirlar.json", "w"), ensure_ascii=False, indent=1)
     # çokgenler (16k piksel)
     feats = []
@@ -189,8 +209,10 @@ def hikaye(lev, sin):
           "## Sınırlar (amaçlanan tür)", "", "| levhalar | tür | uzunluk (km, yaklaşık) | açıklama |", "|---|---|---|---|"]
     for s_ in sin:
         t.append(f"| {s_['levhalar'][0]} / {s_['levhalar'][1]} | {s_['tur']} | {s_['uzunluk_km_yaklasik']} | {s_['aciklama']} |")
-    t += ["", "Atlasın Bird (2003) sınıflandırması türü göreli hızdan hesaplar; yukarıdaki hızlarla hesaplanan tür bu tablodakinden "
-          "ayrılırsa hız değil tablo esas alınmalı ya da fark not edilmeli.", "",
+    t += ["", "Atlasın Bird (2003) sınıflandırması türü göreli hızdan hesaplar. `sinirlar.json` içinde her sınır için hızlardan beklenen "
+          "yaklaşık dağılım (`beklenen_yaklasik_pay`: yanal, yaklaşma, ayrılma) var; düz hızlarla ve sınır yönelimiyle hesaplandı, atlasın "
+          "sınıflandırıcısıyla dört sınırda 5 puan içinde uyuşmuştu. Küçük, C biçimli levhalarda (Doğu Havza) tek bir hız tüm kenarlarda "
+          "tek tür vermez; tablodaki tür dağılımın baskın kısmıdır. Hesaplanan baskın tür tablodakinden ayrılırsa fark TEKTONIK.md'ye not edilmeli.", "",
           "## Dosyalar", "", "- `levha_kimlik_8k.png`: 8000 × 3859, piksel değeri levha kimliği (16k haritaya ×2).",
           "- `levhalar.geojson`: levha çokgenleri, 16k piksel.", "- `levhalar.json`, `sinirlar.json`: tablolardaki bilgiler, makine için.",
           "- `levha_haritasi.png`: önizleme.", ""]

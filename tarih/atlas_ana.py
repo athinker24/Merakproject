@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(
 from mk.ciz import renklendir  # noqa: E402
 
 Image.MAX_IMAGE_PIXELS = None
-CIK = "atlas_ana"
+CIK = os.environ.get("ATLAS_CIK", "atlas_ana")
 F = 4                                                   # ana haritayı 4'e indirerek çalış (4000 × 1930)
 
 

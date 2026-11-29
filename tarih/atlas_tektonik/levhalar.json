@@ -110,11 +110,11 @@
   "Doğu Havza Levhası": {
    "kimlik": 6,
    "kapsam": "iç denizin doğusu ve güneyi (eski Mor Okyanusu kalıntısı)",
-   "yon_pusula_derece": 315,
-   "hiz_cm_yil": 0.8,
+   "yon_pusula_derece": 270,
+   "hiz_cm_yil": 0.5,
    "hiz_dogu_kuzey_cm_yil": [
-    -0.57,
-    0.57
+    -0.5,
+    -0.0
    ],
    "sira": 3,
    "tohum_16k_px": [

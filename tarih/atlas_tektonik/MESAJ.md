@@ -9,5 +9,7 @@ levha_kimlik_8k.png (her piksel levha kimliği), levhalar.json, sinirlar.json, l
    eski kararları silme, "geçersiz" diye işaretle. OZET.md'yi ozet.py ile yeniden üret.
 4. Bu sürümdeki yenilikler: Köprü Kıstağı (3 MYÖ), Kaynak eşiği (12 MYÖ, bozkırın sebebi), Doğu Hendeği'nin güneyinin tortuyla
    dolması (6 MYÖ), Ada Hendeği ve Doğu Havzası'nın bugünkü yerleri, Mor'un en yüksek doruğu 6,4 km.
-5. Bird sınıflandırması yeni hızlarla sinirlar.json'daki amaçlanan türden ayrılırsa farkı not et ve bana bildir.
+5. Bird sınıflandırması (yeni hızlar ve tablo): sinirlar.json'da her sınır için hızlardan beklenen yaklaşık dağılım var
+   (beklenen_yaklasik_pay). Dört ayrışan sınırın dördü de çözüldü; ayrıca üç okyanus yer tutucu sınırı da tutarlı hâle getirildi.
+   Yeni sınıflandırmayı koş, dört sınırın uyum yüzdesini bildir.
 Bitince levha haritasının ve sınır tablosunun özetini gönder.
