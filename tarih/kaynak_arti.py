@@ -1,8 +1,8 @@
 """Kaynak Sırası'nın tamamına sabit bir yükseklik ekler (varsayılan +1000 m); doku bozulmaz.
 
 Yöntem: ekleme yumuşak bir ağırlıkla çarpılmış TOPLAMSAL kaydırmadır (ölçekleme yok), yani ince doku ve yerel eğim aynen kalır.
-Ağırlık = (sıranın etrafında koridor) × (süzülmüş yükseklikten gelen yumuşak basamak: sıra ve etek tam, alçak çanak tabanı ve
-ova yok) × (kuzey uçta Çanak Sıraları'na kaynaşırken 0'dan 1'e yükselen rampa) × (kıyıdan içeri 0'dan 1'e yükselen rampa, Kafkas kıyısı
+Ağırlık = (sıranın etrafında koridor) × (süzülmüş yükseklikten gelen yumuşak basamak: yalnız sırtın kendisi; dağlar arasında kalan
+alçak vadiler, etekler, çanak tabanı ve ova yok) × (kuzey uçta Çanak Sıraları'na kaynaşırken 0'dan 1'e yükselen rampa) × (kıyıdan içeri 0'dan 1'e yükselen rampa, Kafkas kıyısı
 gibi kıyı hemen dik yükselmesin). Eşik sırtı (Kaynak'ın güney ucu, Mor'un batı ucuna kaynaşan) sıranın parçası sayılır.
 Kıyı çizgisi ve deniz değişmez. Kullanım: python3 kaynak_arti.py GIRDI_16k.png CIKTI_16k.png [METRE]
 """
@@ -19,9 +19,9 @@ KM = 2.5
 # sıranın tepe hattı (16k piksel), kuzeyden güneye; son iki nokta kıyı. Eşik sırtı ayrı hat.
 KAYNAK = [(8290, 2060), (8215, 2105), (8130, 2190), (8040, 2245), (7960, 2275), (7915, 2310), (7900, 2400), (7895, 2500), (7885, 2570)]
 ESIK = [(7930, 2605), (7990, 2585), (8040, 2560), (8090, 2538), (8150, 2522), (8215, 2508), (8270, 2495)]
-KORIDOR_PX = (80, 110)           # tam / sıfır ağırlık (16k piksel; 2,5 km)
-YUK_ESIK = (1000.0, 1800.0)      # süzülmüş yükseklik: bu aralıkta ağırlık 0'dan 1'e
-KUZEY_RAMPA = 0.14               # hat uzunluğunun bu kadarı boyunca kuzeyden yükselir
+KORIDOR_PX = (60, 95)           # tam / sıfır ağırlık (16k piksel; 2,5 km)
+YUK_ESIK = (1900.0, 2700.0)      # süzülmüş yükseklik: bu aralıkta ağırlık 0'dan 1'e (dağlar arası 1500-2000 m'lik vadiler dışarıda kalır)
+KUZEY_RAMPA = 0.22               # hat uzunluğunun bu kadarı boyunca kuzeyden yükselir
 KIYI_RAMPA_KM = 40.0
 
 
@@ -46,7 +46,7 @@ def main():
     g = np.asarray(Image.open(sys.argv[1])).astype(np.int32)
     ARTI = float(sys.argv[3]) if len(sys.argv) > 3 else 1000.0
     E = coz(g[Y0:Y1, X0:X1]); land = E > 0
-    Es = ndimage.gaussian_filter(np.where(land, E, 0), 8) / np.maximum(ndimage.gaussian_filter(land.astype(np.float32), 8), 1e-3)
+    Es = ndimage.gaussian_filter(np.where(land, E, 0), 4) / np.maximum(ndimage.gaussian_filter(land.astype(np.float32), 4), 1e-3)
     wy = sm((Es - YUK_ESIK[0]) / (YUK_ESIK[1] - YUK_ESIK[0]))
     w = np.maximum(hat_agirlik(KAYNAK, E.shape, KUZEY_RAMPA), hat_agirlik(ESIK, E.shape))
     w = w * wy
