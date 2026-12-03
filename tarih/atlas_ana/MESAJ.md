@@ -1,14 +1,11 @@
-Arazi değişti: sahibin son Merak haritası, kıyıları alçaltılmış ve Kaynak eşiği tamamlanmış sürüm. Ekteki dosyalar atlas girdisi, kayıt yapıldı.
-1. dunyam_heightmap.png → dunya/dunyam_heightmap.png (4096 × 2048, 16 bit). Kıyı artık ana haritadan: tuvalde 2062 piksel denizden
-   karaya, 18363 piksel karadan denize döndü (çoğu kıyı boyunca bir piksellik şerit; ikincisi deniz seviyesinin 400 gri altına kondu).
-   Okyanus pikselleri aynen.
-2. heightmap_blogu.json → dunya/dunyam.json içindeki heightmap bloğunda yalnız max_elev_m (5500), elev_gamma (1.0) ve elev_curve
-   (doğrusal) alanlarını değiştir; diğer alanlar aynı.
-3. kabartma_kaynak.jpg → dunya/kabartma_kaynak.jpg (aynı çerçeve, aynı sx sy ox oy).
-4. Kıyı değiştiği için akıntıları yeniden kur (_akinti_kur.py), sonra uret.py; su/, bitki, toprak ve diğer katmanlar araziye bağlıysa
-   onları da yeniden üret. kontrol.png'de kırmızı denizden karaya, mavi karadan denize dönen pikseller.
-Kaynak eşiği: önceki arazide Tuzak Çanağı'nın batı lobu üçgen koyun başındaki bir gedikten iç denize açıktı. Gedik kapatıldı;
-bu tuvalde çanak tabanından (41,7°K 4,8°D) iç denize en alçak geçit 991 m (36,2°K 0,3°D), 2 ve 4 kat kaba ızgarada 1011 ve 1052 m.
-Önceki tuvalde aynı yöntemle geçit 882 m (senin 875 m ölçümünle uyumlu). Mor'un doruğu tuvalde 5500 m: 16k haritadaki 6,4 km'lik tek doruk bu çözünürlükte yumuşuyor;
-max_elev_m bir sınır değil, tuvalin en yüksek değeri.
-Bitince kara payını, iklim bölgelerinin ve bozkırın değişimini sayılarla bildir.
+Arazi değişti: sahibin Merak'ta elle işlediği son sürüm (kendi batimetrisi ve kara değişiklikleri; Köprü Kıstağı geri eklendi). Ekteki dosyalar atlas girdisi, kayıt yapıldı.
+1. dunyam_heightmap.png → dunya/dunyam_heightmap.png (4096 × 2048, 16 bit). Kıyı ana haritadan: tuvalde 2064 piksel denizden karaya,
+   18755 piksel karadan denize (çoğu kıyı boyunca bir piksellik şerit; ikincisi deniz seviyesinin 400 gri altına kondu). Okyanus pikselleri aynen.
+2. heightmap_blogu.json → dunya/dunyam.json içindeki heightmap bloğunda yalnız max_elev_m (5440), elev_gamma (1.0) ve elev_curve
+   (doğrusal) alanlarını değiştir.
+3. kabartma_kaynak.jpg → dunya/kabartma_kaynak.jpg (aynı çerçeve). Sahibin son Merak görüntüsünden; Köprü Kıstağı önceki görüntüden yamalandı.
+4. Kıyı değiştiği için akıntıları yeniden kur (_akinti_kur.py), sonra uret.py ve araziye bağlı katmanlar.
+Kara yükseklikleri %10/%50/%90: [94.0, 594.0, 1642.0] m.
+Bilgi: bu sürümde Tuzak Çanağı'nın batı lobu iç denize kendi taban düzeyinde (yaklaşık 665 m) açık; önceki sürümdeki yaklaşık 990 m'lik
+Kaynak eşiği bu arazide yok. Çanak merkezinden (yaklaşık 972 m) denize de engel yok. Aynı yöntemle (çanak tabanı 41,7°K 4,8°D) geçidi ölç ve bildir.
+Bitince kara payını, iklim bölgelerinin ve bozkır poligonunda BS payının önceki sürüme göre değişimini sayılarla bildir.
