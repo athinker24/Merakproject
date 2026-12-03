@@ -1,0 +1,13 @@
+{
+ "kayma_dy_dx": [
+  -1,
+  -1
+ ],
+ "kopru_piksel": 3202,
+ "degisen_piksel": 4582,
+ "kopru_yukseklik_p10_p50_p90": [
+  11.0,
+  120.0,
+  286.0
+ ]
+}
