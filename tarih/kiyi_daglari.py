@@ -20,12 +20,16 @@ import dem
 Image.MAX_IMAGE_PIXELS = None
 KM = 2.5
 Y0, Y1, X0, X1 = 2300, 2850, 7600, 8500
-BOLGE_X = (7790, 8120)                   # kıyı boyunca bölge (16k)
+BOLGE_X = (7790, 8120)                   # (eski; artık KIYI_HAT kullanılır)
+# kıyının genel gidişi (16k): Kaynak'ın güney ucundan doğuya, koyun başını dolaşıp doğu kıyısından güneye (sahibin çizdiği kısım dahil)
+KIYI_HAT = [(7790, 2555), (7900, 2562), (7990, 2580), (8045, 2592), (8090, 2565), (8130, 2545), (8170, 2560), (8200, 2595),
+            (8215, 2640), (8220, 2700)]
+KORIDOR_PX = 75                          # hattan bu uzaklığa kadar (bölge iç sınırı DERIN_KM ile)
 DERIN_KM = (85.0, 135.0)
-VADI = [(8050, 2615), (8046, 2575), (8040, 2535), (8032, 2500)]   # koy başından çanağa (16k)
-VADI_YARI_KM = 30.0               # bu iç uzaklıkta tam, ötesinde mevcut araziye karışır
+VADI = [(8035, 2569), (8036, 2545), (8034, 2518), (8031, 2498)]   # koy başından çanağa (16k)
+VADI_YARI_KM = 45.0               # bu iç uzaklıkta tam, ötesinde mevcut araziye karışır
 KAYNAKLAR = [("Pontuslar", (35.8, 42.0, 39.6, 41.9), (36.6, 41.5), 0.0),
-             ("Elburz", (48.8, 54.6, 35.4, 38.2), (50.0, 53.9), -27.0)]
+             ("Elburz", (48.8, 54.6, 35.4, 38.2), (50.0, 53.4), -27.0)]
 EGRI = [(-30, 1), (0, 5), (200, 120), (800, 600), (1500, 1250), (2500, 1950), (3500, 2550), (4500, 2950), (5600, 3250)]
 
 
@@ -60,12 +64,17 @@ def main():
     d, (qi, qj) = ndimage.distance_transform_edt(~acik, return_indices=True)
     d = d * KM
     yy, xx = np.mgrid[Y0:Y1, X0:X1]
-    kiyi_x = xx.astype(np.float32)                                   # kıyı yaklaşık doğu batı: konum pikselin kendi x'i
-    d = ndimage.gaussian_filter(d.astype(np.float32), 2)
+    hp = np.vstack([np.array(KIYI_HAT[i], float) + (np.array(KIYI_HAT[i + 1], float) - KIYI_HAT[i]) * t
+                    for i in range(len(KIYI_HAT) - 1) for t in np.linspace(0, 1, 200)[:, None]])
+    ark = np.r_[0, np.cumsum(np.hypot(*np.diff(hp, axis=0).T))]
+    dh, ih = cKDTree(hp).query(np.c_[xx.ravel(), yy.ravel()]); dh = dh.reshape(E.shape); ih = ih.reshape(E.shape)
+    s_px = ndimage.gaussian_filter(ark[ih].astype(np.float32), 6)        # kıyı boyunca konum (piksel): kuzey güney kıyıda da doğru yönde
+    hat_uz = float(ark[-1])
+    d = ndimage.gaussian_filter(d.astype(np.float32), 4)
     KS = kaynaklar_kur()
     toplam = sum(k["uz"] for k in KS)
-    hedef_uz = (BOLGE_X[1] - BOLGE_X[0]) * KM
-    sk = np.clip((kiyi_x - BOLGE_X[0]) * KM * toplam / hedef_uz, 0, toplam - 1e-3)
+    hedef_uz = hat_uz * KM
+    sk = np.clip(s_px * KM * toplam / hedef_uz, 0, toplam - 1e-3)
     oran = toplam / hedef_uz                                             # kıyı boyunca sıkıştırma; iç uzaklıkta aynısı (şekil korunur)
     sec = kara & (d < 260)
     sinir = KS[0]["uz"]; band = 25.0
@@ -80,9 +89,10 @@ def main():
             ag = (1 - wb[m]) if i == 0 else wb[m]
             h_src[m] += ag * hh
         bas += k["uz"]
+    h_src = ndimage.gaussian_filter(h_src, 0.7)                         # büyütmede çizgilenme olmasın
     h_yeni = np.interp(h_src, [p[0] for p in EGRI], [p[1] for p in EGRI])
     # ağırlık: kıyı boyunca bölge, iç uzaklık
-    wx = np.clip(np.minimum(kiyi_x - BOLGE_X[0], BOLGE_X[1] - kiyi_x) / 25.0, 0, 1)
+    wx = np.clip(np.minimum(s_px, hat_uz - s_px) / 25.0, 0, 1) * np.clip((KORIDOR_PX + 20 - dh) / 20, 0, 1)
     wd = 1 - np.clip((d - DERIN_KM[0]) / (DERIN_KM[1] - DERIN_KM[0]), 0, 1)
     w = ndimage.gaussian_filter((wx * wd * kara).astype(np.float32), 4) * kara
     # arka yamaç: yeni yükseklik mevcut çanak tabanının altına inmesin
@@ -106,11 +116,26 @@ def main():
     dv, iv = cKDTree(vp).query(np.c_[xx.ravel(), yy.ravel()]); dv = dv.reshape(E.shape) * KM; tv = (iv / (len(vp) - 1)).reshape(E.shape)
     taban_son = float(np.median(E[(np.abs(xx - VADI[-1][0]) < 15) & (np.abs(yy - VADI[-1][1]) < 15) & kara]))
     vtaban = 15 + (taban_son - 15) * tv ** 1.4
-    yamac = vtaban + (h_yeni - vtaban) * np.clip((dv - 6) / (VADI_YARI_KM - 6), 0, 1) ** 1.6   # düz tabanlı (U) vadi
+    yamac = vtaban + (h_yeni - vtaban) * np.clip((dv - 10) / (VADI_YARI_KM - 10), 0, 1) ** 1.4   # geniş, düz tabanlı nehir vadisi
     vdoku = (h_yeni - ndimage.gaussian_filter(h_yeni, 3)) * 0.35
     vw = np.clip(1 - dv / (VADI_YARI_KM * 1.6), 0, 1)
-    h_yeni = np.where(vw > 0, np.minimum(h_yeni, yamac + vdoku), h_yeni)
+    h_yeni = np.where(vw > 0, np.minimum(h_yeni, yamac + vdoku * np.clip((dv - 6) / 10, 0, 1)), h_yeni)
+    h_yeni = np.where(dv < 6, vtaban, h_yeni)                          # akış ekseni: koya doğru sürekli inen taban
     Yeni = np.where(kara, np.maximum(w * h_yeni + (1 - w) * E, 1.0), E)
+    # akış: değişen bölgede kapalı çukur kalmasın (öncelikli taşma); nehir vadisi denize kesintisiz iner
+    import fastscapelib as fs
+    gr = fs.RasterGrid(list(Yeni.shape), [KM * 1e3, KM * 1e3], fs.NodeStatus.FIXED_VALUE)
+    fg = fs.FlowGraph(gr, [fs.SingleFlowRouter(), fs.PFloodSinkResolver()])
+    dolu = fg.update_routes(np.ascontiguousarray(np.where(kara, Yeni, -10.0), dtype=np.float64)).reshape(Yeni.shape)
+    koridor = kara & (dv < VADI_YARI_KM * 1.6) & (w > 1e-3)             # yalnız vadi koridoru: başka yerde düzlük oluşmasın
+    Yeni = np.where(koridor & (dolu > Yeni), dolu + 0.5, Yeni)
+    # akış ekseni: çanaktan koya kadar sürekli aşağı (yukarıdan aşağı kümülatif en küçük)
+    ax = vp[::-1]; hx = ndimage.map_coordinates(Yeni, [ax[:, 1] - Y0, ax[:, 0] - X0], order=1)
+    hx = np.minimum.accumulate(np.minimum(hx, taban_son)); hx = np.minimum(hx, np.linspace(hx[0], 5, len(hx)))
+    hx = np.minimum.accumulate(hx)
+    ta = np.interp(1 - tv, np.linspace(0, 1, len(hx)), hx)               # tv: 0 koy, 1 çanak; ax ters sırada
+    ek = np.clip(1 - dv / 8.0, 0, 1)
+    Yeni = np.where(kara & (ek > 0), np.maximum(np.minimum(Yeni, ta + (Yeni - ta) * (1 - ek)), 2.0), Yeni)
     out = G.copy(); blok = out[Y0:Y1, X0:X1]; ch = kara & (w > 1e-3)
     blok[ch] = kodla(Yeni[ch]).astype(np.int32); out[Y0:Y1, X0:X1] = blok
     Image.fromarray(out.astype(np.uint16)).save(sys.argv[2])
