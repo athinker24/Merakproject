@@ -24,6 +24,7 @@ BOLGE = [(7775, 2520), (7900, 2515), (8000, 2525), (8060, 2505), (8150, 2510), (
          (8200, 2720), (8180, 2640), (8120, 2600), (8070, 2680), (8000, 2640), (7900, 2610), (7775, 2600)]
 VADI = [(8035, 2569), (8036, 2545), (8034, 2518), (8031, 2495)]
 VADI_YARI_KM, VADI_TABAN_KM = 26.0, 6.0
+DOGU_X = 8060   # bu boylamın doğusunda (koyun doğu kıyısı) dağ seti korunur
 
 
 def sm(t):
@@ -51,6 +52,11 @@ def main():
     t = np.clip(d / W, 0, 1)
     F = 0.22 + 0.78 * (t * t * (3 - 2 * t)) ** 0.8                 # kıyıdan dağa düz ova yok, sürekli yükselen etek
     yeni = taban * F + ince * np.maximum(F, 0.45)
+    # koyun doğusu: dağ seti nemi tuttuğu için korunur, yalnız ince bir sahil (yaklaşık 10 km) alçalır
+    F2 = 0.3 + 0.7 * sm(d / 12.0)
+    dar = taban * F2 + ince * np.maximum(F2, 0.45)
+    dogu = sm((xx - DOGU_X) / 20.0)
+    yeni = dogu * dar + (1 - dogu) * yeni
     yeni = np.minimum(yeni, E)                                     # yalnız alçaltır
     # 2. nehir vadisi
     vp = np.vstack([np.array(VADI[i], float) + (np.array(VADI[i + 1], float) - VADI[i]) * s_
