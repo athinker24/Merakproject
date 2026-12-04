@@ -1,0 +1,24 @@
+{
+ "koy_kuzeyi": {
+  "once_p50_p90": [
+   270.0,
+   610.0
+  ],
+  "sonra_p50_p90": [
+   1419.0,
+   1778.0
+  ]
+ },
+ "yarimada": {
+  "once_p50_p90": [
+   441.0,
+   793.0
+  ],
+  "sonra_p50_p90": [
+   1052.0,
+   1382.0
+  ]
+ },
+ "degisen_piksel": 17553,
+ "kara_maskesi_farki": 0
+}
