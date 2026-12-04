@@ -23,8 +23,8 @@ Y0, Y1, X0, X1 = 2300, 2850, 7600, 8500
 BOLGE = [(7775, 2520), (7900, 2515), (8000, 2525), (8060, 2505), (8150, 2510), (8215, 2545), (8255, 2610), (8265, 2720),
          (8200, 2720), (8180, 2640), (8120, 2600), (8070, 2680), (8000, 2640), (7900, 2610), (7775, 2600)]
 VADI = [(8035, 2569), (8036, 2545), (8034, 2518), (8031, 2495)]
-VADI_YARI_KM, VADI_TABAN_KM = 26.0, 6.0
-DOGU_X = 8060   # bu boylamın doğusunda (koyun doğu kıyısı) dağ seti korunur
+VADI_YARI_KM, VADI_TABAN_KM = 9.0, 2.0
+DOGU_X = 7500   # tüm bölgede dağ seti korunur (geniş etek iç kesime nem sokuyordu), yalnız ince sahil alçalır
 
 
 def sm(t):
@@ -69,7 +69,7 @@ def main():
     # yamaç: mevcut arazi tabana doğru çarpımsal iner (doku korunur)
     fy = np.clip((vt + (np.maximum(yeni, vt) - vt) * yan) / np.maximum(yeni, 1), 0, 1)
     vadi = (taban * fy + ince * np.maximum(fy, 0.2 + 0.4 * yan))
-    vw = sm((VADI_YARI_KM * 1.3 - dv) / 12) * sm((1.0 - tv) / 0.25)        # vadi başı çanağa yumuşakça açılır, yarık kalmaz
+    vw = sm((VADI_YARI_KM * 1.3 - dv) / 4) * sm((1.0 - tv) / 0.25)        # vadi başı çanağa yumuşakça açılır, yarık kalmaz
     yeni = np.where(vw > 0, np.minimum(yeni, vw * vadi + (1 - vw) * yeni), yeni)
     Yeni = np.where(kara, np.maximum(wb * yeni + (1 - wb) * E, 1.0), E)
     # koridorda akış: çukur kalmasın, eksen sürekli insin

@@ -1,11 +1,12 @@
-Arazi değişti: sahibin Merak'ta elle işlediği son sürüm (kendi batimetrisi ve kara değişiklikleri; Köprü Kıstağı geri eklendi; iç denizin kuzey kıyısında, Kaynak'ın güney ucundan koyun doğu kıyısına kadar dağlar kıyıdan 40 ile 70 km içeriye doğru yükselen bir eteğe dönüştürüldü (koyun doğu kıyısında dağ seti korundu, yalnız yaklaşık 10 km sahil alçaldı) ve koy başından çanağa inen bir nehir vadisi açıldı). Ekteki dosyalar atlas girdisi, kayıt yapıldı.
+Arazi değişti: sahibin Merak'ta elle işlediği son sürüm (kendi batimetrisi ve kara değişiklikleri; Köprü Kıstağı geri eklendi; iç denizin kuzey kıyısında, Kaynak'ın güney ucundan koyun doğu kıyısına kadar yaklaşık 10 km'lik ince bir sahil şeridi alçaltıldı ve koy başından çanağa inen dar bir nehir vadisi açıldı; dağ seti büyük ölçekte korundu). Ekteki dosyalar atlas girdisi, kayıt yapıldı.
 1. dunyam_heightmap.png → dunya/dunyam_heightmap.png (4096 × 2048, 16 bit). Kıyı ana haritadan: tuvalde 2064 piksel denizden karaya,
    18755 piksel karadan denize (çoğu kıyı boyunca bir piksellik şerit; ikincisi deniz seviyesinin 400 gri altına kondu). Okyanus pikselleri aynen.
 2. heightmap_blogu.json → dunya/dunyam.json içindeki heightmap bloğunda yalnız max_elev_m (5440), elev_gamma (1.0) ve elev_curve
    (doğrusal) alanlarını değiştir.
 3. kabartma_kaynak.jpg → dunya/kabartma_kaynak.jpg (aynı çerçeve). Sahibin son Merak görüntüsünden; Köprü Kıstağı önceki görüntüden yamalandı. Kuzey kıyı ovası ve vadi bu görüntüye işlenmedi (görüntü sahibin Merak çıktısı).
 4. Kıyı değiştiği için akıntıları yeniden kur (_akinti_kur.py), sonra uret.py ve araziye bağlı katmanlar.
-Kara yükseklikleri %10/%50/%90: [93.0, 593.0, 1640.0] m.
+Kara yükseklikleri %10/%50/%90: [93.0, 594.0, 1642.0] m.
 Bilgi: bu sürümde Tuzak Çanağı'nın batı lobu iç denize kendi taban düzeyinde (yaklaşık 665 m) açık; önceki sürümdeki yaklaşık 990 m'lik
 Kaynak eşiği bu arazide yok. Çanak merkezinden (yaklaşık 972 m) denize de engel yok. Aynı yöntemle (çanak tabanı 41,7°K 4,8°D) geçidi ölç ve bildir.
 Bitince kara payını, iklim bölgelerinin ve bozkır poligonunda BS payının önceki sürüme göre değişimini sayılarla bildir.
+Not: önceki gönderimdeki geniş kıyı eteği iç kesime nem sokuyordu; bu sürümde 10 km ölçekte en büyük alçalma yalnız vadi hücrelerinde (yaklaşık 390 m). Yağışı yeniden hesapla ve kuzey kıyının arkasındaki yağış bandının eski sürüme dönüp dönmediğini bildir.
