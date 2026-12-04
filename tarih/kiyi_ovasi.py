@@ -23,7 +23,7 @@ Y0, Y1, X0, X1 = 2300, 2850, 7600, 8500
 BOLGE = [(7775, 2520), (7900, 2515), (8000, 2525), (8060, 2505), (8150, 2510), (8215, 2545), (8255, 2610), (8265, 2720),
          (8200, 2720), (8180, 2640), (8120, 2600), (8070, 2680), (8000, 2640), (7900, 2610), (7775, 2600)]
 VADI = [(8035, 2569), (8036, 2545), (8034, 2518), (8031, 2495)]
-VADI_YARI_KM, VADI_TABAN_KM = 34.0, 12.0
+VADI_YARI_KM, VADI_TABAN_KM = 26.0, 6.0
 
 
 def sm(t):
@@ -47,21 +47,22 @@ def main():
     # 1. sahil şeridi
     rng = np.random.default_rng(17)
     nz = ndimage.gaussian_filter(rng.standard_normal(E.shape).astype(np.float32), 25); nz /= nz.std() + 1e-6
-    W = 24 + 8 * np.clip(nz, -1.4, 1.4)
-    t = sm((d - 0.5 * W) / (W + 30))
-    F = 0.04 + 0.96 * t ** 1.3
-    yeni = taban * F + ince * np.maximum(F, 0.3)
+    W = 55 + 15 * np.clip(nz, -1.4, 1.4)                           # geçiş kuşağı genişliği (km), kıyı boyunca değişir
+    t = np.clip(d / W, 0, 1)
+    F = 0.22 + 0.78 * (t * t * (3 - 2 * t)) ** 0.8                 # kıyıdan dağa düz ova yok, sürekli yükselen etek
+    yeni = taban * F + ince * np.maximum(F, 0.45)
     yeni = np.minimum(yeni, E)                                     # yalnız alçaltır
     # 2. nehir vadisi
     vp = np.vstack([np.array(VADI[i], float) + (np.array(VADI[i + 1], float) - VADI[i]) * s_
                     for i in range(len(VADI) - 1) for s_ in np.linspace(0, 1, 80)[:, None]])
+    u = np.linspace(0, 1, len(vp)); vp[:, 0] += 5 * np.sin(2 * np.pi * 2.3 * u + 0.7) * np.sin(np.pi * u) ** 0.5   # menderes, düz oluk olmasın
     dv, iv = cKDTree(vp).query(np.c_[xx.ravel(), yy.ravel()]); dv = dv.reshape(E.shape) * KM; tv = (iv / (len(vp) - 1)).reshape(E.shape)
     ust = float(suz(E, 20)[VADI[-1][1] - Y0, VADI[-1][0] - X0])          # vadi başı: çanak tabanının kendi düzeyi
     vt = 3 + (ust - 3) * tv ** 1.6                                 # eksen tabanı
     yan = sm((dv - VADI_TABAN_KM) / (VADI_YARI_KM - VADI_TABAN_KM))
     # yamaç: mevcut arazi tabana doğru çarpımsal iner (doku korunur)
     fy = np.clip((vt + (np.maximum(yeni, vt) - vt) * yan) / np.maximum(yeni, 1), 0, 1)
-    vadi = (taban * fy + ince * np.maximum(fy, 0.25))
+    vadi = (taban * fy + ince * np.maximum(fy, 0.2 + 0.4 * yan))
     vw = sm((VADI_YARI_KM * 1.3 - dv) / 12) * sm((1.0 - tv) / 0.25)        # vadi başı çanağa yumuşakça açılır, yarık kalmaz
     yeni = np.where(vw > 0, np.minimum(yeni, vw * vadi + (1 - vw) * yeni), yeni)
     Yeni = np.where(kara, np.maximum(wb * yeni + (1 - wb) * E, 1.0), E)
