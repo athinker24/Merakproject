@@ -29,7 +29,41 @@ BALKAN = {
 ADA_CARPAN = 1.1
 # Kaynak Sırası'nın güney kolu (sahibin isteği, 11 Aralık): birleşme noktasından dümdüz güneye inmek yerine güneybatıya kıvrılarak
 # iç denizin kuzey kıyısına iner (sahibin çizdiği yay). 2000 px çerçevesi. Kafkas dokusu yeni hat boyunca aynı sırayla örneklenir.
-KAYNAK_GUNEY_HAT = [(958, 368), (941, 408), (922, 440), (895, 467), (856, 486), (816, 503), (790, 536)]          # Ege kara dokusu da biraz kabartılır (Pindos, Batı Anadolu horstları)
+KAYNAK_GUNEY_HAT = [(958, 368), (941, 408), (922, 440), (895, 467), (856, 486), (816, 503), (790, 536)]
+# Güney kol ucuna doğru incelir (sahibin isteği, 11 Aralık): hattın ilk %30'unda tam genişlik, uca doğru genişlik %30'a iner;
+# eksendeki doruk yüksekliği korunur, Kafkas dokusu yana doğru sıkıştırılır (kesilmez).
+KAYNAK_INCEL = {"bas": 0.30, "en_dar": 0.30}
+
+# Kaynakta gerçek veri olmayan yerler (deniz ya da kaynak kutusunun dışı) yansıtma dolgusuyla doluyordu; dolgu düz dikiş çizgileri
+# ve sürtülmüş doku bırakıyordu (sahibin işaretlediği bozulmalar, 11 Aralık). Kutular gerçek karaya genişletilir:
+#   Sibirya güneye 36°K'ye (2'nin doğu kıyısı Moğolistan ve Ordos'a düşüyordu), Mor kuzeye 43°K'ye (doğu ucu).
+KUTU_GENIS = {"Sibirya": (60, 140, 36, 78), "Mor": (62, 100, 24, 43)}
+# 2'nin kuzey kıyısı (Boz Kalkan'ın batısı): hiçbir karşılığın bölgesine girmiyordu, birkaç karşılığın bulanık karışımıyla
+# doluyordu; Tarım'ın büyütülmüş Cungarya yelpazeleri de çapraz sürtülme gibi görünüyordu. Orta Sibirya platosu dokusuyla dolar.
+# 2'nin doğu kıyısı ve Mor'un doğu ucu: Sibirya karşılığı burada Gobi ve Tengger kum tepelerine düşüyordu (çizgi çizgi doku),
+# Mor'un ucundaki kıyı hiçbir karşılığa girmiyordu (bulanık karışım). Yerine Sihote-Alin ve Primorye kıyısı, kuzeydoğu Kore kıyısına
+# kadar: kıyı noktaları yay uzunluğuyla eşlendi (hedef kıyıdan 10 px, kaynak kıyıdan yaklaşık 30 km içeride).
+DOGU_KIYI = {
+    "ad": "DoguKiyi", "kutu": (126, 143, 39, 52), "parca": {"2", "3", "serit"}, "oncelik": 3.0, "yumusak_km": 45, "etiket": [],
+    "nokta": [(1897, 262, 139.95, 49.1), (1934, 300, 138.82, 47.9), (1964, 340, 137.78, 46.81), (1984, 420, 136.07, 45.05),
+              (1988, 500, 134.04, 43.6), (1981, 540, 132.85, 43.0), (1910, 580, 130.13, 42.44), (1920, 620, 129.45, 41.5)],
+    "bolge": [(1740, 300), (1790, 260), (1880, 215), (1960, 240), (2000, 300), (2000, 700), (1925, 710), (1895, 650), (1850, 570),
+              (1780, 450)],
+}
+# İç denizin kuzey kıyısı, Kaynak Sırası'nın ucu ile yağmur seti yarımadası arası (sahibin isteği, 11 Aralık: kıyı ovası geniş
+# olsun; şablonla biçimlenen plato yamacı yapmacık durdu). Gerçek karşılık: Asir ve Yemen'in Kızıldeniz kıyısı. 2000 ile 3000 m
+# plato, vadilerle parçalanmış basamak, 30 ile 60 km genişliğinde Tihame ovası. Kıyı noktaları yay uzunluğuyla eşlendi;
+# 100 km ve 240 km içerideki noktalar kaynağın kıyıya dik iç yönüne. Bu bölgede kiyi_gercek.py şablon uygulamaz.
+BASAMAK = {
+    "ad": "Yemen", "kutu": (38, 47, 12, 22), "carpan": 0.9, "parca": {"2"}, "bolge": [(0, 0)],
+    "kiyi": [((800, 527), (40.2, 20.0)), ((850, 532), (41.105, 18.733)), ((890, 556), (41.97, 17.59)),
+             ((930, 566), (42.557, 16.515)), ((970, 564), (42.826, 15.361)), ((1010, 567), (43.067, 14.206)),
+             ((1030, 572), (43.2, 13.6))],
+    "alan": [(822, 500), (900, 505), (1035, 520), (1040, 600), (822, 600)],
+}
+SIBIRYA_BOLGE = [(1550, 0), (2000, 0), (2000, 250), (1880, 215), (1790, 260), (1740, 300), (1700, 150)]
+SIBIRYA_KUZEY_BOLGE = [(1080, 0), (1560, 0), (1560, 25), (1460, 45), (1400, 62), (1330, 80), (1290, 100), (1270, 130),
+                       (1240, 170), (1150, 170), (1080, 120)]
 
 
 def maske_cercevesi(yol16):
@@ -75,6 +109,9 @@ def taban(yol16):
     eski_ornekle = B.ornekle
     def ornekle(k, ny, nx, s, maske_w, kaynaklar, bukme=None):
         z, deniz = eski_ornekle(k, ny, nx, s, maske_w, kaynaklar, bukme)
+        m = maske_w > 0.3
+        if m.any() and maske_w.max() <= 10:
+            print(f"  {k['ad']}: kaynakta dolgu payı {float((deniz * maske_w)[m].sum() / maske_w[m].sum()):.3f}", flush=True)
         if k["ad"] != "Ege":
             return z, deniz
         zb, _ = eski_ornekle(BALKAN, ny, nx, s, maske_w, kaynaklar, None)
@@ -83,9 +120,101 @@ def taban(yol16):
         print("ada 6: Balkan dokusu alan payı", round(float((w * (maske_w > 0.5)).sum() / max((maske_w > 0.5).sum(), 1)), 3))
         return (z * ADA_CARPAN * (1 - w) + zb * w).astype(np.float32), deniz * 0
     B.ornekle = ornekle
+    for k in B.KARSILIK:
+        if k["ad"] in KUTU_GENIS:
+            k["kutu"] = KUTU_GENIS[k["ad"]]
+        if k["ad"] == "Sibirya":
+            k["bolge"] = SIBIRYA_BOLGE
+    B.KARSILIK.append(DOGU_KIYI)
+    import copy
+    sk = copy.deepcopy([q for q in B.KARSILIK if q["ad"] == "Sibirya"][0])
+    sk.update({"bolge": SIBIRYA_KUZEY_BOLGE, "oncelik": 4.0, "yumusak_km": 35, "etiket": [], "parca": {"2", "serit"}})
+    B.KARSILIK.append(sk)
+    B.sirt_guney = sirt_guney_incelen
+    dogu_mor_duzelt()
     B.bilesik()
+    import shutil
+    shutil.copy("cikti/gercek_taban_z.npy", "cikti/gercek_taban_ham_z.npy")
+    basamak()
+
+
+def basamak():
+    """cikti/gercek_taban_ham_z.npy → BASAMAK bölgesinde Yemen kıyı dokusu → cikti/gercek_taban_z.npy, ağırlık cikti/gercek_basamak_w.npy."""
+    from PIL import ImageDraw
+    z = np.load("cikti/gercek_taban_ham_z.npy"); kara = z > 0; ny, nx = z.shape; s = nx / B.O.GEN
+    k = dict(BASAMAK)
+    n = []
+    for (x, y), (lo, la) in k["kiyi"]:
+        n += [(x, y, lo, la), (x, y - 25, lo + 0.66, la + 0.36), (x, y - 60, lo + 1.58, la + 0.87)]
+    k["nokta"] = n
+    im = Image.new("F", (nx, ny), 0.0)
+    ImageDraw.Draw(im).polygon([(x * s, y * s) for x, y in k["alan"]], fill=1.0)
+    W = ndimage.gaussian_filter(np.asarray(im), 12.0) * kara
+    A, deniz = B.ornekle(k, ny, nx, s, (W > 1e-3).astype(np.float32), {}, None)
+    m = W > 0.5
+    print("basamak: kaynakta dolgu payı", round(float(deniz[m].mean()), 3), "ortanca/p90 önce", np.percentile(z[m], [50, 90]).round(),
+          "sonra", np.percentile(A[m], [50, 90]).round(), flush=True)
+    z = np.where(kara, np.maximum(z * (1 - W) + A * W, 1.0), z).astype(np.float32)
+    np.save("cikti/gercek_taban_z.npy", z)
+    np.save("cikti/gercek_basamak_w.npy", W.astype(np.float32))
+
+
+def dogu_mor_duzelt():
+    """benzer.dogu_mor'un ucu: son iki denetim noktası (1955, 482) ve (1985, 455) eşlemeyi kuzey güney yönünde 5 ile 20 kat
+    esnetiyordu (ucta dikey çizgiler, sahibin işaretlediği bozulma). Eşlemeden çıkarılır; sıranın hedef hattı aynı kalır."""
+    import inspect, textwrap
+    kod = textwrap.dedent(inspect.getsource(B.dogu_mor))
+    eski_n = """(1920, 505, 70.9, 36.2), (1955, 482, 69.4, 35.7), (1985, 455, 67.9, 35.0)]"""
+    assert eski_n in kod
+    kod = kod.replace(eski_n, "(1920, 505, 70.9, 36.2)]")
+    eski_c = """c = np.array([p[:2] for p in k["nokta"][2:]], float)"""
+    assert eski_c in kod
+    kod = kod.replace(eski_c, """c = np.array([(1500, 614), (1630, 628), (1700, 628), (1760, 600), (1820, 540), (1870, 515), (1920, 505), (1955, 482),
+                  (1985, 455)], float)""")
+    exec(compile(kod, "dogu_mor_duzelt", "exec"), B.__dict__)
+
+
+def sirt_guney_incelen(z, kara, s, kaynaklar):
+    """benzer.sirt_guney ile aynı, ama genişlik hat boyunca uca doğru daralır ve doku yana doğru sıkıştırılır."""
+    from scipy.spatial import cKDTree
+    g = B.SIRT_GUNEY; O = B.O
+    c = np.array(g["cizgi"], float)
+    pts = np.vstack([c[i] + (c[i + 1] - c[i]) * t for i in range(len(c) - 1) for t in np.linspace(0, 1, 60)[:, None]]) * s
+    pts = pts[np.r_[True, np.any(np.diff(pts, axis=0) != 0, axis=1)]]
+    L = np.r_[0, np.cumsum(np.hypot(*np.diff(pts, axis=0).T))]; T = L / L[-1]
+    ny, nx = z.shape; hk = O.KM_PX / s
+    r0, r1 = max(int(c[:, 1].min() * s) - 30, 0), min(int(c[:, 1].max() * s) + 160, ny)
+    c0, c1 = max(int(c[:, 0].min() * s) - 300, 0), min(int(c[:, 0].max() * s) + 300, nx)
+    yy, xx = np.mgrid[r0:r1, c0:c1]
+    d, i = cKDTree(pts).query(np.stack([xx.ravel(), yy.ravel()], 1))
+    d = d.reshape(xx.shape) * hk; i = i.reshape(xx.shape); t = T[i]
+    u = np.clip((t - KAYNAK_INCEL["bas"]) / (1 - KAYNAK_INCEL["bas"]), 0, 1)
+    f = 1 - (1 - KAYNAK_INCEL["en_dar"]) * u * u * (3 - 2 * u)
+    f = ndimage.gaussian_filter(f, 6)                                 # en yakın nokta sıçramaları yumuşasın
+    alan = np.zeros((ny, nx), np.float32); alan[r0:r1, c0:c1] = (d < g["serit_km"] * 1.4)
+    tex, _ = B.ornekle(g["karsilik"], ny, nx, s, alan, kaynaklar, None)
+    tex = tex[r0:r1, c0:c1]
+    # yana sıkıştırma: p' = q + (p − q) / f
+    qy, qx = pts[i, 1], pts[i, 0]
+    py = qy + (yy - qy) / f; px = qx + (xx - qx) / f
+    tex = ndimage.map_coordinates(tex, [py - r0, px - c0], order=1, mode="nearest")
+    de = d / f
+    sirt = tex + g["kabarti"] * np.exp(-(de / g["yari_km"]) ** 2)
+    sirt = np.maximum(sirt, g["taban"] * np.exp(-(de / g["taban_km"]) ** 2))
+    ust = g["ust"] - 300
+    sirt = np.where(sirt > ust, ust + 300 * np.tanh((sirt - ust) / 300), sirt)
+    w = np.clip((g["serit_km"] - de) / 60, 0, 1)
+    w = w * np.clip((yy / s - 356) / 9, 0, 1)
+    alt = z[r0:r1, c0:c1]
+    yeni = alt * (1 - w) + np.maximum(sirt, alt) * w
+    z = z.copy()
+    z[r0:r1, c0:c1] = np.where(kara[r0:r1, c0:c1], yeni, alt)
+    print("Kaynak güney kolu: uca doğru incelen sürüm", flush=True)
+    return z
 
 
 if __name__ == "__main__":
     if sys.argv[1] == "taban":
         taban(sys.argv[2])
+    elif sys.argv[1] == "basamak":
+        basamak()

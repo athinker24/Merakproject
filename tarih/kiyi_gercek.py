@@ -27,8 +27,23 @@ DAG = [(0, 0.0), (0.5, 0.012), (1.5, 0.06), (3.5, 0.15), (7.5, 0.32), (15, 0.5),
 ALCAK = [(0, 0.0), (0.5, 0.03), (1.5, 0.1), (3.5, 0.2), (7.5, 0.32), (15, 0.52), (30, 0.82), (60, 1.0)]
 # kıyıya yakın kuşaklarda karşıtlık üssü (u = (z/S)^γ); 40 km'den içeride 1
 GAMMA = [(0, 1.8), (3.5, 1.6), (7.5, 1.4), (15, 1.25), (30, 1.1), (40, 1.0)]
-KUSAK_SAYI = 24                # 24 piksel ≈ 50 km'ye kadar kuşak kuşak
+KUSAK_SAYI = 76                # 76 piksel ≈ 160 km'ye kadar kuşak kuşak
+# Geniş kıyı ovası (sahibin isteği, 11 Aralık): iç denizin kuzey kıyısında, Kaynak Sırası'nın ucu ile yağmur seti yarımadası
+# arası. Şablon Po ovası ve Kolhis ölçümlerinden (ortanca / iç düzey): Po'da 40 km'ye kadar iç düzeyin %5'inin altı, Kolhis'te
+# 20 km'de %10; burada ova 30 km'de %5, 50 km'de %13, 75 km'de %30, 100 km'de %55, 150 km'de iç düzey (plato kenarı yaklaşık
+# 2°'lik bir basamak); tabana dönüş 48 km yerine 158 km'de biter. Ovada yükseltme yapılmaz (plato kenarında sırt çıkmasın).
+# Bölge 2000 px çerçevesinde çokgen.
+OVA = [(0, 0.0), (1.5, 0.003), (7.5, 0.01), (15, 0.02), (30, 0.05), (50, 0.13), (75, 0.3), (100, 0.55), (125, 0.82), (150, 1.0)]
+OVA_BOLGE = [(805, 470), (880, 462), (960, 462), (1012, 480), (1018, 540), (1012, 610), (805, 610), (795, 520)]
+OVA_EK_KM = 110.0
+OVA_ETKIN = False   # yerine gerçek karşılık (gercek_harita.BASAMAK, Yemen kıyısı): o bölgede şablon uygulanmaz (BASAMAK_W)
+BASAMAK_W = "cikti/gercek_basamak_w.npy"
 SIG_KIYI = 10.0                # kıyı boyu pencere (piksel)
+# Vadiler: 150 km² eşiği ve 380 m/piksel yamaç plato kıyılarında sık, dar ve eşit aralıklı kesikler (tarak dişi) bırakıyordu
+# (sahibin işaretlediği bozulma, 11 Aralık). Eşik 600 km², yamaç 230 m/piksel (yaklaşık 6°), 10 adım: daha seyrek, daha geniş vadiler.
+VADI_ALAN = 600.0
+VADI_YAMAC = 230.0
+VADI_ADIM = 10
 
 
 def sm(t):
@@ -107,12 +122,12 @@ def vadiler(z, kara, d):
     fg = fs.FlowGraph(grid, [fs.SingleFlowRouter(), fs.MSTSinkResolver()])
     fg.update_routes(np.ascontiguousarray(np.where(kara, z, -10.0), dtype=np.float64))
     A = np.asarray(fg.accumulate(np.ascontiguousarray(kara.astype(np.float64)))).reshape(ny, nx) / 1e6
-    kanal = kara & (A > 150) & (d < 45)
+    kanal = kara & (A > VADI_ALAN) & (d < 45)
     egim = 25.0 * (np.maximum(A, 100) / 100.0) ** -0.4            # m/km
     Zc = np.where(kanal, np.minimum(z, egim * np.maximum(d - 0.5 * PX, 0) + 2.0), np.inf).astype(np.float32)
     V = Zc.copy()
-    for _ in range(6):                                            # yamaç: komşudan en çok 380 m yukarı
-        V = np.minimum(V, ndimage.grey_erosion(V, size=(3, 3)) + 380.0)
+    for _ in range(VADI_ADIM):                                    # yamaç: komşudan en çok VADI_YAMAC m yukarı
+        V = np.minimum(V, ndimage.grey_erosion(V, size=(3, 3)) + VADI_YAMAC)
     w = sm((48.0 - d) / 10.0)
     yeni = np.where(kara & np.isfinite(V), np.minimum(z, w * np.minimum(z, V) + (1 - w) * z), z)
     return yeni.astype(np.float32), int(kanal.sum())
@@ -133,6 +148,11 @@ def main():
     nz = ndimage.gaussian_filter(rng.standard_normal(z.shape).astype(np.float32), 20.0); nz /= nz.std() + 1e-9
     kv = np.exp(0.33 * np.clip(nz, -1.6, 1.6))
     dt = de * ks * kv
+    from PIL import Image, ImageDraw
+    im = Image.new("F", (z.shape[1], z.shape[0]), 0.0); o = z.shape[1] / 2000.0
+    if OVA_ETKIN:
+        ImageDraw.Draw(im).polygon([(x * o, y * o) for x, y in OVA_BOLGE], fill=1.0)
+    Wg = ndimage.gaussian_filter(np.asarray(im), 10.0)
     # iç kesim düzeyi
     I1, c1 = maske_ort(z, kara & (d >= 30) & (d <= 70), 15.0)
     I2, c2 = maske_ort(z, kara & (d >= 8), 15.0)
@@ -142,20 +162,26 @@ def main():
     # şablon karışımı
     wd = sm((I - 200.0) / 600.0)
     r = wd * egri(dt, DAG) + (1 - wd) * egri(dt, ALCAK)
+    r = Wg * egri(dt, OVA) + (1 - Wg) * r
     T = I * r * 1.15                                            # ortalama, ortancanın üstündedir (sağa çarpık dağılım)
     S = kusak_ortalama(z, bin_, kara)
     g = egri(dt, GAMMA)
     u = (np.maximum(z, 1.0) / np.maximum(S, 1.0)) ** g
     M = kusak_ortalama(u, bin_, kara)
     yeni = T * u / np.maximum(M, 1e-6)
-    yeni = np.minimum(yeni, z * 1.25 + 30.0)                    # kıyı biçimlendirmesi kayda değer yükseltme yapmaz
-    gecis = sm((48.0 - d) / 12.0)                               # 36 ile 48 km arasında tabana döner
+    yeni = np.minimum(yeni, z * (1.25 - 0.25 * Wg) + 30.0 * (1 - Wg))   # kıyı biçimlendirmesi kayda değer yükseltme yapmaz
+    Dg = 48.0 + OVA_EK_KM * Wg
+    gecis = sm((Dg - d) / (Dg / 4.0))                           # 36 ile 48 km arasında (ovada 118 ile 158 km) tabana döner
     yeni = np.where(kara, np.maximum(gecis * yeni + (1 - gecis) * z, 1.0), z).astype(np.float32)
     yeni, nk = vadiler(yeni, kara, d)
     print("vadi kanal hücresi", nk)
     once_delta = yeni.copy()
     yeni, agizlar, A = deltalar(yeni, kara, d)
     yeni = np.where(kara, np.maximum(yeni, 1.0), z).astype(np.float32)
+    import os
+    if os.path.exists(BASAMAK_W):                                 # gerçek kıyı karşılığı olan bölge: taban aynen kalır
+        Wb = np.load(BASAMAK_W)
+        yeni = np.where(kara, Wb * z + (1 - Wb) * yeni, z).astype(np.float32)
     np.save(cik, yeni)
     np.save(cik.replace(".npy", "_delta_oncesi.npy"), once_delta)
     print("delta sayısı", len(agizlar), "en büyük", agizlar[:5])

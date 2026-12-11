@@ -114,3 +114,23 @@ Gerçek dağ kıyılarının ortanca profili 0,01 / 0,06 / 0,14 / 0,29 / 0,45 / 
 ## 5. Sınırlar
 
 Fiyort kıyısı ve ria gibi biçimler kıyı çizgisinin kendisini değiştirmeyi gerektirir; kara maskesi sahibe ait olduğu için değiştirilmedi. Deniz ve batimetri sahibin dosyasından aynen alındı, kıyı önü eğimi (Athanasiou ve ark.) bu yüzden uygulanmadı. Ölçüm z8 çözünürlüğündedir (yaklaşık 0,45 km); harita 2,1 km/piksel olduğundan 1 km altındaki ayrıntı (kumsal, cep koy) temsil edilemez. Yüksek platoların kıyısında (iç denizin kuzeyi) vadi kesikleri benzer aralıklarla dizildiği için kıyı yer yer düzenli tarak görünümündedir. Kıta 2'nin kuzeydoğusunda iki karşılık dokusunun birleştiği bir çapraz dikiş görülebilir; bu çalışmada ele alınmadı.
+
+## 6. İkinci tur düzeltmeler (11 Aralık)
+
+**Kaynakta veri olmayan yerler.** Her karşılık için hedef karanın kaynakta denize ya da kaynak kutusunun dışına düşen payı ölçüldü (yansıtma dolgusu payı). En yüksek paylar Baja (yaklaşık %90), Sumatra (%50), Ege (%35, Balkan dokusuyla kapatıldı) ve Sibirya (%28) idi. Sahibin işaretlediği bozulmaların kaynağı:
+2'nin doğu kıyısındaki düz çapraz çizgi, Sibirya kutusunun 44°K güney sınırında dolgunun başladığı çizgiydi.
+Kutu 36°K'ye genişletildiğinde bu bölge Gobi ve Tengger kum tepelerine düştü ve çizgili göründü. Bu yüzden bölgeye ayrı bir karşılık verildi: Sihote-Alin, Primorye ve kuzeydoğu Kore kıyısı. Eşlemede kıyı noktaları yay uzunluğuyla eşlendi; kaynakta dolgu payı %0,3.
+Mor'un doğu ucundaki dikey çizgiler eşlemenin son iki denetim noktasından geliyordu. Bu noktalar dokuyu kuzey güney yönünde 5 ile 20 kat esnetiyordu; çıkarıldıklarında esneme oranı 1,1'e indi. Ucun yanındaki kıyı hiçbir karşılığa girmediği için bulanık bir karışımla doluyordu; artık doğu kıyı karşılığının içinde.
+2'nin kuzey kıyısındaki (Boz Kalkan'ın batısı) sürtülmüş doku iki nedenden geliyordu. Bir kısmı hiçbir karşılığın bölgesine girmiyordu, kalanı Tarım karşılığının 2,2 kat büyütülmüş Cungarya yelpazeleriydi. Bu kıyıya Orta Sibirya platosu dokusu (Taymır, Anabar, Putorana) verildi.
+
+**Kaynak Sırası'nın ucu.** Güney kolun genişliği hattın ilk %30'unda tamdır, uca doğru %30'a iner. Kafkas dokusu kesilmez, yana doğru sıkıştırılır; eksendeki doruk yüksekliği korunur.
+
+**İç denizin kuzey kıyısı.** Plato 2000 ile 2400 m; şablonla biçimlenen yamaç tek tip bir rampa gibi duruyordu. Kaynak Sırası'nın ucu ile yağmur seti yarımadası arasındaki kıyıya gerçek bir karşılık konuldu: Asir ve Yemen'in Kızıldeniz kıyısı. Bu kıyıda 30 ile 60 km genişliğinde Tihame ovası, vadilerle parçalanmış bir basamak ve 2000 ile 3000 m'lik bir plato vardır. Eşlemede kıyı noktaları yay uzunluğuyla eşlendi, içerideki noktalar kıyıya dik iç yöne konuldu. Kaynakta dolgu payı %11. Bu bölgede şablon uygulanmaz.
+
+**Vadiler.** Plato kıyılarında sık ve eşit aralıklı kesikler tarak dişi gibi görünüyordu. Bunun için vadi eşiği 150 km²'den 600 km²'ye çıkarıldı, yamaç sınırı 380 m/pikselden 230 m/piksele indirildi. Böylece vadiler daha seyrek ve daha geniş.
+
+**Orta ada (6).** Kıyı çizgisi ilk taslağın kıyısına (maske.png) döndü (ada_kiyi.py). Güncel haritada batı kol ve güneydoğu lob parçalanmıştı. Ada bölgesinde artık 12 parça var: ana ada ve eski uydu adaları.
+
+**Doğrulama (son harita).** Dağ kıyıları: sahil oranı 0,15; 200/500/1000 m'ye ulaşma uzaklığı 4,2 / 8,4 / 17,8 km; kuşak ortanca/I 0,05 / 0,16 / 0,32 / 0,57 / 0,99. Orta kıyılar: sahil oranı 0,36. Alçak kıyılar: sahil oranı 0,78. Değerler ölçülen gerçek aralıkların içindedir.
+
+**Kalan sınırlar.** Baja (7) ve Sumatra (3'ün doğusu) karşılıklarının kaynakta dolgu payı hâlâ yüksek. Bu bölgeler işaretlenmediği için değiştirilmedi. Yağmur seti yarımadası ile koyun kıyısı hâlâ şablonla biçimleniyor.
