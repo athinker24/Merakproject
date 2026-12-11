@@ -191,24 +191,18 @@ def apenin_sirt(z, kara, s):
 # ovasına (burada koyun güneyindeki alçak kuşak) içbükey. "Küçük": yükseklik CARPAN ile, yarı genişlik yaklaşık 55 km.
 # Yalnız yükseltir (mevcut arazinin üstüne çıkar); uçlarda incelir.
 CARPISMA = {
-    # Sahibin ikinci çizimi (11 Aralık, "çarpışma yönüne uygun olmalı"): yarımada batıya doğru ilerleyip Sarı önülkesine çarpar.
-    # Kuşak, çarpan kütlenin burnunu at nalı gibi sarar; batıya dışbükey. Kuzey kol koyun güneybatı kıyısındaki eski sırttan
-    # başlar, batıdaki cephe kuzey güney uzanır (çarpışma yönüne dik, en yüksek kesim), güney kol doğuya dönüp Apeninlere bağlanır.
-    # İçerisi Po ovası gibi alçak ön havza kalır. Kaynak: İtalya'da Adria'nın kuzeye itmesiyle oluşan yay, 90° döndürülmüş hali:
-    # Dinaridlerin kuzey ucu, Doğu Alpler, Orta Alpler (cephe), Batı Alpler, Deniz ve Ligurya Alpleri, Ligurya Apeninleri.
-    "cizgi": [(1795, 2205), (1755, 2195), (1718, 2178), (1688, 2150), (1660, 2118), (1628, 2097), (1597, 2103),
-              (1578, 2138), (1571, 2188), (1578, 2240), (1596, 2281), (1626, 2308), (1666, 2318), (1708, 2309),
-              (1748, 2292), (1785, 2283), (1815, 2290)],
-    "yari_km": 60.0,
-    "omurga": [(15.40, 45.60, 70), (14.50, 46.45, 80), (13.20, 46.80, 100), (12.00, 47.00, 110), (10.80, 46.75, 110),
-               (9.60, 46.50, 100), (8.30, 46.30, 90), (7.30, 45.95, 85), (6.90, 45.55, 85), (6.95, 45.10, 85),
-               (7.05, 44.70, 80), (7.20, 44.30, 70), (7.55, 44.15, 60), (8.10, 44.20, 60), (8.70, 44.45, 70),
-               (9.30, 44.55, 90)],
-    "kutu": (5.6, 16.4, 43.6, 47.9), "z": 7, "oran": (0.8, 1.15),
-    # boy boyunca çarpan (t, kat) ve doğrultuya bağlı çarpan: hat çarpışma yönüne (batı) dik uzandıkça tam, paralel uzandıkça az
-    "carpan": ((0.0, 0.6), (0.25, 0.78), (1.0, 0.78)), "cephe": (0.6, 1.0),   # ilk istek "küçük": gerçek Alplerin yaklaşık %78i
-    "kesir": (-1.6, -1.0, -0.5, 0.0, 0.5, 1.0, 1.6), "uc_bas": 0.10, "uc_son": 0.12,
-    "bel": (0.80, 0.90, 600.0, 30.0),   # Ligurya eşiği: t başlangıç, t tam, ek yükseklik m, yarı genişlik km
+    # sahibin kaba çizimi (11 Aralık): kuzeyden Sarı ön havzasının doğu kenarı boyunca güneye iner, güneyde doğuya dönüp
+    # Apenin orta hattına (x 1749) bağlanır; İtalya'daki Batı Alpler, Deniz Alpleri, Ligurya Alpleri, Apeninler geçişi gibi
+    "cizgi": [(1599, 2102), (1588, 2144), (1586, 2187), (1593, 2240), (1607, 2277), (1630, 2295), (1662, 2297),
+              (1694, 2288), (1722, 2275), (1749, 2270), (1772, 2278), (1795, 2286)],
+    "yari_km": 55.0,
+    # Batı Alpler yayı kuzeyden güneye ve doğuya: Mont Blanc, Graya, Kotiyen, Monviso, Deniz Alpleri, Ligurya Alpleri,
+    # Ligurya Apeninleri (APENIN omurgasının başı 9,6° 44,55° ile birleşir)
+    "omurga": [(6.88, 45.80, 90), (6.95, 45.45, 90), (6.95, 45.10, 85), (7.05, 44.70, 80), (7.20, 44.30, 70),
+               (7.55, 44.15, 60), (8.10, 44.20, 60), (8.70, 44.45, 70), (9.30, 44.55, 90)],
+    "kutu": (5.6, 9.8, 43.6, 46.4), "z": 7, "carpan": ((0.0, 0.6), (0.5, 0.7), (0.7, 1.05), (1.0, 1.1)), "oran": (0.8, 1.1),   # Apenine yaklaştıkça tam yükseklik
+    "kesir": (-1.6, -1.0, -0.5, 0.0, 0.5, 1.0, 1.6), "uc_bas": 0.12, "uc_son": 0.14,
+    "bel": (0.5, 0.68, 650.0, 30.0),   # t başlangıç, t tam, ek yükseklik m, yarı genişlik km
 }
 
 
@@ -236,10 +230,7 @@ def carpisma_sirt(z, kara, s):
     A, deniz = B.ornekle(k, *z.shape, s, (W > 1e-3).astype(np.float32), {}, None)
     cp = np.array(g["carpan"], float)
     Tt = np.zeros(z.shape, np.float32); Tt[r0:r1, c0:c1] = tt
-    tg = np.gradient(pts, axis=0); tg /= np.hypot(*tg.T)[:, None] + 1e-9
-    ty = ndimage.gaussian_filter1d(np.abs(tg[:, 1]), 12)                     # 1: kuzey güney (çarpışmaya dik), 0: doğu batı
-    Ty = np.zeros(z.shape, np.float32); Ty[r0:r1, c0:c1] = ty[i.reshape(xx.shape)]
-    A = A * np.interp(Tt, cp[:, 0], cp[:, 1]) * (g["cephe"][0] + (g["cephe"][1] - g["cephe"][0]) * Ty)
+    A = A * np.interp(Tt, cp[:, 0], cp[:, 1])
     # Bel (Liguria eşiği): kaynakta sırt dar ve denize yakın, Alpler ile Apeninler arası sönük kalıyordu; eksene yakın
     # yumuşak bir taban eklenir, doku A'dan gelir. Yalnız hattın son yarısında (Apenin köküne yaklaşırken) etkin.
     D = np.full(z.shape, 1e9, np.float32); D[r0:r1, c0:c1] = d

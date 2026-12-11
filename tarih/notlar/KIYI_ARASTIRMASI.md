@@ -161,11 +161,3 @@ birleşme kesimi sönük kalıyordu; hattın son yarısına eksene yakın 650 m'
 Yükseklik çarpanı yay boyunca 0.6'dan Apenin köküne doğru 1.1'e çıkar. Apenin rampası (`kok_x` 1735–1775) ile eski sırtın
 bastırılması (`bastir_x` 1680–1740) ayrıldı; böylece iki sıra üst üste biner, arada boşluk kalmaz. Çarpışma kuşağında dolgu payı
 0.116, p90 682 → 1675 m, en yüksek 2701 m. Kara maskesi değişmedi.
-
-Düzeltme (aynı gün, sahibin ikinci çizimi: "çarpışma yönüne uygun olmalı"): yarımada batıya ilerler. Önceki hat güneyde
-doğu batı uzanıp Apeninlerle birleşiyordu; bu kesim çarpışma yönüne paralel olduğundan yanlıştı. Yeni kuşak çarpan kütlenin
-burnunu at nalı gibi sarar ve batıya dışbükeydir: kuzey kol koyun güneybatı kıyısındaki eski sırttan başlar, batıdaki cephe
-kuzey güney uzanır, güney kol doğuya dönüp Apeninlere bağlanır; içerisi Po ovası gibi alçak ön havzadır. Kaynak İtalya'daki
-yayın 90° döndürülmüş halidir (Adria kuzeye iter, burada yarımada batıya): Dinaridlerin kuzey ucu, Doğu Alpler, Orta Alpler,
-Batı Alpler, Deniz ve Ligurya Alpleri, Ligurya Apeninleri. Yükseklik doğrultuya bağlıdır: çarpışmaya dik kesimde tam,
-paralel kesimde %60; genel kat 0.78 ("küçük"). Dolgu payı 0.017, p90 741 → 1784 m, en yüksek 3099 m.
