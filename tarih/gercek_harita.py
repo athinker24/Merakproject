@@ -181,18 +181,21 @@ def apenin_sirt(z, kara, s):
     return z, bolge
 
 
-# Çarpışma sırası (sahibin isteği: "aynı yarımadanın çarpması sonucu yükselmiş bağlantılı bir sıra, küçük"): yarımada köküyle
-# anakaraya çarptığı yerde, Apenin kökünden ayrılıp koyun batı yakası boyunca kuzeye kıvrılan yay. Karşılığı Adriya'nın Avrupa'ya
+# Çarpışma sırası (sahibin isteği: "aynı yarımadanın çarpması sonucu yükselmiş bağlantılı bir sıra, küçük"; hattı sahip çizdi):
+# yarımada köküyle anakaraya çarptığı yerde, kökün batısında kuzeyden güneye uzanan, batıya şişkin yay. Karşılığı Adriya'nın Avrupa'ya
 # çarpmasıyla yükselen Batı Alpler yayı (Ligurya Alpleri, Deniz Alpleri, Kotiyen, Graya, Mont Blanc); yay İtalya'daki gibi Po
-# ovasına (burada koyun güneyindeki alçak kuşak) içbükey. "Küçük": yükseklik CARPAN ile, yarı genişlik yaklaşık 45 km.
+# ovasına (burada koyun güneyindeki alçak kuşak) içbükey. "Küçük": yükseklik CARPAN ile, yarı genişlik yaklaşık 55 km.
 # Yalnız yükseltir (mevcut arazinin üstüne çıkar); uçlarda incelir.
 CARPISMA = {
-    "cizgi": [(1765, 2252), (1735, 2240), (1708, 2218), (1688, 2185), (1674, 2148), (1667, 2110), (1668, 2072)],
-    "yari_km": 45.0,
-    "omurga": [(8.10, 44.20, 60), (7.55, 44.15, 60), (7.15, 44.35, 70), (7.05, 44.70, 80), (6.95, 45.10, 85),
-               (6.95, 45.45, 90), (6.88, 45.80, 90)],
-    "kutu": (5.6, 9.2, 43.6, 46.4), "z": 7, "carpan": 0.55, "oran": (0.8, 1.6),
-    "kesir": (-1.6, -1.0, -0.5, 0.0, 0.5, 1.0, 1.6), "uc_son": 0.25,
+    # sahibin çizdiği hat (11 Aralık): yayın kuzey ucundan Sarı ön havzası boyunca güneye, batıya şişip güney kıyısına
+    "cizgi": [(1681, 2117), (1662, 2144), (1641, 2187), (1630, 2231), (1625, 2281), (1631, 2325), (1644, 2369),
+              (1659, 2397), (1681, 2419), (1699, 2441)],
+    "yari_km": 55.0,
+    # Batı Alpler yayı kuzeyden güneye: Mont Blanc, Graya, Kotiyen, Monviso, Deniz Alpleri, Ligurya Alpleri
+    "omurga": [(6.88, 45.80, 90), (6.95, 45.45, 90), (6.95, 45.10, 85), (7.05, 44.70, 80), (7.15, 44.35, 70),
+               (7.55, 44.15, 60), (8.10, 44.20, 60)],
+    "kutu": (5.6, 9.2, 43.6, 46.4), "z": 7, "carpan": 0.55, "oran": (0.8, 1.1),   # 1,6'da enine sıkışma taranmış çizgiler veriyordu
+    "kesir": (-1.6, -1.0, -0.5, 0.0, 0.5, 1.0, 1.6), "uc_bas": 0.12, "uc_son": 0.15,
 }
 
 
@@ -212,8 +215,8 @@ def carpisma_sirt(z, kara, s):
     d, i = cKDTree(pts).query(np.stack([xx.ravel(), yy.ravel()], 1))
     d = d.reshape(xx.shape) * 2.1; tt = (i / (len(pts) - 1)).reshape(xx.shape)
     b = np.clip((1 - tt) / g["uc_son"], 0, 1)
-    # baş Apenin köküne bağlanır (incelmez); yalnız kuzey ucu incelir
-    uc = b * b * (3 - 2 * b)
+    a = np.clip(tt / g["uc_bas"], 0, 1)
+    uc = (a * a * (3 - 2 * a)) * (b * b * (3 - 2 * b))
     W = np.zeros(z.shape, np.float32)
     W[r0:r1, c0:c1] = np.exp(-(d / g["yari_km"]) ** 2) * uc
     W *= kara
