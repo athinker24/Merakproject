@@ -30,7 +30,8 @@ ADA_CARPAN = 1.1
 # Kaynak Sırası'nın güney kolu (sahibin isteği, 11 Aralık): birleşme noktasından dümdüz güneye inmek yerine güneybatıya kıvrılarak
 # iç denizin kuzey kıyısına iner (sahibin çizdiği yay). 2000 px çerçevesi. Kafkas dokusu yeni hat boyunca aynı sırayla örneklenir.
 # İkinci istek (11 Aralık): kol denize ulaşmaz; doğusundaki platonun kenarını biraz güneye geçtikten sonra incelerek biter.
-KAYNAK_GUNEY_HAT = [(958, 368), (941, 408), (922, 440), (895, 467), (868, 483), (846, 497)]
+# Üçüncü istek: biraz daha güneybatıya, sahibin çizdiği noktaya (836, 504) kadar uzar; yine incelerek biter.
+KAYNAK_GUNEY_HAT = [(958, 368), (941, 408), (922, 440), (895, 467), (868, 483), (848, 496), (836, 504)]
 # Güney kol ucuna doğru incelir (sahibin isteği, 11 Aralık): hattın ilk %30'unda tam genişlik, uca doğru genişlik %30'a iner;
 # eksendeki doruk yüksekliği korunur, Kafkas dokusu yana doğru sıkıştırılır (kesilmez).
 KAYNAK_INCEL = {"bas": 0.30, "en_dar": 0.30, "son_bas": 0.72, "son_kalan": 0.08}   # son %28: yükseklik de söner
@@ -73,6 +74,20 @@ BASAMAK = {
     "bati_x": (850.0, 790.0), "bati_cek_px": 0.0,     # Kaynak Sırası artık denize inmiyor: batı uç çekilmez
     "sira_koru": [],   # sıra artık bu bölgeye girmiyor; eski dikdörtgen koruma alanı blok bırakıyordu
 }
+# Kaynak Sırası'nın ucu ile plato kenarı arasındaki eşik (sahibin isteği, 11 Aralık: yağmur kaçmasın). Sıranın ucundan doğu
+# kuzeydoğuya, platonun basamak kenarına bağlanan kısa bir sırt; doku sıranın kendi karşılığından (Kafkas orta kesimi).
+# 2000 px çerçevesi; kaynak noktaları yaklaşık aynı ölçekte Büyük Kafkas sırtı boyunca.
+BAGLANTI = {
+    "etkin": False,   # sahip istemedi (ekstra sıra gibi durdu); yerine plato köprüsü (PLATO_KOPRU)
+    "cizgi": [(856, 499), (868, 500), (886, 494), (906, 487)],
+    "kaynak": [(42.0, 43.3), (42.5, 43.2), (43.3, 43.0), (44.2, 42.75)],
+    "kabarti": 550.0, "yari_km": 22.0, "taban": 1900.0, "taban_km": 11.0, "serit_km": 42.0, "dogu_sonum": 0.35, "bati_sonum": 0.2,
+}
+# Kaynak Sırası'nın ucu ile doğudaki plato arasındaki boğaz (500 ile 900 m) plato kenarı düzeyine kaldırılır; yeni sıra eklenmez,
+# yerin kendi dokusu korunur: yumuşatılmış yüzey plato kenarı düzeyine (yaklaşık 1500 m) dolar, ince doku üstüne eklenir;
+# zaten yüksek olan yer kaldırılmaz. Sahibin isteği, 11 Aralık.
+PLATO_KOPRU = {"cokgen": [(854, 487), (866, 485), (885, 492), (893, 505), (889, 519), (868, 523), (857, 515), (851, 501)],
+               "duzey": 1500.0, "c": 0.5, "yumusak_px": 4.0}   # düzeyin altındaki yer düzeye dolar; yüksek yer değişmez
 SIBIRYA_BOLGE = [(1550, 0), (2000, 0), (2000, 250), (1880, 215), (1790, 260), (1740, 300), (1700, 150)]
 SIBIRYA_KUZEY_BOLGE = [(1080, 0), (1560, 0), (1560, 25), (1460, 45), (1400, 62), (1330, 80), (1290, 100), (1270, 130),
                        (1240, 170), (1150, 170), (1080, 120)]
@@ -182,6 +197,9 @@ def basamak():
     print("basamak: kaynakta dolgu payı", round(float(deniz[m].mean()), 3), "ortanca/p90 önce", np.percentile(z[m], [50, 90]).round(),
           "sonra", np.percentile(A[m], [50, 90]).round(), flush=True)
     z = np.where(kara, np.maximum(z * (1 - W) + A * W, 1.0), z).astype(np.float32)
+    if BAGLANTI.get("etkin", True):
+        z = baglanti(z, kara, s)
+    z = plato_kopru(z, kara, s)
     np.save("cikti/gercek_taban_z.npy", z)
     np.save("cikti/gercek_basamak_w.npy", W.astype(np.float32))
 
@@ -199,6 +217,61 @@ def dogu_mor_duzelt():
     kod = kod.replace(eski_c, """c = np.array([(1500, 614), (1630, 628), (1700, 628), (1760, 600), (1820, 540), (1870, 515), (1920, 505), (1955, 482),
                   (1985, 455)], float)""")
     exec(compile(kod, "dogu_mor_duzelt", "exec"), B.__dict__)
+
+
+def plato_kopru(z, kara, s):
+    from PIL import ImageDraw
+    g = PLATO_KOPRU; ny, nx = z.shape
+    im = Image.new("F", (nx, ny), 0.0)
+    ImageDraw.Draw(im).polygon([(x * s, y * s) for x, y in g["cokgen"]], fill=1.0)
+    w = np.clip(ndimage.gaussian_filter(np.asarray(im), g["yumusak_px"] * s) * 1.5, 0, 1) * kara
+    def suz(f, sg):
+        return ndimage.gaussian_filter(np.where(kara, f, 0), sg) / np.maximum(ndimage.gaussian_filter(kara.astype(np.float32), sg), 1e-3)
+    taban = suz(z, 4.4); ince = z - taban
+    y = taban + w * np.maximum(g["duzey"] - taban, 0) + ince * (1 + g["c"] * w)
+    m = w > 0.5
+    once = np.percentile(z[m], [10, 50, 90]).round()
+    z = np.where(kara, np.maximum(z, y), z).astype(np.float32)
+    print("plato köprüsü: p10/50/90 önce", once, "sonra", np.percentile(z[m], [10, 50, 90]).round(), flush=True)
+    return z
+
+
+def baglanti(z, kara, s):
+    """BAGLANTI hattı boyunca Kafkas dokulu kısa sırt; batıda Kaynak Sırası'nın ucuna kaynaşır, doğu ucunda platoya karışır."""
+    from scipy.spatial import cKDTree
+    g = BAGLANTI; O = B.O; hk = O.KM_PX / s
+    c = np.array(g["cizgi"], float)
+    pts = np.vstack([c[i] + (c[i + 1] - c[i]) * t for i in range(len(c) - 1) for t in np.linspace(0, 1, 60)[:, None]]) * s
+    pts = pts[np.r_[True, np.any(np.diff(pts, axis=0) != 0, axis=1)]]
+    L = np.r_[0, np.cumsum(np.hypot(*np.diff(pts, axis=0).T))]; T = L / L[-1]
+    ny, nx = z.shape
+    r0, r1 = max(int(c[:, 1].min() * s) - 80, 0), min(int(c[:, 1].max() * s) + 80, ny)
+    c0, c1 = max(int(c[:, 0].min() * s) - 80, 0), min(int(c[:, 0].max() * s) + 80, nx)
+    yy, xx = np.mgrid[r0:r1, c0:c1]
+    d, i = cKDTree(pts).query(np.stack([xx.ravel(), yy.ravel()], 1))
+    d = d.reshape(xx.shape) * hk; t = T[i.reshape(xx.shape)]
+    k = dict(B.SIRT_GUNEY["karsilik"]); k["ad"] = "KafkasBaglanti"
+    k["nokta"] = [(x, y, lo, la) for (x, y), (lo, la) in zip(g["cizgi"], g["kaynak"])]
+    alan = np.zeros((ny, nx), np.float32); alan[r0:r1, c0:c1] = d < g["serit_km"] * 1.3
+    tex, _ = B.ornekle(k, ny, nx, s, alan, {}, None)
+    tex = tex[r0:r1, c0:c1]
+    sirt = tex + g["kabarti"] * np.exp(-(d / g["yari_km"]) ** 2)
+    sirt = np.maximum(sirt, g["taban"] * np.exp(-(d / g["taban_km"]) ** 2))
+    ust = B.SIRT_GUNEY["ust"] - 300
+    sirt = np.where(sirt > ust, ust + 300 * np.tanh((sirt - ust) / 300), sirt)
+    u = np.clip((t - (1 - g["dogu_sonum"])) / g["dogu_sonum"], 0, 1)
+    ub = np.clip(t / g["bati_sonum"], 0, 1)                         # batı ucu sıranın içinde başlar, yuvarlak baş bırakmasın
+    ote = (i.reshape(xx.shape) == 0)
+    w = np.clip((g["serit_km"] - d) / 25, 0, 1) * (1 - 0.6 * u * u * (3 - 2 * u)) * (0.3 + 0.7 * ub * ub * (3 - 2 * ub))
+    w = np.where(ote, w * np.exp(-d / 12.0), w)
+    w = ndimage.gaussian_filter(w, 2)
+    alt = z[r0:r1, c0:c1]
+    yeni = alt * (1 - w) + np.maximum(sirt, alt) * w
+    m = (d < 15) & kara[r0:r1, c0:c1]
+    print("bağlantı sırtı: hat üstü ortanca/en düşük önce", np.percentile(alt[m], [50, 0]).round(), "sonra",
+          np.percentile(yeni[m], [50, 0]).round(), flush=True)
+    z = z.copy(); z[r0:r1, c0:c1] = np.where(kara[r0:r1, c0:c1], yeni, alt)
+    return z
 
 
 def sirt_guney_incelen(z, kara, s, kaynaklar):
