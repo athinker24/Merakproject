@@ -168,3 +168,9 @@ Sahibin isteği: Apeninler ve çarpışma kuşağı denemeleri geri alındı; `g
 APENIN ve CARPISMA yok) döndürüldü. Küçük su deliklerinin doldurulması (`delik_doldur.py`, `hm_ada3.png`) korunur; o adım
 girdiyi değiştirir, sırtlarla ilgisi yoktur. Baja kolu sayıları 8. turla aynı: dolgu payı 0.053, p90 308 → 539 m, en yüksek 1875 m.
 Apenin ve çarpışma kodları git geçmişinde durur (c131b34, 27c03de).
+
+## 11. tur: yalnız omurga olarak Apeninler (11 Aralık)
+
+Sahibin isteği: Apeninler yalnız omurga olarak eklenir, arkasında eski arazinin etkisi görünür. `apenin_omurga` 8. turdaki
+arazinin (Baja kolu ve kuzey kıyı tepeleri yerinde) üstüne orta hat boyunca Gauss kuşağı (yarı genişlik 45 km) olarak çalışır;
+eski sırt bastırılmaz, yalnız yükseltir, yükseklik katı 0.9. Dolgu payı 0.001, p90 579 → 1111 m, en yüksek 2395 m.
