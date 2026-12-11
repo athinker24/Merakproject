@@ -1,0 +1,116 @@
+# Kıyı araştırması ve gerçek dokulu haritanın kıyı düzeni
+
+Bu belge, gerçek dünya dokularıyla kurulan haritanın kıyılarının hangi ölçüme ve hangi kaynaklara dayanarak yeniden biçimlendirildiğini anlatır. Üç bölümdür: yazın taraması, gerçek kıyıların sayısal yükseklik modelinden (DEM) ölçülmesi, bu ölçümlerden türetilen kalıpların haritaya uygulanması ve doğrulanması.
+
+## 1. Yazın
+
+**Kıyıların ne kadarı yalıyardır.** Emery ve Kuhn (1982) dünya kıyılarının yaklaşık %80'inin yalıyar olduğunu yazmıştı (GSA Bulletin 93: 644–654). Young ve Carilli (2019) küresel bir kıyı çizgisi veri setini sistematik olarak sınıflayıp bu oranı yaklaşık %52 buldu ("Global distribution of coastal cliffs", Earth Surface Processes and Landforms, doi:10.1002/esp.4544). Yani yalıyar kıyı yaygındır ama eski tahmin abartılıdır.
+
+**Kumsal oranı.** Luijendijk ve arkadaşları (2018) uydu görüntüsüyle buzsuz kıyıların %31'inin kumlu olduğunu ölçtü ("The State of the World's Beaches", Scientific Reports 8: 6641, doi:10.1038/s41598-018-24630-6).
+
+**Tektonik sınıflama.** Inman ve Nordstrom (1971) kıyıları levha konumuna göre üçe ayırır ("On the tectonic and morphologic classification of coasts", Journal of Geology 79: 1–21, doi:10.1086/627583). Çarpışma kıyıları (collision coasts) dar şelfli, yalıyarlı ve dağlıdır; örnekleri And kıyısı, Kaliforniya ve Tayvan doğusudur. Arkada kalan kenar kıyıları (trailing edge) geniş kıyı ovası ve şelf taşır; ABD Atlantik kıyısı tipiktir. Kenar deniz kıyıları (marginal sea) bu ikisinin arasında, büyük ırmak deltalarıyla öne çıkar.
+
+**Kıyı önü eğimi.** Athanasiou ve arkadaşları (2019) küresel kıyı önü eğimlerini ölçüp yaygın 1:100 varsayımının kıyı gerilemesini yaklaşık %40 eksik hesapladığını gösterdi ("Global distribution of nearshore slopes with implications for coastal retreat", Earth System Science Data 11: 1515–1529, doi:10.5194/essd-11-1515-2019). Kıyı eğimi tek bir değerle temsil edilemez, kıyı türüne göre bir mertebe değişir.
+
+**Alçak kıyı kuşağı.** McGranahan, Balk ve Anderson (2007) 10 m altındaki kıyı kuşağının (LECZ) karaların yaklaşık %2'si olduğunu ve nüfusun yaklaşık %10'unu barındırdığını hesapladı (Environment and Urbanization 19: 17–37, doi:10.1177/0956247807076960). Alçak kıyı ovası dar bir kuşaktır, ama varlığı kuraldır.
+
+**Dağlık kıyı örnekleri (ölçü değerleriyle).**
+Big Sur: Cone Peak 1571 m, denizden yaklaşık 4,8 km içeride; Santa Lucia Sıradağları hiçbir yerde kıyıdan 18 km'den fazla uzaklaşmaz.
+Biokovo (Dalmaçya): 1762 m, Makarska rivierasının yaklaşık 1500 m üzerinde, yer yer denizden 3 km içeride.
+Atakama Kıyı Yalıyarı (Şili): yaklaşık 1000 km boyunca 700 ile 1000 m'yi aşan tek bir dik basamak.
+Doğu Karadeniz (Pontus Dağları): dar kıyı şeridi, deltalarda genişler; doğuda neredeyse kesintisiz bir duvar, Kaçkar 3937 m.
+Kolhis Ovası: Kafkas sıraları arasında üçgen biçimli, çöken bir ön ülke ovası, ortalama 100 ile 150 m.
+Korint Körfezi: yarık kenarlarında Gilbert tipi yelpaze deltalar; dağ dibindeki kıyıda bile ırmak ağızları düzlük üretir.
+Deniz basamakları (marine terraces) basamak dizisi kalıcı yükselme ister; her dağlık kıyıda bulunmaz.
+Norveç strandflat'ı: fiyort kıyılarının önünde 1 ile 50 km (yer yer 80 km) genişliğinde alçak aşınım düzlüğü.
+Virginia Kıyı Ovası: yaklaşık 160 km genişlik; pasif kenar.
+
+Kaynaklar: Wikipedia maddeleri "Cone Peak", "Santa Lucia Range", "Biokovo", "Chilean Coastal Cliff", "Pontic Mountains", "Colchis Lowland", "Strandflat", "Atlantic coastal plain"; makaleler yukarıda DOI ile verilmiştir.
+
+**Yazından çıkan sonuçlar.** (1) Dağlık kıyıda bile denize bitişik ilk bir iki kilometre çoğunlukla alçaktır: deltalar, yelpazeler, cep kumsalları, strandflat. Dağ yüksekliği kıyıdan birkaç kilometre içeride başlar. (2) Asıl dağ duvarına uzaklık 2 ile 20 km arasında değişir; tek bir sabit eğim yoktur. (3) Irmak ağızları dağlık kıyıyı da keser ve ağızda düzlük yapar. (4) Pasif kenar kıyıları onlarca, yüzlerce kilometre alçak kalır.
+
+## 2. Gerçek kıyıların ölçümü (kiyi_olcum.py)
+
+Yöntem: AWS Terrain Tiles (terrarium, https://registry.opendata.aws/terrain-tiles/) z8 düzeyinde, yaklaşık 0,45 km/piksel. Her kıyı için kara maskesi, kıyıdan uzaklık (EDT), kıyı noktaları ve her kara pikselinin en yakın kıyı noktası (Voronoi hücresi) çıkarıldı. Kuşaklar: 0-1, 1-2, 2-5, 5-10, 10-20, 20-40, 40-80 km. Kenar etkisini önlemek için kıyı noktaları kutu kenarından 15 km içeride, hücreler en az 20 km içeri uzanan noktalar seçildi. "Sahil oranı": ilk 2 km ortancası 20 m altında olan kıyı noktalarının payı. Tüm sayılar `notlar/kiyi_olcum.json` içindedir.
+
+**Kuşak ortanca / 90. yüzdelik (m)**
+
+| Kıyı | 0-1 | 1-2 | 2-5 | 5-10 | 10-20 | 20-40 | 40-80 |
+|---|---|---|---|---|---|---|---|
+| Big Sur | 24/189 | 118/469 | 208/822 | 428/946 | 450/934 | 354/708 | 482/868 |
+| Dalmaçya | 14/98 | 103/338 | 217/555 | 316/679 | 368/683 | 566/1007 | 1092/1507 |
+| Doğu Karadeniz | 20/75 | 104/256 | 240/440 | 451/834 | 846/1461 | 1761/2600 | 1890/2664 |
+| Soçi | 12/75 | 79/228 | 143/404 | 255/767 | 481/1435 | 800/1832 | 1060/2342 |
+| Toroslar | 9/90 | 38/318 | 113/631 | 333/945 | 587/1406 | 1185/2018 | 1418/1934 |
+| Ligurya | 18/154 | 118/350 | 219/522 | 386/810 | 605/1003 | 707/1464 | 394/958 |
+| Atakama | 16/64 | 91/391 | 562/1065 | 971/1551 | 1097/1870 | 1392/2165 | 1271/2121 |
+| Tayvan doğu | 10/128 | 65/422 | 198/737 | 311/1114 | 525/1597 | 1452/2585 | 1586/2691 |
+| Yeni Zelanda batı | 8/50 | 29/200 | 57/320 | 137/598 | 385/1156 | 954/1820 | 1066/1769 |
+| Norveç fiyort | 5/27 | 26/117 | 70/326 | 99/450 | 189/543 | 455/832 | 821/1336 |
+| Lübnan | 7/29 | 38/147 | 154/397 | 312/744 | 690/1383 | 1026/2017 | 1089/1971 |
+| Korsika | 11/76 | 56/232 | 141/486 | 312/766 | 727/1364 | 1004/1753 | |
+| Girit | 21/114 | 111/361 | 264/668 | 424/1017 | 570/1421 | 574/1443 | |
+| Çukurova (delta ve dağ) | 3/13 | 9/63 | 32/247 | 136/776 | 274/1135 | 159/1500 | 697/2320 |
+| Kolhis (ova ve dağ) | 2/14 | 5/99 | 13/221 | 51/562 | 134/895 | 617/1829 | 1395/2379 |
+| Kuzey Karolina (pasif) | 3/9 | 6/12 | 7/14 | 8/17 | 10/21 | 17/27 | 26/39 |
+| Teksas (pasif) | 3/6 | 3/7 | 2/6 | 3/9 | 6/13 | 11/21 | 26/46 |
+| Po deltası | 2/6 | 3/27 | 5/57 | 8/86 | 14/119 | 44/336 | 397/996 |
+| Bretanya (ria, alçak) | 5/31 | 22/63 | 39/81 | 51/104 | 78/147 | 118/228 | 85/187 |
+
+**Eşiğe ulaşma uzaklığı (ortanca, km) ve sahil oranı**
+
+| Kıyı | 200 m | 500 m | 1000 m | sahil |
+|---|---|---|---|---|
+| Big Sur | 1,0 | 2,1 | 5,3 | 0,12 |
+| Atakama | 1,8 | 2,8 | 5,7 | 0,06 |
+| Doğu Karadeniz | 1,9 | 5,6 | 12,4 | 0,04 |
+| Soçi | 2,4 | 7,8 | 16,5 | 0,15 |
+| Ligurya | 2,4 | 5,7 | 14,0 | 0,14 |
+| Dalmaçya | 1,8 | 4,2 | 26,2 | 0,17 |
+| Tayvan doğu | 1,8 | 3,6 | 12,3 | 0,32 |
+| Girit | 2,9 | 7,4 | 13,1 | |
+| Lübnan | 3,3 | 10,5 | 15,5 | 0,41 |
+| Korsika | 3,8 | 6,1 | 10,9 | 0,46 |
+| Toroslar | 4,2 | 7,2 | 14,2 | 0,53 |
+| Yeni Zelanda batı | 5,4 | 9,8 | 13,5 | 0,52 |
+| Çukurova | 6,3 | 9,4 | 17,7 | 0,71 |
+| Norveç fiyort | 8,6 | 13,8 | 35,6 | 0,65 |
+| Kolhis | 11,5 | 14,5 | 21,7 | 0,67 |
+| Po deltası | 18,4 | 32,3 | 54,5 | 1,00 |
+| Bretanya | 19,9 | ulaşmaz | ulaşmaz | 0,61 |
+| Kuzey Karolina | ulaşmaz | ulaşmaz | ulaşmaz | 0,87 |
+| Teksas | ulaşmaz | ulaşmaz | ulaşmaz | 1,00 |
+
+**Boyutsuz profil.** İç düzey I, 20-40 ve 40-80 km kuşak ortancalarının büyüğü alındı. Dağlık kıyıların ortanca profili ortanca/I olarak: 0-1 km ≈ 0,01; 1-2 ≈ 0,06; 2-5 ≈ 0,14; 5-10 ≈ 0,29; 10-20 ≈ 0,45; 20-40 ≈ 0,9. Tepe değerleri (p90/I): 1-2 ≈ 0,22; 2-5 ≈ 0,4; 5-10 ≈ 0,68; 10-20 ≈ 1,1. Yani dağ kıyısında ortanca yükseklik ilk 5 km'de iç düzeyin yalnızca %15'ine ulaşır, ama sırtlar (p90) iki üç kat daha yüksektir: kıyı dik yamaçlı sırtlar ve aralarındaki alçak vadilerden oluşur, düzgün bir rampa değildir.
+
+## 3. Haritaya uygulama
+
+**Taban (gercek_harita.py).** İlk taslağın gerçek dünya karşılıkları (benzer.py) sahibin güncel kara maskesiyle (hm_sirt) yeniden çalıştırıldı; yeni karalar en yakın karşılığın dokusunu aldı. Eski düzgün 45 km kıyı rampası kapatıldı. Kaynak Sırası'nın güney kolu, Kafkas kaynak noktaları yay uzunluğuna göre yeniden dağıtılarak güneybatıya kıvrılan bir hatla iç denize indirildi. Orta ada (6) için Ege dokusunun deniz düşen kısımları Balkan dokusuyla dolduruldu: ada ortancası 151 m'den 420 m'ye, p90 733 m'den 1234 m'ye çıktı, en yüksek nokta 2752 m.
+
+**Kıyı biçimlendirme (kiyi_gercek.py).** Her kara pikselinin iç düzeyi I, 30 ile 70 km halkasından ölçüldü. İki kalıp tanımlandı (uzaklık km, I'ya oran): dağ kalıbı 0,5 km'de 0,012, 1,5 km'de 0,06, 3,5 km'de 0,15, 7,5 km'de 0,32, 15 km'de 0,5, 30 km'de 0,9, 60 km'de 1,0. Alçak kalıp kıyıda biraz daha yüksek başlar ve daha yavaş yükselir. I 200 ile 800 m arasında iki kalıp karıştırılır. Dokunun kendisi korunur: her kuşaktaki yükseklik, kuşak ortalamasına bölünüp bir üsle (kıyıda 1,8, içeride 1,0) keskinleştirilir ve hedef ortancaya ölçeklenir. Böylece sırtlar sırt, vadiler vadi kalır; yalnızca kuşak düzeyi ölçüme oturur. Ölçüm kıyılarının çeşitliliğini taklit etmek için kıyı boyunca ±%40 aralığında yumuşak bir değişkenlik eklendi. Dar karalarda (yarımada, ada) kalıp sıkıştırılır.
+
+**Vadiler ve deltalar.** Akış alanı 150 km²'yi aşan kanallar kıyıya 45 km içinde alçaltıldı (taban eğimi alanla azalır); 2500 km²'yi aşan 448 ırmak ağzında, yarıçapı alanla büyüyen (en çok 60 km) delta ve kıyı ovası dolgusu yapıldı. Bu, Çukurova ve Kolhis ölçümlerindeki dağ önü ovalarına karşılık gelir.
+
+**Yağmur seti (gercek_merak.py).** sirt_ekle.py'deki iki bölge (koy kuzeyi ve yarımada) aynı formül ve aynı ağırlıkla gerçek dokulu araziye uygulandı. Koy kuzeyi ortanca/p90 900/1156 m'den 2345/2825 m'ye, yarımada 1062/1258 m'den 1853/2285 m'ye çıktı.
+
+**Merak 16k.** Kara pikselleri yeni yüksekliği aldı; deniz pikselleri ve batimetri sahibin hm_sirt dosyasındaki haliyle aynı kaldı. Kara maskesi farkı 0, deniz farkı 0 piksel.
+
+## 4. Doğrulama (kiyi_dogrula.py)
+
+Haritanın kıyıları gerçek ölçümle aynı yöntemle ölçüldü. Sınıflar iç kabartıya göre: dağ (40-80 km p90 ≥ 1500 m), orta (500 ile 1500), alçak (< 500). Sayılar `notlar/kiyi_dogrulama.json` içindedir.
+
+| Harita | Sınıf | Nokta | Sahil | 200/500/1000 m (km) | Kuşak ortanca/I: 0-2 / 2-4 / 4-10 / 10-20 / 20-40 |
+|---|---|---|---|---|---|
+| Eski taslak (45 km rampa) | dağ | 156 | 0,00 | 2,1 / 7,6 / 20,8 | 0,27 / 0,28 / 0,34 / 0,49 / 0,81 |
+| Ham taban (rampasız) | dağ | 212 | 0,00 | 2,1 / 2,1 / 2,1 | 0,87 / 0,86 / 0,83 / 0,87 / 0,97 |
+| Son harita | dağ | 238 | 0,27 | 4,2 / 8,4 / 18,9 | 0,04 / 0,15 / 0,29 / 0,49 / 0,84 |
+| Eski taslak | orta | 1499 | 0,03 | 6,3 / 23,8 / 37,8 | 0,31 / 0,32 / 0,35 / 0,50 / 0,83 |
+| Son harita | orta | 1229 | 0,46 | 8,9 / 21,0 / 34,2 | 0,04 / 0,13 / 0,27 / 0,52 / 0,86 |
+| Eski taslak | alçak | 2217 | 0,17 | 29 / 63 / 46 | 0,25 / 0,26 / 0,29 / 0,39 / 0,68 |
+| Son harita | alçak | 1782 | 0,81 | 22 / 68 / 78 | 0,05 / 0,12 / 0,23 / 0,46 / 0,75 |
+
+Gerçek dağ kıyılarının ortanca profili 0,01 / 0,06 / 0,14 / 0,29 / 0,45 / 0,9 idi; sahil oranları 0,04 ile 0,53 arasında. Eski taslakta dağ kıyıları kıyı çizgisinde iç düzeyin dörtte biriyle başlıyor, hiç sahil yoktu; ham taban (rampasız) doğrudan denize dikilen duvarlardı. Son haritanın dağ kıyıları ölçülen aralığın içindedir. Alçak kıyılarda sahil oranı 0,81, Kuzey Karolina (0,87) ve Teksas (1,0) ile uyumludur.
+
+## 5. Sınırlar
+
+Fiyort kıyısı ve ria gibi biçimler kıyı çizgisinin kendisini değiştirmeyi gerektirir; kara maskesi sahibe ait olduğu için değiştirilmedi. Deniz ve batimetri sahibin dosyasından aynen alındı, kıyı önü eğimi (Athanasiou ve ark.) bu yüzden uygulanmadı. Ölçüm z8 çözünürlüğündedir (yaklaşık 0,45 km); harita 2,1 km/piksel olduğundan 1 km altındaki ayrıntı (kumsal, cep koy) temsil edilemez. Yüksek platoların kıyısında (iç denizin kuzeyi) vadi kesikleri benzer aralıklarla dizildiği için kıyı yer yer düzenli tarak görünümündedir. Kıta 2'nin kuzeydoğusunda iki karşılık dokusunun birleştiği bir çapraz dikiş görülebilir; bu çalışmada ele alınmadı.

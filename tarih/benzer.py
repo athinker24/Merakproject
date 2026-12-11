@@ -21,6 +21,10 @@ T0 = time.time()
 CIKTI = "cikti"
 ONIZ = "/tmp/claude-0/-home-user-Tectonic/1cb340b3-df7d-519b-96f4-5170b8cfb37a/scratchpad"
 YAZI = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+# başka bir betikten değiştirilebilir ayarlar (gercek_harita.py): kara maskesi, eski tek tip kıyı rampası, çıktı adı öneki
+MASKE = "maske.png"
+KIYI_RAMPA = True
+CIKTI_AD = "benzer"
 
 
 def log(s):
@@ -609,7 +613,7 @@ def on_ova(z, kara, s, lab, adlar):
 def bilesik():
     """Tam çözünürlükte (maske boyutu, 2,1 km) karşılıkların ağırlıklı birleşimi."""
     global GOL
-    kara = np.asarray(Image.open("maske.png").convert("L")) > 127
+    kara = np.asarray(Image.open(MASKE).convert("L")) > 127
     ny, nx = kara.shape; s = nx / O.GEN
     GOL = np.zeros((ny, nx), np.float32)
     lab, adlar = parca_etiket(ny, nx)
@@ -671,9 +675,10 @@ def bilesik():
         z = tasarla(z, kara, s, doku_t)
         log("tasarlanan bölge işlendi")
     # kıyı rampası: kaynakta iç kesim olan yer hedefte kıyıya düşerse yumuşak iniş
-    dk = ndimage.distance_transform_edt(kara) * O.KM_PX / s
-    u = np.clip(dk / 45.0, 0, 1)
-    z = z * (0.3 + 0.7 * u * u * (3 - 2 * u))
+    if KIYI_RAMPA:
+        dk = ndimage.distance_transform_edt(kara) * O.KM_PX / s
+        u = np.clip(dk / 45.0, 0, 1)
+        z = z * (0.3 + 0.7 * u * u * (3 - 2 * u))
     if SIRT_GUNEY.get("etkin", True):
         z = sirt_guney(z, kara, s, kaynaklar)
     z = ekvator_kalkan(z, kara, s)
@@ -682,8 +687,8 @@ def bilesik():
     z = guney_yarimada(z, kara, s)
     z = np.where(kara, np.maximum(z, 1.0), 0.0)
     log("doğu Mor ve güney yarımada işlendi")
-    np.save(f"{CIKTI}/benzer_z.npy", z.astype(np.float32))
-    np.save(f"{CIKTI}/benzer_gol.npy", (GOL > 0.5) & kara)
+    np.save(f"{CIKTI}/{CIKTI_AD}_z.npy", z.astype(np.float32))
+    np.save(f"{CIKTI}/{CIKTI_AD}_gol.npy", (GOL > 0.5) & kara)
     log(f"bileşik en yüksek {z.max():.0f} m")
 
 
