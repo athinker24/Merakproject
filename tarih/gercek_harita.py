@@ -126,7 +126,7 @@ APENIN = {
                (15.0, 41.1, 110), (15.5, 40.6, 110), (15.85, 40.2, 70), (16.15, 39.85, 40), (16.45, 39.35, 35),
                (16.3, 38.85, 22), (16.0, 38.35, 25)],
     "kutu": (8.6, 17.6, 37.95, 44.75), "z": 7, "egik": 1.0, "oran": (0.75, 1.15),   # 44,75°K üstü (Po ovası, Alpler) dışarıda
-    "kesir": (-1.2, -0.8, -0.4, 0.0, 0.4, 0.8, 1.2), "kok_x": (1680, 1780), "adim": 20, "yumusat": 5,
+    "kesir": (-1.2, -0.8, -0.4, 0.0, 0.4, 0.8, 1.2), "kok_x": (1735, 1775), "bastir_x": (1680, 1740), "adim": 20, "yumusat": 5, "bas_x": 1745,   # baş, Alpler yayının ucu
     "eski_sirt_esik": 200.0, "eski_sirt_kat": 0.3,
 }
 
@@ -159,18 +159,22 @@ def apenin_hedef(p7):
 def apenin_sirt(z, kara, s):
     p7 = yarimada7(kara)
     hedef = apenin_hedef(p7)
+    hedef = [h for h in hedef if h[0] >= APENIN.get("bas_x", 0)]
     k = serit_karsilik(hedef, APENIN["omurga"], APENIN["egik"], APENIN["kesir"], APENIN["oran"], "Apenin",
                        APENIN["kutu"], APENIN["z"])
     a, b = APENIN["kok_x"]
     u = np.clip((np.arange(kara.shape[1]) - a) / (b - a), 0, 1)[None, :]
     u = u * u * (3 - 2 * u)
     bolge = ndimage.gaussian_filter((p7 * u).astype(np.float32), 5.0) * kara            # komşu parçalara yumuşak geçiş
-    alan = bolge > 1e-3
+    a2, b2 = APENIN["bastir_x"]
+    u2 = np.clip((np.arange(kara.shape[1]) - a2) / (b2 - a2), 0, 1)[None, :]
+    bastir = ndimage.gaussian_filter((p7 * u2 * u2 * (3 - 2 * u2)).astype(np.float32), 5.0) * kara
+    alan = (bolge > 1e-3) | (bastir > 1e-3)
     A, deniz = B.ornekle(k, *z.shape, s, alan.astype(np.float32), {}, None)
     kara_k = np.clip(1 - ndimage.gaussian_filter(deniz.astype(np.float32), 3.0) * 1.3, 0, 1)   # kaynak kara payı
     e, kat = APENIN["eski_sirt_esik"], APENIN["eski_sirt_kat"]
     zb = np.where(z > e, e + (z - e) * kat, z)                                          # eski sırt bastırılır
-    zb = z * (1 - bolge) + zb * bolge
+    zb = z * (1 - bastir) + zb * bastir
     W = bolge * kara_k
     m = p7 & (u >= 1)
     print("apenin: orta hat", len(hedef), "nokta, boy oranı", round(float(k["boy_orani"]), 3), "enine", k["enine"].round(2).tolist(),
@@ -181,21 +185,24 @@ def apenin_sirt(z, kara, s):
     return z, bolge
 
 
-# Çarpışma sırası (sahibin isteği: "aynı yarımadanın çarpması sonucu yükselmiş bağlantılı bir sıra, küçük"; hattı sahip çizdi):
-# yarımada köküyle anakaraya çarptığı yerde, kökün batısında kuzeyden güneye uzanan, batıya şişkin yay. Karşılığı Adriya'nın Avrupa'ya
+# Çarpışma sırası (sahibin isteği: "aynı yarımadanın çarpması sonucu yükselmiş bağlantılı bir sıra"; "Apenin Alpler olayı gibi"):
+# yarımada köküyle anakaraya çarptığı yerde, Apeninlerle kesintisiz yükselen yay; yayın içi (Po ovası karşılığı) alçak kalır. Karşılığı Adriya'nın Avrupa'ya
 # çarpmasıyla yükselen Batı Alpler yayı (Ligurya Alpleri, Deniz Alpleri, Kotiyen, Graya, Mont Blanc); yay İtalya'daki gibi Po
 # ovasına (burada koyun güneyindeki alçak kuşak) içbükey. "Küçük": yükseklik CARPAN ile, yarı genişlik yaklaşık 55 km.
 # Yalnız yükseltir (mevcut arazinin üstüne çıkar); uçlarda incelir.
 CARPISMA = {
-    # sahibin çizdiği hat (11 Aralık): yayın kuzey ucundan Sarı ön havzası boyunca güneye, batıya şişip güney kıyısına
-    "cizgi": [(1681, 2117), (1662, 2144), (1641, 2187), (1630, 2231), (1625, 2281), (1631, 2325), (1644, 2369),
-              (1659, 2397), (1681, 2419), (1699, 2441)],
+    # sahibin kaba çizimi (11 Aralık): kuzeyden Sarı ön havzasının doğu kenarı boyunca güneye iner, güneyde doğuya dönüp
+    # Apenin orta hattına (x 1749) bağlanır; İtalya'daki Batı Alpler, Deniz Alpleri, Ligurya Alpleri, Apeninler geçişi gibi
+    "cizgi": [(1599, 2102), (1588, 2144), (1586, 2187), (1593, 2240), (1607, 2277), (1630, 2295), (1662, 2297),
+              (1694, 2288), (1722, 2275), (1749, 2270), (1772, 2278), (1795, 2286)],
     "yari_km": 55.0,
-    # Batı Alpler yayı kuzeyden güneye: Mont Blanc, Graya, Kotiyen, Monviso, Deniz Alpleri, Ligurya Alpleri
-    "omurga": [(6.88, 45.80, 90), (6.95, 45.45, 90), (6.95, 45.10, 85), (7.05, 44.70, 80), (7.15, 44.35, 70),
-               (7.55, 44.15, 60), (8.10, 44.20, 60)],
-    "kutu": (5.6, 9.2, 43.6, 46.4), "z": 7, "carpan": 0.55, "oran": (0.8, 1.1),   # 1,6'da enine sıkışma taranmış çizgiler veriyordu
-    "kesir": (-1.6, -1.0, -0.5, 0.0, 0.5, 1.0, 1.6), "uc_bas": 0.12, "uc_son": 0.15,
+    # Batı Alpler yayı kuzeyden güneye ve doğuya: Mont Blanc, Graya, Kotiyen, Monviso, Deniz Alpleri, Ligurya Alpleri,
+    # Ligurya Apeninleri (APENIN omurgasının başı 9,6° 44,55° ile birleşir)
+    "omurga": [(6.88, 45.80, 90), (6.95, 45.45, 90), (6.95, 45.10, 85), (7.05, 44.70, 80), (7.20, 44.30, 70),
+               (7.55, 44.15, 60), (8.10, 44.20, 60), (8.70, 44.45, 70), (9.30, 44.55, 90)],
+    "kutu": (5.6, 9.8, 43.6, 46.4), "z": 7, "carpan": ((0.0, 0.6), (0.5, 0.7), (0.7, 1.05), (1.0, 1.1)), "oran": (0.8, 1.1),   # Apenine yaklaştıkça tam yükseklik
+    "kesir": (-1.6, -1.0, -0.5, 0.0, 0.5, 1.0, 1.6), "uc_bas": 0.12, "uc_son": 0.14,
+    "bel": (0.5, 0.68, 650.0, 30.0),   # t başlangıç, t tam, ek yükseklik m, yarı genişlik km
 }
 
 
@@ -221,7 +228,14 @@ def carpisma_sirt(z, kara, s):
     W[r0:r1, c0:c1] = np.exp(-(d / g["yari_km"]) ** 2) * uc
     W *= kara
     A, deniz = B.ornekle(k, *z.shape, s, (W > 1e-3).astype(np.float32), {}, None)
-    A = A * g["carpan"]
+    cp = np.array(g["carpan"], float)
+    Tt = np.zeros(z.shape, np.float32); Tt[r0:r1, c0:c1] = tt
+    A = A * np.interp(Tt, cp[:, 0], cp[:, 1])
+    # Bel (Liguria eşiği): kaynakta sırt dar ve denize yakın, Alpler ile Apeninler arası sönük kalıyordu; eksene yakın
+    # yumuşak bir taban eklenir, doku A'dan gelir. Yalnız hattın son yarısında (Apenin köküne yaklaşırken) etkin.
+    D = np.full(z.shape, 1e9, np.float32); D[r0:r1, c0:c1] = d
+    h = np.clip((Tt - g["bel"][0]) / (g["bel"][1] - g["bel"][0]), 0, 1)
+    A = A + g["bel"][2] * np.exp(-(D / g["bel"][3]) ** 2) * h * h * (3 - 2 * h)
     m = W > 0.5
     print("çarpışma sırası: kaynakta dolgu payı", round(float(deniz[m].mean()), 3), "ortanca/p90 önce",
           np.percentile(z[m], [50, 90]).round(), "sonra", np.percentile(np.maximum(z, A)[m], [50, 90]).round(),

@@ -151,3 +151,13 @@ Halka ada, sahibin Merak çiziminde lagünlü bir çember olarak duruyordu ve Ba
 **Delikler ve Apenin sırtı (sekizinci tur).** Sahibin Merak çiziminde karaya gömülü 453 küçük su deliği vardı. Çoğu 1 ile 4 piksel, en büyükleri 50 piksel kadardı; fırça boşluklarıydı. Etiketli haritada koyu çerçeveli noktalar olarak görünüyor, kıyı işlemi de çevrelerinde çukur açıyordu. `delik_doldur.py` bunları karaya çevirir. Her delik, çevresindeki kara halkasının ortanca değerini alır. 104 ve 200 piksellik iki kapalı su göl olarak kaldı.
 
 Sarı'nın doğusundaki Uzun Yarımada'nın (parça 7) sırtı, sahibin isteğiyle Apeninler oldu ve orta hat boyunca uzanır. Orta hat parça 7'nin dikey kesitlerinin ortasından alınır. Omurga Apenin doruk hattıdır: Ligurya'nın Po yanından Aspromonte'ye. Hedefte kanala bakan kuzey yan Adriyatik'e düşer. Boy oranı 1,17, enine oran 0,75 ile 1,15 arasındadır. Böylece geniş tabanda Apeninler doğal genişliğinde ortada kalır; iki yanında eski arazi ova olarak sürer. Eski sırt (kuzey kıyı tepeleri ve Baja kolu) 200 m üstünde 0,3 katına bastırıldı. Kaynak 44,75°K'de kesilir: kuzeydeki Po ovası göl gibi düz bir leke bırakıyordu, Alpler de dışarıda kalmalıydı. Kökte geçiş x 1685 ile 1820 arasındadır. Baja kol eşlemesi devre dışı. En yüksek nokta 2660 m; yarımadada %90 dilimi 573 m'den 954 m'ye çıktı.
+
+## 9. tur: Alpler–Apeninler gibi bağlantılı çarpışma sırası (11 Aralık)
+
+Sahibin kaba çizimi: Sarı önülkesinin doğu kenarından (x≈1590) güneye inen, y≈2295 dolayında doğuya dönüp Apeninlere bağlanan
+kesintisiz bir yükselim. `CARPISMA` hattı bu çizime oturtuldu ve Apenin ekseninin içine (1795, 2286) kadar uzatıldı; kaynak omurgası
+Batı Alpler yayından Ligurya Apeninlerine (9.30 E, 44.55 N) kadar gider. Kaynakta Ligurya sırtı dar ve kıyıya yakın olduğundan
+birleşme kesimi sönük kalıyordu; hattın son yarısına eksene yakın 650 m'lik yumuşak bir taban (`bel`) eklendi, doku kaynaktan gelir.
+Yükseklik çarpanı yay boyunca 0.6'dan Apenin köküne doğru 1.1'e çıkar. Apenin rampası (`kok_x` 1735–1775) ile eski sırtın
+bastırılması (`bastir_x` 1680–1740) ayrıldı; böylece iki sıra üst üste biner, arada boşluk kalmaz. Çarpışma kuşağında dolgu payı
+0.116, p90 682 → 1675 m, en yüksek 2701 m. Kara maskesi değişmedi.
