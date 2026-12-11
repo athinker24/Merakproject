@@ -126,7 +126,7 @@ APENIN = {
                (15.0, 41.1, 110), (15.5, 40.6, 110), (15.85, 40.2, 70), (16.15, 39.85, 40), (16.45, 39.35, 35),
                (16.3, 38.85, 22), (16.0, 38.35, 25)],
     "kutu": (8.6, 17.6, 37.95, 44.75), "z": 7, "egik": 1.0, "oran": (0.75, 1.15),   # 44,75°K üstü (Po ovası, Alpler) dışarıda
-    "kesir": (-1.2, -0.8, -0.4, 0.0, 0.4, 0.8, 1.2), "kok_x": (1685, 1820), "adim": 20, "yumusat": 5,
+    "kesir": (-1.2, -0.8, -0.4, 0.0, 0.4, 0.8, 1.2), "kok_x": (1680, 1780), "adim": 20, "yumusat": 5,
     "eski_sirt_esik": 200.0, "eski_sirt_kat": 0.3,
 }
 
@@ -179,6 +179,52 @@ def apenin_sirt(z, kara, s):
           "sonra", np.percentile((zb * (1 - W) + A * W)[m], [50, 90]).round(), "en yüksek", round(float(A[m].max())), flush=True)
     z = np.where(alan, np.maximum(zb * (1 - W) + A * W, 1.0), z).astype(np.float32)
     return z, bolge
+
+
+# Çarpışma sırası (sahibin isteği: "aynı yarımadanın çarpması sonucu yükselmiş bağlantılı bir sıra, küçük"): yarımada köküyle
+# anakaraya çarptığı yerde, Apenin kökünden ayrılıp koyun batı yakası boyunca kuzeye kıvrılan yay. Karşılığı Adriya'nın Avrupa'ya
+# çarpmasıyla yükselen Batı Alpler yayı (Ligurya Alpleri, Deniz Alpleri, Kotiyen, Graya, Mont Blanc); yay İtalya'daki gibi Po
+# ovasına (burada koyun güneyindeki alçak kuşak) içbükey. "Küçük": yükseklik CARPAN ile, yarı genişlik yaklaşık 45 km.
+# Yalnız yükseltir (mevcut arazinin üstüne çıkar); uçlarda incelir.
+CARPISMA = {
+    "cizgi": [(1765, 2252), (1735, 2240), (1708, 2218), (1688, 2185), (1674, 2148), (1667, 2110), (1668, 2072)],
+    "yari_km": 45.0,
+    "omurga": [(8.10, 44.20, 60), (7.55, 44.15, 60), (7.15, 44.35, 70), (7.05, 44.70, 80), (6.95, 45.10, 85),
+               (6.95, 45.45, 90), (6.88, 45.80, 90)],
+    "kutu": (5.6, 9.2, 43.6, 46.4), "z": 7, "carpan": 0.55, "oran": (0.8, 1.6),
+    "kesir": (-1.6, -1.0, -0.5, 0.0, 0.5, 1.0, 1.6), "uc_son": 0.25,
+}
+
+
+def carpisma_sirt(z, kara, s):
+    from scipy.spatial import cKDTree
+    g = CARPISMA
+    c = np.array(g["cizgi"], float)
+    t = np.r_[0, np.cumsum(np.hypot(*np.diff(c, axis=0).T))]
+    u = np.linspace(0, t[-1], 400)
+    pts = np.stack([np.interp(u, t, c[:, 0]), np.interp(u, t, c[:, 1])], 1)
+    hedef = [(float(x), float(y), g["yari_km"]) for x, y in c]
+    k = serit_karsilik(hedef, g["omurga"], 1.0, g["kesir"], g["oran"], "Carpisma", g["kutu"], g["z"])
+    k["parca"] = {"5", "7"}
+    r0, r1 = int(c[:, 1].min()) - 80, int(c[:, 1].max()) + 80
+    c0, c1 = int(c[:, 0].min()) - 80, int(c[:, 0].max()) + 80
+    yy, xx = np.mgrid[r0:r1, c0:c1]
+    d, i = cKDTree(pts).query(np.stack([xx.ravel(), yy.ravel()], 1))
+    d = d.reshape(xx.shape) * 2.1; tt = (i / (len(pts) - 1)).reshape(xx.shape)
+    b = np.clip((1 - tt) / g["uc_son"], 0, 1)
+    # baş Apenin köküne bağlanır (incelmez); yalnız kuzey ucu incelir
+    uc = b * b * (3 - 2 * b)
+    W = np.zeros(z.shape, np.float32)
+    W[r0:r1, c0:c1] = np.exp(-(d / g["yari_km"]) ** 2) * uc
+    W *= kara
+    A, deniz = B.ornekle(k, *z.shape, s, (W > 1e-3).astype(np.float32), {}, None)
+    A = A * g["carpan"]
+    m = W > 0.5
+    print("çarpışma sırası: kaynakta dolgu payı", round(float(deniz[m].mean()), 3), "ortanca/p90 önce",
+          np.percentile(z[m], [50, 90]).round(), "sonra", np.percentile(np.maximum(z, A)[m], [50, 90]).round(),
+          "en yüksek", round(float(A[m].max())), flush=True)
+    z = np.where(kara, z + W * np.maximum(A - z, 0), z).astype(np.float32)
+    return z, W
 
 
 # Kaynak Sırası'nın güney kolu (sahibin isteği, 11 Aralık): birleşme noktasından dümdüz güneye inmek yerine güneybatıya kıvrılarak
@@ -374,6 +420,8 @@ def basamak():
         W = np.maximum(W, Wb)
     z, Wa = apenin_sirt(z, kara, s)
     W = np.maximum(W, Wa)
+    z, Wc = carpisma_sirt(z, kara, s)
+    W = np.maximum(W, Wc)
     z, Ws = sokotra_ada(z, kara, s)
     W = np.maximum(W, Ws)
     np.save("cikti/gercek_taban_z.npy", z)
