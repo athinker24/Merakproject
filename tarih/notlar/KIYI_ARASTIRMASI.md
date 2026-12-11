@@ -161,3 +161,10 @@ birleşme kesimi sönük kalıyordu; hattın son yarısına eksene yakın 650 m'
 Yükseklik çarpanı yay boyunca 0.6'dan Apenin köküne doğru 1.1'e çıkar. Apenin rampası (`kok_x` 1735–1775) ile eski sırtın
 bastırılması (`bastir_x` 1680–1740) ayrıldı; böylece iki sıra üst üste biner, arada boşluk kalmaz. Çarpışma kuşağında dolgu payı
 0.116, p90 682 → 1675 m, en yüksek 2701 m. Kara maskesi değişmedi.
+
+## 10. tur: Apenin öncesine dönüş (11 Aralık)
+
+Sahibin isteği: Apeninler ve çarpışma kuşağı denemeleri geri alındı; `gercek_harita.py` 8. turdaki haline (Baja kolu etkin,
+APENIN ve CARPISMA yok) döndürüldü. Küçük su deliklerinin doldurulması (`delik_doldur.py`, `hm_ada3.png`) korunur; o adım
+girdiyi değiştirir, sırtlarla ilgisi yoktur. Baja kolu sayıları 8. turla aynı: dolgu payı 0.053, p90 308 → 539 m, en yüksek 1875 m.
+Apenin ve çarpışma kodları git geçmişinde durur (c131b34, 27c03de).
