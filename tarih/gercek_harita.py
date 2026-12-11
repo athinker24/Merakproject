@@ -77,31 +77,108 @@ BAJA_KOL = {
     "egik": 0.75,            # yarımada eksene yaklaşık 40° eğik: doğu batı kesiti gerçek genişliğin yaklaşık 1/0,75 katı
     "kutu": (-117.0, -107.5, 21.5, 30.5), "z": 7, "kok_x": (1940, 2010), "kesir": (-1.25, -0.85, -0.45, 0.0, 0.45, 0.85, 1.25),
     "oran": (0.5, 1.1),      # enine kaynak km / hedef km sınırları
+    "etkin": False,          # yerini APENIN aldı (sahibin isteği: sırt merkezden, Apeninler)
 }
 
 
-def baja_kol_karsilik(n=24):
-    """BAJA_KOL → benzer.ornekle için karşılık (yalnız denetim noktaları): her kesitte hedef genişlik kaynak genişliğe eşlenir."""
-    h = np.array(BAJA_KOL["hedef"], float); o = np.array(BAJA_KOL["omurga"], float)
-    la0 = 25.0; cl = np.cos(np.radians(la0))
-    hk = h[:, :2] / 1.904 * B.O.KM_PX                                        # hedef km (2000 px çerçevesi × 4 km)
-    ok = np.stack([o[:, 0] * 111.32 * cl, o[:, 1] * 110.6], 1)               # kaynak km
+def serit_karsilik(hedef, omurga, egik, kesir, oran, ad, kutu, z, n=24):
+    """Hedef orta hattı (maske px x, y, yarı genişlik km) ile kaynak omurgasını (boylam, enlem, yarı genişlik km) yay
+    uzunluğuyla eşleyen karşılık (yalnız denetim noktaları); her kesitte enine oran = kaynak / hedef genişlik (sınırlı)."""
+    h = np.array(hedef, float); o = np.array(omurga, float)
+    la0 = float(o[:, 1].mean()); cl = np.cos(np.radians(la0))
+    hk = h[:, :2] / 1.904 * B.O.KM_PX
+    ok = np.stack([o[:, 0] * 111.32 * cl, o[:, 1] * 110.6], 1)
     def yeniden(p, w, n):
         t = np.r_[0, np.cumsum(np.hypot(*np.diff(p, axis=0).T))]; u = np.linspace(0, t[-1], n)
         return np.stack([np.interp(u, t, p[:, 0]), np.interp(u, t, p[:, 1])], 1), np.interp(u, t, w), t[-1]
-    hp, wh, Lh = yeniden(hk, h[:, 2], n); kp, wk, Lk = yeniden(ok, o[:, 2] * BAJA_KOL["egik"], n)
+    hp, wh, Lh = yeniden(hk, h[:, 2], n); kp, wk, Lk = yeniden(ok, o[:, 2] * egik, n)
     def birim(p):
         t = np.gradient(p, axis=0); return t / np.hypot(*t.T)[:, None]
     th = birim(hp); tk = birim(kp)
-    nh = np.stack([th[:, 1], -th[:, 0]], 1)        # görüntüde (y aşağı) ilerlemenin solu: doğuya giderken kuzey
-    nk = np.stack([-tk[:, 1], tk[:, 0]], 1)        # kaynakta (y yukarı) ilerlemenin solu: güneydoğuya giderken Körfez
-    r = np.clip(wk / np.maximum(wh, 1), *BAJA_KOL["oran"])
+    nh = np.stack([th[:, 1], -th[:, 0]], 1)        # görüntüde (y aşağı) ilerlemenin solu
+    nk = np.stack([-tk[:, 1], tk[:, 0]], 1)        # kaynakta (y yukarı) ilerlemenin solu
+    r = np.clip(wk / np.maximum(wh, 1), *oran)
     nokta = []
-    for f in BAJA_KOL["kesir"]:
+    for f in kesir:
         T = (hp + nh * (f * wh)[:, None]) / B.O.KM_PX; S = kp + nk * (f * wh * r)[:, None]
         nokta += [(float(a), float(b), float(c / (111.32 * cl)), float(e / 110.6)) for (a, b), (c, e) in zip(T, S)]
-    return {"ad": "BajaKol", "kutu": BAJA_KOL["kutu"], "z": BAJA_KOL["z"], "parca": {"7"}, "etiket": [], "nokta": nokta,
-            "bolge": [(1000, 1180), (1150, 1180), (1150, 1300), (1000, 1300)], "boy_orani": Lh / Lk, "enine": r}
+    bx = hk[:, 0] / B.O.KM_PX; by = hk[:, 1] / B.O.KM_PX
+    return {"ad": ad, "kutu": kutu, "z": z, "parca": {"7"}, "etiket": [], "nokta": nokta,
+            "bolge": [(bx.min(), by.min()), (bx.max(), by.min()), (bx.max(), by.max()), (bx.min(), by.max())],
+            "boy_orani": Lh / Lk, "enine": r}
+
+
+def baja_kol_karsilik(n=24):
+    """BAJA_KOL → benzer.ornekle için karşılık."""
+    return serit_karsilik(BAJA_KOL["hedef"], BAJA_KOL["omurga"], BAJA_KOL["egik"], BAJA_KOL["kesir"], BAJA_KOL["oran"],
+                          "BajaKol", BAJA_KOL["kutu"], BAJA_KOL["z"], n)
+
+
+# Uzun Yarımada (parça 7, Sarı'nın doğusu; sahibin isteği "sırtını merkezinden uzanacak şekilde Apeninler ile değiştir"):
+# eski sırt kuzey kıyıya yakın tepeler ve kolda Baja sıradağıydı (Baja'da da sıra Körfez kıyısına yakındır). Yeni sırt yarımadanın
+# orta hattı boyunca kökten uca Apeninler: orta hat parça 7'nin dikey kesitlerinin ortası (yumuşatılmış), omurga Apenin
+# doruk hattı (Ligurya'nın Po yanından Aspromonte'ye). Hedefte kuzey (kanal) Adriyatik yanına düşer. Enine oran 0,75 ile 1,15
+# arasında: geniş tabanda Apeninler doğal genişliğinde ortada kalır, iki yanında eski arazi ova olarak sürer. Kaynakta deniz
+# olan yerde (İtalya'nın kıyı dışı) eski arazi kalır; eski sırtın kabartısı yarımadanın tamamında ESKI_SIRT_KAT ile bastırılır.
+APENIN = {
+    "omurga": [(9.6, 44.55, 100), (10.3, 44.35, 100), (11.0, 44.1, 100), (11.7, 43.85, 105), (12.3, 43.55, 110),
+               (12.9, 43.1, 110), (13.3, 42.75, 100), (13.7, 42.4, 95), (14.1, 42.05, 95), (14.5, 41.6, 100),
+               (15.0, 41.1, 110), (15.5, 40.6, 110), (15.85, 40.2, 70), (16.15, 39.85, 40), (16.45, 39.35, 35),
+               (16.3, 38.85, 22), (16.0, 38.35, 25)],
+    "kutu": (8.6, 17.6, 37.95, 44.75), "z": 7, "egik": 1.0, "oran": (0.75, 1.15),   # 44,75°K üstü (Po ovası, Alpler) dışarıda
+    "kesir": (-1.2, -0.8, -0.4, 0.0, 0.4, 0.8, 1.2), "kok_x": (1685, 1820), "adim": 20, "yumusat": 5,
+    "eski_sirt_esik": 200.0, "eski_sirt_kat": 0.3,
+}
+
+
+def yarimada7(kara):
+    """Parça 7'nin halka ada dışındaki ana bileşeni (maske çerçevesi)."""
+    lab, adlar = B.parca_etiket(*kara.shape)
+    _, (ii, jj) = ndimage.distance_transform_edt(lab == 0, return_indices=True)
+    p7 = kara & (lab[ii, jj] == adlar.index("7") + 1)
+    y0, y1, x0, x1 = SOKOTRA["pencere"]
+    p7[y0:y1, x0:x1] = False
+    l, n = ndimage.label(p7)
+    return l == int(np.argmax(ndimage.sum(p7, l, range(1, n + 1)))) + 1
+
+
+def apenin_hedef(p7):
+    """Orta hat: dikey kesitlerin ortası ve yarı genişliği (km), kökten uca; merkezler kayan ortalamayla yumuşatılır."""
+    xs = np.nonzero(p7.any(0))[0]
+    h = []
+    for x in range(int(xs.min()) + 6, int(xs.max()) - 2, APENIN["adim"]):
+        ys = np.nonzero(p7[:, x])[0]
+        h.append((x, (ys.min() + ys.max()) / 2, max((ys.max() - ys.min()) / 2 * 2.1, 8.0)))
+    h.append((int(xs.max()), h[-1][1], 5.0))
+    h = np.array(h, float)
+    k = APENIN["yumusat"]; p = np.pad(h[:, 1], k // 2, mode="edge")
+    h[:, 1] = np.convolve(p, np.ones(k) / k, mode="valid")
+    return [tuple(map(float, r)) for r in h]
+
+
+def apenin_sirt(z, kara, s):
+    p7 = yarimada7(kara)
+    hedef = apenin_hedef(p7)
+    k = serit_karsilik(hedef, APENIN["omurga"], APENIN["egik"], APENIN["kesir"], APENIN["oran"], "Apenin",
+                       APENIN["kutu"], APENIN["z"])
+    a, b = APENIN["kok_x"]
+    u = np.clip((np.arange(kara.shape[1]) - a) / (b - a), 0, 1)[None, :]
+    u = u * u * (3 - 2 * u)
+    bolge = ndimage.gaussian_filter((p7 * u).astype(np.float32), 5.0) * kara            # komşu parçalara yumuşak geçiş
+    alan = bolge > 1e-3
+    A, deniz = B.ornekle(k, *z.shape, s, alan.astype(np.float32), {}, None)
+    kara_k = np.clip(1 - ndimage.gaussian_filter(deniz.astype(np.float32), 3.0) * 1.3, 0, 1)   # kaynak kara payı
+    e, kat = APENIN["eski_sirt_esik"], APENIN["eski_sirt_kat"]
+    zb = np.where(z > e, e + (z - e) * kat, z)                                          # eski sırt bastırılır
+    zb = z * (1 - bolge) + zb * bolge
+    W = bolge * kara_k
+    m = p7 & (u >= 1)
+    print("apenin: orta hat", len(hedef), "nokta, boy oranı", round(float(k["boy_orani"]), 3), "enine", k["enine"].round(2).tolist(),
+          flush=True)
+    print("apenin: kaynakta dolgu payı", round(float(deniz[m].mean()), 3), "ortanca/p90 önce", np.percentile(z[m], [50, 90]).round(),
+          "sonra", np.percentile((zb * (1 - W) + A * W)[m], [50, 90]).round(), "en yüksek", round(float(A[m].max())), flush=True)
+    z = np.where(alan, np.maximum(zb * (1 - W) + A * W, 1.0), z).astype(np.float32)
+    return z, bolge
 
 
 # Kaynak Sırası'nın güney kolu (sahibin isteği, 11 Aralık): birleşme noktasından dümdüz güneye inmek yerine güneybatıya kıvrılarak
@@ -292,8 +369,11 @@ def basamak():
     if BAGLANTI.get("etkin", True):
         z = baglanti(z, kara, s)
     z = plato_kopru(z, kara, s)
-    z, Wb = baja_kol(z, kara, s)
-    W = np.maximum(W, Wb)
+    if BAJA_KOL.get("etkin", True):
+        z, Wb = baja_kol(z, kara, s)
+        W = np.maximum(W, Wb)
+    z, Wa = apenin_sirt(z, kara, s)
+    W = np.maximum(W, Wa)
     z, Ws = sokotra_ada(z, kara, s)
     W = np.maximum(W, Ws)
     np.save("cikti/gercek_taban_z.npy", z)
