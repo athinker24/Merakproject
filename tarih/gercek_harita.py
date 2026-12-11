@@ -60,7 +60,8 @@ BASAMAK = {
     "kiyi": [((800, 527), (40.2, 20.0)), ((850, 532), (41.105, 18.733)), ((890, 556), (41.97, 17.59)),
              ((930, 566), (42.557, 16.515)), ((970, 564), (42.826, 15.361)), ((1010, 567), (43.067, 14.206)),
              ((1030, 572), (43.2, 13.6))],
-    "alan": [(786, 500), (900, 505), (1035, 520), (1040, 600), (786, 600)],
+    # batı sınırı Kaynak Sırası'nın ucunun doğusu (sıra kısaldıktan sonra batıdaki kıyı sahibin platosuyla kalır)
+    "alan": [(858, 505), (900, 505), (1035, 520), (1040, 600), (850, 600), (842, 545)],
     # Basamak eteği kıyıya paralel düz bir çizgi olmasın (sahibin isteği): kıyı kuşağı (yaklaşık 50 km) kıyı boyunca değişen bir
     # çarpanla (f: hedef km başına kaynak km) dikine esner; f < 1 ova geniş, f > 1 dağ kıyıya yakın. Noktalar (x, f), 2000 px çerçevesi: batıda dağ kıyıya
     # iner (Kaynak eteği), doğuya doğru geniş ova girintileri ile denize yaklaşan dağ çıkıntıları sırayla gelir.
@@ -70,7 +71,7 @@ BASAMAK = {
     # Batı uç: basamak Kaynak Sırası'nın eteğine bağlansın; x 850'den batıya basamak kıyıya doğru en çok 14 px çekilir ve sıranın
     # yüksekliği (taban haritasındaki) korunur.
     "bati_x": (850.0, 790.0), "bati_cek_px": 0.0,     # Kaynak Sırası artık denize inmiyor: batı uç çekilmez
-    "sira_koru": [(760, 470), (845, 490), (850, 548), (770, 548)],
+    "sira_koru": [],   # sıra artık bu bölgeye girmiyor; eski dikdörtgen koruma alanı blok bırakıyordu
 }
 SIBIRYA_BOLGE = [(1550, 0), (2000, 0), (2000, 250), (1880, 215), (1790, 260), (1740, 300), (1700, 150)]
 SIBIRYA_KUZEY_BOLGE = [(1080, 0), (1560, 0), (1560, 25), (1460, 45), (1400, 62), (1330, 80), (1290, 100), (1270, 130),
@@ -173,7 +174,8 @@ def basamak():
     DY = ((1 - f[None, :]) * dmin + bati[None, :] * np.clip(dk / 4.0, 0.3, 1)).astype(np.float32)
     A, deniz = B.ornekle(k, ny, nx, s, (W > 1e-3).astype(np.float32), {}, (np.zeros_like(DY), DY))
     im2 = Image.new("F", (nx, ny), 0.0)
-    ImageDraw.Draw(im2).polygon([(x * s, y * s) for x, y in k["sira_koru"]], fill=1.0)
+    if k["sira_koru"]:
+        ImageDraw.Draw(im2).polygon([(x * s, y * s) for x, y in k["sira_koru"]], fill=1.0)
     Wk = ndimage.gaussian_filter(np.asarray(im2), 8.0)
     A = np.maximum(A, z * Wk)
     m = W > 0.5
