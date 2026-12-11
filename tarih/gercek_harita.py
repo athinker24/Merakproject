@@ -61,6 +61,49 @@ SOKOTRA = {
 }
 # Bileşiğe karşılık olarak girmez: bileşiğin ±40 km'lik ağırlık kıvrımı ve alan bükmesi bu küçük adada ağırlığı komşu karaya
 # kaydırıyordu (örnekleme denize düşüp dolgu payı 1,0 çıktı). Bileşikten sonra yalnız adanın kendisine uygulanır.
+# 3'ün doğu kolu (parça 7; sahibin isteği "Baja kolunu da düzelt"): benzer'deki Baja karşılığı yalnız dört noktayla ve bileşiğin
+# ±40 km'lik kıvrımlarıyla eşlendiği için 60 ile 290 km genişliğindeki kolda örnekleme çoğunlukla denize düşüyordu (dolgu payı
+# 0,8 ile 0,96; düz kol). Kolun orta hattı (maske çerçevesi) Baja'nın omurgasına (DEM'den, her enlemde yarımada kara kesitinin
+# ortası) yay uzunluğuyla bağlanır; hedefte kuzey (kanal) Körfez kıyısına, güney açık okyanusa Pasifik kıyısına düşer. Ölçek
+# iki yönde aynı (uzunluk oranı). Bileşikten sonra yalnız kola uygulanır; kökte (x 1940 ile 2010; daha batıda eşleme Vizcaíno körfezinin kıyısını karanın içine taşıyor) mevcut araziye geçer.
+BAJA_KOL = {
+    # hedef: (x, orta y, yarı genişlik km) maske çerçevesinde, sütun kesitlerinden
+    "hedef": [(1940, 2335, 144), (1960, 2377, 102), (1980, 2386, 97), (2000, 2398, 90), (2020, 2402, 92), (2040, 2412, 82),
+              (2060, 2424, 56), (2080, 2432, 57), (2100, 2435, 30), (2120, 2434, 27), (2140, 2428, 26), (2160, 2428, 16),
+              (2178, 2430, 6)],
+    # omurga: (boylam, enlem, yarı genişlik km) DEM'de her enlemde yarımada kara kesitinin ortası ve yarısı (doğu batı kesit)
+    "omurga": [(-113.17, 27.5, 84), (-112.99, 27.0, 96), (-112.19, 26.5, 72), (-111.78, 26.0, 43), (-111.57, 25.5, 54),
+               (-111.43, 25.0, 68), (-111.17, 24.5, 46), (-110.37, 24.0, 55), (-109.89, 23.5, 41), (-109.91, 23.0, 18)],
+    "egik": 0.75,            # yarımada eksene yaklaşık 40° eğik: doğu batı kesiti gerçek genişliğin yaklaşık 1/0,75 katı
+    "kutu": (-117.0, -107.5, 21.5, 30.5), "z": 7, "kok_x": (1940, 2010), "kesir": (-1.25, -0.85, -0.45, 0.0, 0.45, 0.85, 1.25),
+    "oran": (0.5, 1.1),      # enine kaynak km / hedef km sınırları
+}
+
+
+def baja_kol_karsilik(n=24):
+    """BAJA_KOL → benzer.ornekle için karşılık (yalnız denetim noktaları): her kesitte hedef genişlik kaynak genişliğe eşlenir."""
+    h = np.array(BAJA_KOL["hedef"], float); o = np.array(BAJA_KOL["omurga"], float)
+    la0 = 25.0; cl = np.cos(np.radians(la0))
+    hk = h[:, :2] / 1.904 * B.O.KM_PX                                        # hedef km (2000 px çerçevesi × 4 km)
+    ok = np.stack([o[:, 0] * 111.32 * cl, o[:, 1] * 110.6], 1)               # kaynak km
+    def yeniden(p, w, n):
+        t = np.r_[0, np.cumsum(np.hypot(*np.diff(p, axis=0).T))]; u = np.linspace(0, t[-1], n)
+        return np.stack([np.interp(u, t, p[:, 0]), np.interp(u, t, p[:, 1])], 1), np.interp(u, t, w), t[-1]
+    hp, wh, Lh = yeniden(hk, h[:, 2], n); kp, wk, Lk = yeniden(ok, o[:, 2] * BAJA_KOL["egik"], n)
+    def birim(p):
+        t = np.gradient(p, axis=0); return t / np.hypot(*t.T)[:, None]
+    th = birim(hp); tk = birim(kp)
+    nh = np.stack([th[:, 1], -th[:, 0]], 1)        # görüntüde (y aşağı) ilerlemenin solu: doğuya giderken kuzey
+    nk = np.stack([-tk[:, 1], tk[:, 0]], 1)        # kaynakta (y yukarı) ilerlemenin solu: güneydoğuya giderken Körfez
+    r = np.clip(wk / np.maximum(wh, 1), *BAJA_KOL["oran"])
+    nokta = []
+    for f in BAJA_KOL["kesir"]:
+        T = (hp + nh * (f * wh)[:, None]) / B.O.KM_PX; S = kp + nk * (f * wh * r)[:, None]
+        nokta += [(float(a), float(b), float(c / (111.32 * cl)), float(e / 110.6)) for (a, b), (c, e) in zip(T, S)]
+    return {"ad": "BajaKol", "kutu": BAJA_KOL["kutu"], "z": BAJA_KOL["z"], "parca": {"7"}, "etiket": [], "nokta": nokta,
+            "bolge": [(1000, 1180), (1150, 1180), (1150, 1300), (1000, 1300)], "boy_orani": Lh / Lk, "enine": r}
+
+
 # Kaynak Sırası'nın güney kolu (sahibin isteği, 11 Aralık): birleşme noktasından dümdüz güneye inmek yerine güneybatıya kıvrılarak
 # iç denizin kuzey kıyısına iner (sahibin çizdiği yay). 2000 px çerçevesi. Kafkas dokusu yeni hat boyunca aynı sırayla örneklenir.
 # İkinci istek (11 Aralık): kol denize ulaşmaz; doğusundaki platonun kenarını biraz güneye geçtikten sonra incelerek biter.
@@ -249,10 +292,35 @@ def basamak():
     if BAGLANTI.get("etkin", True):
         z = baglanti(z, kara, s)
     z = plato_kopru(z, kara, s)
+    z, Wb = baja_kol(z, kara, s)
+    W = np.maximum(W, Wb)
     z, Ws = sokotra_ada(z, kara, s)
     W = np.maximum(W, Ws)
     np.save("cikti/gercek_taban_z.npy", z)
     np.save("cikti/gercek_basamak_w.npy", W.astype(np.float32))
+
+
+def baja_kol(z, kara, s):
+    """Parça 7'nin kolu: BAJA_KOL eşlemesiyle Baja dokusu; kökte kok_x boyunca mevcut araziye geçiş, kıyıda 2 hücrelik geçiş."""
+    lab, adlar = B.parca_etiket(*kara.shape)
+    _, (ii, jj) = ndimage.distance_transform_edt(lab == 0, return_indices=True)
+    p7 = kara & (lab[ii, jj] == adlar.index("7") + 1)
+    y0, y1, x0, x1 = SOKOTRA["pencere"]
+    p7[y0:y1, x0:x1] = False
+    l, n = ndimage.label(p7)
+    p7 = l == int(np.argmax(ndimage.sum(p7, l, range(1, n + 1)))) + 1
+    a, b = BAJA_KOL["kok_x"]
+    u = np.clip((np.arange(kara.shape[1]) - a) / (b - a), 0, 1)[None, :]
+    kol = p7 & (u > 0)
+    W = (ndimage.gaussian_filter(ndimage.binary_dilation(kol, iterations=2).astype(np.float32), 1.5) * kol).clip(0, 1)
+    W = np.clip(W * 1.6, 0, 1) * (u * u * (3 - 2 * u))
+    k = baja_kol_karsilik()
+    A, deniz = B.ornekle(k, *z.shape, s, kol.astype(np.float32), {}, None)
+    m = kol & (u >= 1)
+    print("baja kolu: kaynakta dolgu payı", round(float(deniz[m].mean()), 3), "ortanca/p90 önce", np.percentile(z[m], [50, 90]).round(),
+          "sonra", np.percentile(A[m], [50, 90]).round(), "en yüksek", round(float(A[m].max())), flush=True)
+    z = np.where(kol, np.maximum(z * (1 - W) + A * W, 1.0), z).astype(np.float32)
+    return z, W
 
 
 def sokotra_ada(z, kara, s):
