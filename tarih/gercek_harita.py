@@ -29,10 +29,11 @@ BALKAN = {
 ADA_CARPAN = 1.1
 # Kaynak Sırası'nın güney kolu (sahibin isteği, 11 Aralık): birleşme noktasından dümdüz güneye inmek yerine güneybatıya kıvrılarak
 # iç denizin kuzey kıyısına iner (sahibin çizdiği yay). 2000 px çerçevesi. Kafkas dokusu yeni hat boyunca aynı sırayla örneklenir.
-KAYNAK_GUNEY_HAT = [(958, 368), (941, 408), (922, 440), (895, 467), (856, 486), (816, 503), (790, 536)]
+# İkinci istek (11 Aralık): kol denize ulaşmaz; doğusundaki platonun kenarını biraz güneye geçtikten sonra incelerek biter.
+KAYNAK_GUNEY_HAT = [(958, 368), (941, 408), (922, 440), (895, 467), (868, 483), (846, 497)]
 # Güney kol ucuna doğru incelir (sahibin isteği, 11 Aralık): hattın ilk %30'unda tam genişlik, uca doğru genişlik %30'a iner;
 # eksendeki doruk yüksekliği korunur, Kafkas dokusu yana doğru sıkıştırılır (kesilmez).
-KAYNAK_INCEL = {"bas": 0.30, "en_dar": 0.30}
+KAYNAK_INCEL = {"bas": 0.30, "en_dar": 0.30, "son_bas": 0.72, "son_kalan": 0.08}   # son %28: yükseklik de söner
 
 # Kaynakta gerçek veri olmayan yerler (deniz ya da kaynak kutusunun dışı) yansıtma dolgusuyla doluyordu; dolgu düz dikiş çizgileri
 # ve sürtülmüş doku bırakıyordu (sahibin işaretlediği bozulmalar, 11 Aralık). Kutular gerçek karaya genişletilir:
@@ -63,12 +64,12 @@ BASAMAK = {
     # Basamak eteği kıyıya paralel düz bir çizgi olmasın (sahibin isteği): kıyı kuşağı (yaklaşık 50 km) kıyı boyunca değişen bir
     # çarpanla (f: hedef km başına kaynak km) dikine esner; f < 1 ova geniş, f > 1 dağ kıyıya yakın. Noktalar (x, f), 2000 px çerçevesi: batıda dağ kıyıya
     # iner (Kaynak eteği), doğuya doğru geniş ova girintileri ile denize yaklaşan dağ çıkıntıları sırayla gelir.
-    "kivrim_nokta": [(790, 2.2), (835, 1.8), (870, 0.45), (900, 0.6), (925, 1.9), (950, 1.2), (980, 0.4), (1005, 0.7), (1030, 1.6),
+    "kivrim_nokta": [(790, 1.0), (835, 1.3), (870, 0.45), (900, 0.6), (925, 1.9), (950, 1.2), (980, 0.4), (1005, 0.7), (1030, 1.6),
                      (1045, 1.0)],
     "kivrim_derinlik_px": 20.0,
     # Batı uç: basamak Kaynak Sırası'nın eteğine bağlansın; x 850'den batıya basamak kıyıya doğru en çok 14 px çekilir ve sıranın
     # yüksekliği (taban haritasındaki) korunur.
-    "bati_x": (850.0, 790.0), "bati_cek_px": 14.0,
+    "bati_x": (850.0, 790.0), "bati_cek_px": 0.0,     # Kaynak Sırası artık denize inmiyor: batı uç çekilmez
     "sira_koru": [(760, 470), (845, 490), (850, 548), (770, 548)],
 }
 SIBIRYA_BOLGE = [(1550, 0), (2000, 0), (2000, 250), (1880, 215), (1790, 260), (1740, 300), (1700, 150)]
@@ -229,6 +230,12 @@ def sirt_guney_incelen(z, kara, s, kaynaklar):
     sirt = np.where(sirt > ust, ust + 300 * np.tanh((sirt - ust) / 300), sirt)
     w = np.clip((g["serit_km"] - de) / 60, 0, 1)
     w = w * np.clip((yy / s - 356) / 9, 0, 1)
+    # uç: hattın son kısmında sıra tabana karışarak söner; ucun ötesinde (en yakın nokta son nokta) hızla biter
+    v = np.clip((t - KAYNAK_INCEL["son_bas"]) / (1 - KAYNAK_INCEL["son_bas"]), 0, 1)
+    son = 1 - (1 - KAYNAK_INCEL["son_kalan"]) * v * v * (3 - 2 * v)
+    ote = (i == len(pts) - 1)
+    son = np.where(ote, KAYNAK_INCEL["son_kalan"] * np.exp(-d / 15.0), son)
+    w = w * ndimage.gaussian_filter(son, 4)
     alt = z[r0:r1, c0:c1]
     yeni = alt * (1 - w) + np.maximum(sirt, alt) * w
     z = z.copy()
