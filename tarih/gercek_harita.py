@@ -47,7 +47,7 @@ ARABISTAN_KIYI = [(1072, 1000, 39.600, 23.811), (1059, 1020, 39.046, 23.470), (1
                   (1135, 1180, 40.171, 20.232), (1163, 1200, 40.794, 19.709), (1176, 1220, 41.027, 19.249),
                   (1193, 1240, 41.220, 18.679), (1212, 1260, 41.590, 18.065), (1235, 1280, 42.322, 17.418),
                   (1267, 1300, 42.754, 16.423), (1329, 1320, 42.899, 14.636)]
-ARAB_IC = 150
+ARAB_IC = 240                      # 150 px ile kıyı yamacı 1,7 kata kadar geriliyordu (dikine çizgiler); 240 ile en çok 1,35
 HIND_NORMAL = (0.72, -0.69)
 HIND_IC = 180
 # Halka ada (7; lagünü lagun_doldur.py ile karaya döndü): Baja karşılığında kaynağın çoğu deniz olduğu için ada düz dolgu
@@ -194,6 +194,7 @@ def taban(yol16):
             k["nokta"] = [tuple(map(float, p)) for p in HINDISTAN_KIYI] + \
                          [(float(a), float(b), float(c), float(d)) for (a, b), (c, d) in zip(ic, ic_ll)]
     Y = B.YARIMADA
+    Y["z"] = 7                                   # z=6'da (2,4 km) Tihama vadileri bulanık dikine şeritlere dönüşüyordu
     ileri0, _ = B.esleme(Y)
     ic = np.array([(x, y) for x, y, _, _ in ARABISTAN_KIYI], float) + ARAB_IC * np.array(HIND_NORMAL)
     eski_n = [p for p in Y["nokta"] if p[:2] != (1050, 1012)]
