@@ -27,6 +27,40 @@ BALKAN = {
     "bolge": [(540, 640), (950, 640), (960, 1000), (540, 1000)],
 }
 ADA_CARPAN = 1.1
+# Güneydoğu yarımadanın batı kıyısı (sahibin işaretlediği sorun, 11 Aralık): Hindistan karşılığı yalnız benzerlikle eşlendiği için
+# hedef kıyı gerçek Konkan ve Malabar kıyısının 120 ile 230 km açığına düşüyordu; aradaki Arap Denizi ayna dolgusuyla
+# doldurulmuştu (düz, keskin çizgili yeşil kuşak). Hedef kıyı noktaları (2000 px çerçevesi) gerçek kıyıya bağlanır; kıyıdan
+# HIND_IC px içerideki noktalar eski eşlemesinde tutulur, böylece iç yayla yerinde kalır ve kayma kıyı kuşağında söner.
+HINDISTAN_KIYI = [(1072, 1000, 73.193, 17.957), (1059, 1020, 73.110, 17.780), (1056, 1040, 73.161, 17.477),
+                  (1062, 1060, 73.242, 17.046), (1064, 1080, 73.305, 16.654), (1076, 1100, 73.440, 16.138),
+                  (1089, 1120, 73.710, 15.648), (1101, 1140, 73.943, 15.170), (1113, 1160, 74.198, 14.701),
+                  (1135, 1180, 74.493, 14.068), (1163, 1200, 74.704, 13.292), (1176, 1220, 74.871, 12.749),
+                  (1193, 1240, 75.111, 12.184), (1212, 1260, 75.531, 11.664), (1235, 1280, 75.851, 11.023),
+                  (1267, 1300, 76.126, 10.210)]
+# Aynı kıyının asıl dokusu benzer.YARIMADA'dan (Arabistan'ın Kızıldeniz kenarı) gelir ve Hindistan'ın üstüne yazılır. Orada da
+# hedef kıyı gerçek Tihama kıyısının 50 ile 250 km açığındaydı; Kızıldeniz şeridi ayna dolgusuyla dolmuş, gerçek kıyının düz
+# çizgisi karanın içinde keskin bir sınır olarak kalmıştı. Hedef kıyı noktaları gerçek kıyıya bağlanır (kaynakta kıyı dışı
+# adalar sayılmadı: kıyı, en az 8 px kesintisiz kara başlayan yer); kıyıdan ARAB_IC px içeride eski eşleme tutulur. Eski (1050, 1012) noktası kıyı noktalarıyla çakıştığı için çıkar.
+ARABISTAN_KIYI = [(1072, 1000, 39.600, 23.811), (1059, 1020, 39.046, 23.470), (1056, 1040, 38.817, 23.098),
+                  (1062, 1060, 39.025, 22.766), (1064, 1080, 39.086, 22.431), (1076, 1100, 38.952, 21.902),
+                  (1089, 1120, 39.154, 21.467), (1101, 1140, 39.260, 21.022), (1113, 1160, 39.520, 20.632),
+                  (1135, 1180, 40.171, 20.232), (1163, 1200, 40.794, 19.709), (1176, 1220, 41.027, 19.249),
+                  (1193, 1240, 41.220, 18.679), (1212, 1260, 41.590, 18.065), (1235, 1280, 42.322, 17.418),
+                  (1267, 1300, 42.754, 16.423), (1329, 1320, 42.899, 14.636)]
+ARAB_IC = 150
+HIND_NORMAL = (0.72, -0.69)
+HIND_IC = 180
+# Halka ada (7; lagünü lagun_doldur.py ile karaya döndü): Baja karşılığında kaynağın çoğu deniz olduğu için ada düz dolgu
+# alıyordu. Karşılık Sokotra: ölçü (hedef 211 × 73 km, Sokotra yaklaşık 130 × 45 km) ve uzunluk/genişlik oranı (2,9) aynı;
+# Hajhir dağları (1500 m) adanın ortasına düşer. Uzun eksen hedefte kuzeybatı/güneydoğu; ölçek 2,0 (kaynağın en dolu kesimi).
+SOKOTRA = {
+    "ad": "Sokotra", "kutu": (52.6, 55.0, 11.9, 13.0), "z": 7, "parca": {"7"}, "oncelik": 6.0, "yumusak_km": 12, "etiket": [], "bukme_kat": 0.0,
+    "benzerlik": (1165.8, 1274.2, 53.87, 12.50, 133.0, 2.0, False),   # Sokotra doğusu hedefte kuzeybatıya; dolgu payı 0,18
+    "pencere": (2370, 2480, 2165, 2260),   # maske çerçevesi y0, y1, x0, x1
+    "bolge": [(1130, 1240), (1205, 1240), (1205, 1310), (1130, 1310)],   # yalnız eşleme çapaları için
+}
+# Bileşiğe karşılık olarak girmez: bileşiğin ±40 km'lik ağırlık kıvrımı ve alan bükmesi bu küçük adada ağırlığı komşu karaya
+# kaydırıyordu (örnekleme denize düşüp dolgu payı 1,0 çıktı). Bileşikten sonra yalnız adanın kendisine uygulanır.
 # Kaynak Sırası'nın güney kolu (sahibin isteği, 11 Aralık): birleşme noktasından dümdüz güneye inmek yerine güneybatıya kıvrılarak
 # iç denizin kuzey kıyısına iner (sahibin çizdiği yay). 2000 px çerçevesi. Kafkas dokusu yeni hat boyunca aynı sırayla örneklenir.
 # İkinci istek (11 Aralık): kol denize ulaşmaz; doğusundaki platonun kenarını biraz güneye geçtikten sonra incelerek biter.
@@ -152,6 +186,20 @@ def taban(yol16):
             k["kutu"] = KUTU_GENIS[k["ad"]]
         if k["ad"] == "Sibirya":
             k["bolge"] = SIBIRYA_BOLGE
+        if k["ad"] == "Hindistan":
+            ileri0, _ = B.esleme(k)
+            nr = np.array(HIND_NORMAL)
+            ic = np.array([(x, y) for x, y, _, _ in HINDISTAN_KIYI], float) + HIND_IC * nr
+            ic_ll = ileri0(ic)
+            k["nokta"] = [tuple(map(float, p)) for p in HINDISTAN_KIYI] + \
+                         [(float(a), float(b), float(c), float(d)) for (a, b), (c, d) in zip(ic, ic_ll)]
+    Y = B.YARIMADA
+    ileri0, _ = B.esleme(Y)
+    ic = np.array([(x, y) for x, y, _, _ in ARABISTAN_KIYI], float) + ARAB_IC * np.array(HIND_NORMAL)
+    eski_n = [p for p in Y["nokta"] if p[:2] != (1050, 1012)]
+    ic = np.array([p for p in ic if min(np.hypot(p[0] - q[0], p[1] - q[1]) for q in eski_n) > 25])
+    Y["nokta"] = eski_n + [tuple(map(float, p)) for p in ARABISTAN_KIYI] + \
+                 [(float(a), float(b), float(c), float(d)) for (a, b), (c, d) in zip(ic, ileri0(ic))]
     B.KARSILIK.append(DOGU_KIYI)
     import copy
     sk = copy.deepcopy([q for q in B.KARSILIK if q["ad"] == "Sibirya"][0])
@@ -200,8 +248,26 @@ def basamak():
     if BAGLANTI.get("etkin", True):
         z = baglanti(z, kara, s)
     z = plato_kopru(z, kara, s)
+    z, Ws = sokotra_ada(z, kara, s)
+    W = np.maximum(W, Ws)
     np.save("cikti/gercek_taban_z.npy", z)
     np.save("cikti/gercek_basamak_w.npy", W.astype(np.float32))
+
+
+def sokotra_ada(z, kara, s):
+    """Halka ada (7): Sokotra dokusu yalnız adanın kendi kara hücrelerine, kıyıda 2 hücrelik geçişle konur."""
+    y0, y1, x0, x1 = SOKOTRA["pencere"]
+    lab, n = ndimage.label(kara[y0:y1, x0:x1])
+    ada = np.zeros_like(kara)
+    i = int(np.argmax(ndimage.sum(np.ones_like(lab), lab, range(1, n + 1)))) + 1
+    ada[y0:y1, x0:x1] = lab == i
+    W = (ndimage.gaussian_filter(ndimage.binary_dilation(ada, iterations=2).astype(np.float32), 1.5) * ada).clip(0, 1)
+    W = np.clip(W * 1.6, 0, 1)
+    A, deniz = B.ornekle(SOKOTRA, *z.shape, s, ada.astype(np.float32), {}, None)
+    print("sokotra: kaynakta dolgu payı", round(float(deniz[ada].mean()), 3), "ortanca/p90 önce", np.percentile(z[ada], [50, 90]).round(),
+          "sonra", np.percentile(A[ada], [50, 90]).round(), "en yüksek", round(float(A[ada].max())), flush=True)
+    z = np.where(ada, np.maximum(z * (1 - W) + A * W, 1.0), z).astype(np.float32)
+    return z, W
 
 
 def dogu_mor_duzelt():
