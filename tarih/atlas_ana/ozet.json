@@ -1,13 +1,13 @@
 {
- "kayit_iou": 0.9557,
- "max_elev_m": 4960.0,
- "kara_hucresi": 438359,
- "denizden_karaya": 2528,
- "karadan_denize": 17664,
+ "kayit_iou": 0.9556,
+ "max_elev_m": 4870.0,
+ "kara_hucresi": 438055,
+ "denizden_karaya": 2413,
+ "karadan_denize": 17853,
  "kara_yuksekligi_p10_p50_p90": [
-  75.0,
+  76.0,
   513.0,
-  1560.0
+  1561.0
  ],
- "geri_acilan_en_yuksek": 4960
+ "geri_acilan_en_yuksek": 4870
 }

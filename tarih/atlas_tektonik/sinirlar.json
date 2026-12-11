@@ -58,20 +58,6 @@
  {
   "levhalar": [
    "Kuzey Levhası",
-   "Doğu Okyanusu Levhası"
-  ],
-  "tur": "dalma (Subduction)",
-  "uzunluk_km_yaklasik": 5561,
-  "aciklama": "2'nin doğu açığı: Doğu Okyanusu batıya 6,5 cm/yıl kıtanın doğu kenarına dik yaklaşır, dalma (Doğu Hendeği'nin kuzeye devamı)",
-  "beklenen_yaklasik_pay": {
-   "yanal": 0.05,
-   "yaklasma": 0.88,
-   "ayrilma": 0.07
-  }
- },
- {
-  "levhalar": [
-   "Kuzey Levhası",
    "Batı Okyanusu Levhası"
   ],
   "tur": "ayrılma (Divergent)",
@@ -81,6 +67,20 @@
    "yanal": 0.0,
    "yaklasma": 0.0,
    "ayrilma": 1.0
+  }
+ },
+ {
+  "levhalar": [
+   "Kuzey Levhası",
+   "Doğu Okyanusu Levhası"
+  ],
+  "tur": "dalma (Subduction)",
+  "uzunluk_km_yaklasik": 5340,
+  "aciklama": "2'nin doğu açığı: Doğu Okyanusu batıya 6,5 cm/yıl kıtanın doğu kenarına dik yaklaşır, dalma (Doğu Hendeği'nin kuzeye devamı)",
+  "beklenen_yaklasik_pay": {
+   "yanal": 0.05,
+   "yaklasma": 0.88,
+   "ayrilma": 0.07
   }
  },
  {
@@ -155,20 +155,6 @@
  },
  {
   "levhalar": [
-   "Doğu Dil Levhası",
-   "Doğu Havza Levhası"
-  ],
-  "tur": "yanal (Transform)",
-  "uzunluk_km_yaklasik": 2986,
-  "aciklama": "Doğu Havza'nın doğu kenarı: yanal ve ayrılma karışık (yaklaşık %37 ve %37), zayıf hareket",
-  "beklenen_yaklasik_pay": {
-   "yanal": 0.34,
-   "yaklasma": 0.25,
-   "ayrilma": 0.4
-  }
- },
- {
-  "levhalar": [
    "Kuzey Levhası",
    "Doğu Dil Levhası"
   ],
@@ -207,6 +193,20 @@
    "yanal": 0.49,
    "yaklasma": 0.31,
    "ayrilma": 0.2
+  }
+ },
+ {
+  "levhalar": [
+   "Doğu Dil Levhası",
+   "Doğu Havza Levhası"
+  ],
+  "tur": "yanal (Transform)",
+  "uzunluk_km_yaklasik": 2733,
+  "aciklama": "Doğu Havza'nın doğu kenarı: yanal ve ayrılma karışık (yaklaşık %37 ve %37), zayıf hareket",
+  "beklenen_yaklasik_pay": {
+   "yanal": 0.38,
+   "yaklasma": 0.26,
+   "ayrilma": 0.36
   }
  },
  {
