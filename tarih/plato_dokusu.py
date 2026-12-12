@@ -26,12 +26,14 @@ KUTU_A = (30.0, 38.5, 36.5, 40.8); CAPA_A = ((3600, 7900), (38.4, 33.5)); OLCEK_
 ANADOLU_X = (7835.0, 60.0)       # sütun, geçiş yarı genişliği: bunun doğusu Anadolu dokusu
 KUTU = KUTU_M; CAPA = CAPA_M; OLCEK = OLCEK_M
 ELIPS = (3655, 7830, 95.0, 105.0)   # merkez satır, sütun, yarı eksenler (satır, sütun)
-TAB_CEVRE_PAY = 0.3           # taban: çevrenin ortancasına çekilir, yalnız bu payı kadar fazlası kalır
+TAB_CEVRE_PAY = 0.2           # taban: çevrenin ortancasına çekilir, yalnız bu payı kadar fazlası kalır
 TABAN_SIGMA = 25.0            # px: sahibin arazisinin yumuşatılmışı (yaklaşık 60 km)
 DOKU_SIGMA = 18.0             # px: kaynaktan alınan ince dokunun alt sınırı (daha geniş dalga taban sayılır)
-HP_TAVAN = 70.0               # m: ince doku yumuşak tavanı (sivri uç ve çizgiler yapay duruyordu)
+KAYNAK_Z = 9                  # gerçek yüksek çözünürlüklü kaynak (AWS Terrain Tiles z9)
+ON_SUZ_PX = 2.0
+HP_TAVAN = 150.0               # m: ince doku yumuşak tavanı (sivri uç ve çizgiler yapay duruyordu)
 GENLIK = 0.8
-GENLIK_M = 2.2               # Mezopotamya çok düz; ince doku biraz büyütülür (yoksa yine tabaka)
+GENLIK_M = 1.6               # Mezopotamya çok düz; ince doku biraz büyütülür (yoksa yine tabaka)
 TAVAN_M = 420.0              # taban yumuşak tavanı: ova/plato çok yüksek durmasın (400 m sürekli düzlük yapmacıktı)
 KIYI_KM = 450.0               # kıyıdan bu uzaklıkta tam yükseklik
 KIYI_ORAN = 0.45              # kıyıda tabanın payı
@@ -71,22 +73,28 @@ def main():
     xs = xx_ + x0 + 8.0 * bk[1]; ys = yy_ + y0 + 8.0 * bk[0]
 
     def doku(kutu, capa, olcek, ayna):
-        K = dem.Kaynak(*kutu, z=7).doldur(kutu=kutu)
+        K = dem.Kaynak(*kutu, z=KAYNAK_Z).doldur(kutu=kutu)
+        K.dolu = ndimage.gaussian_filter(K.dolu, ON_SUZ_PX)       # z9 (≈300 m) → hedef piksel (≈1,2 km kaynak) alan ortalaması; çözünürlük kaybı olmadan örtüşme yok
         (r_, c_), (la0, lo0) = capa; C = np.cos(np.radians(la0))
         dx = (xs - c_) * (-1.0 if ayna else 1.0)
         zz = (dx * PX - 1j * (ys - r_) * PX) / olcek
         zs = K.ornek(lo0 + zz.real / (111.32 * C), la0 + zz.imag / 110.6)
-        hp = ndimage.median_filter(zs - ndimage.gaussian_filter(zs, DOKU_SIGMA), size=3)      # ince çizgisel yapıları (nehir taraçası, kanal) at
-        return ndimage.gaussian_filter(HP_TAVAN * np.tanh(hp / HP_TAVAN), 0.8)
+        hp = zs - ndimage.gaussian_filter(zs, DOKU_SIGMA)
+        return ndimage.gaussian_filter(HP_TAVAN * np.tanh(hp / HP_TAVAN), 0.5)
     hp_m = doku(KUTU_M, CAPA_M, OLCEK_M, True)
     hp_a = doku(KUTU_A, CAPA_A, OLCEK_A, False)
     wa = np.clip((xs - ANADOLU_X[0]) / (2 * ANADOLU_X[1]) + 0.5, 0, 1); wa = wa * wa * (3 - 2 * wa)
+    wy = np.clip((3560.0 - ys) / 90.0, 0, 1); wy = wy * wy * (3 - 2 * wy)      # kuzey uç da Anadolu dokulu (çok yumuşak duruyordu)
+    wa = np.maximum(wa, wy)
     hp = (1 - wa) * hp_m * GENLIK_M + wa * hp_a * GENLIK
     dk = ndimage.distance_transform_edt(kara) * PX
     f = KIYI_ORAN + (1 - KIYI_ORAN) * np.clip(dk / KIYI_KM, 0, 1) ** 0.8
     taban = zlp * f
-    taban = np.where(taban > CEVRE_M, CEVRE_M + TAB_CEVRE_PAY * (taban - CEVRE_M), taban)
-    yeni = np.maximum(taban + GENLIK * hp * np.clip(0.35 + taban / 300.0, 0.35, 1.0), 3.0)
+    wy_t = np.clip((3560.0 - (yy_ + y0)) / 90.0, 0, 1)
+    pay = TAB_CEVRE_PAY * (1 - 0.5 * wy_t)
+    taban = np.where(taban > CEVRE_M, CEVRE_M + pay * (taban - CEVRE_M), taban)
+    fazla = np.clip((zlp - CEVRE_M) / 250.0, 0, 1.2) * 0.0                      # çevreden yüksek kalan kesimde doku büyür (eteğe doğru yarılmış)
+    yeni = np.maximum(taban + GENLIK * hp * np.clip(0.35 + taban / 300.0, 0.35, 1.0) * (1 + 1.0 * fazla), 3.0)
     zf = np.where(kara, w * yeni + (1 - w) * z, z)
     zf = np.where(kara, np.maximum(zf, 2.0), z)
     out = G.copy(); out[y0:y1, x0:x1] = np.where(kara, kodla(zf).astype(np.int32), b)
