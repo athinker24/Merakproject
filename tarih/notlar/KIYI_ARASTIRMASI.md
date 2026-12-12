@@ -174,3 +174,15 @@ Apenin ve çarpışma kodları git geçmişinde durur (c131b34, 27c03de).
 Sahibin isteği: Apeninler yalnız omurga olarak eklenir, arkasında eski arazinin etkisi görünür. `apenin_omurga` 8. turdaki
 arazinin (Baja kolu ve kuzey kıyı tepeleri yerinde) üstüne orta hat boyunca Gauss kuşağı (yarı genişlik 45 km) olarak çalışır;
 eski sırt bastırılmaz, yalnız yükseltir, yükseklik katı 0.9. Dolgu payı 0.001, p90 579 → 1111 m, en yüksek 2395 m.
+
+## 12. tur: sahibin yeni Merak dışa aktarımı, Köprü Kıstağı ve kıyı biçimlendirmesi (12 Aralık)
+
+Girdi: sahibin yeni Merak dışa aktarımı (Drive, Custom-World-debeneen1-heightmap-16bit, 16000 × 7719). Kıstaklı 16k'nın kopyası
+kayıp (Drive'daki kopru_eklenmis_16k.zip bölünmüş arşivin yalnız son parçası). Kıstak, gerçek dokulu sürümden önce atlasa giden
+son paketin (a7b991a) heightmap'inden bilinen kayıtla geri alındı (`merak_kiyi.py`): 3134 piksel (önceki ekleme 3202),
+yükseklik p10/p50/p90 35/132/272 m (önceki 11/120/286). Atlas pikseli yaklaşık 3 piksel 16k olduğundan kıyısı yumuşatılıp
+gürültüyle kıvrıldı.
+Kıyı biçimlendirmesi (`kiyi_gercek.bicimle`, piksel 2,46 km) sahibin arazisine kıta kutusunda uygulandı; yalnız karada, kıyıdan en
+çok yaklaşık 48 km içeriye, yükseltme yapmaz. Sahibin kıyıları zaten alçaktı (0 ile 3 km ortanca 1 m); değişen asıl kıyıya inen
+yüksek kesimler: 90. yüzdelik 3 ile 6 km 129 → 116 m, 6 ile 12 km 293 → 240 m, 12 ile 25 km 507 → 449 m; 99. yüzdelik 6 ile 12 km
+1092 → 691 m. 619 ırmak ağzında delta ovası. Kara maskesi ve deniz farkı yalnız kıstak (3134 piksel); deniz pikselleri aynen.

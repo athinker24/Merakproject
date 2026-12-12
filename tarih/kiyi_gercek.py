@@ -133,10 +133,9 @@ def vadiler(z, kara, d):
     return yeni.astype(np.float32), int(kanal.sum())
 
 
-def main():
-    gir = sys.argv[1] if len(sys.argv) > 2 else "cikti/gercek_taban_z.npy"
-    cik = sys.argv[2] if len(sys.argv) > 2 else "cikti/gercek_kiyi_z.npy"
-    z = np.load(gir).astype(np.float32); kara = z > 0
+def bicimle(z):
+    """Kıyı biçimlendirmesi (1-6). Döner: yeni z, delta öncesi z, ağız listesi. Kara ve deniz sınırı değişmez."""
+    z = z.astype(np.float32); kara = z > 0
     d = ndimage.distance_transform_edt(kara) * PX               # kıyıdan uzaklık (km)
     de = np.maximum(d - 0.5 * PX, 0.0)                          # kıyı pikseli 0 ile 2,1 km kuşağını temsil eder
     bin_ = np.clip((d / PX).astype(np.int32) - 1, 0, 10 ** 6)  # kıyı pikseli kuşak 0
@@ -178,6 +177,14 @@ def main():
     once_delta = yeni.copy()
     yeni, agizlar, A = deltalar(yeni, kara, d)
     yeni = np.where(kara, np.maximum(yeni, 1.0), z).astype(np.float32)
+    return yeni, once_delta, agizlar
+
+
+def main():
+    gir = sys.argv[1] if len(sys.argv) > 2 else "cikti/gercek_taban_z.npy"
+    cik = sys.argv[2] if len(sys.argv) > 2 else "cikti/gercek_kiyi_z.npy"
+    z = np.load(gir).astype(np.float32); kara = z > 0
+    yeni, once_delta, agizlar = bicimle(z)
     import os
     if os.path.exists(BASAMAK_W):                                 # gerçek kıyı karşılığı olan bölge: taban aynen kalır
         Wb = np.load(BASAMAK_W)
