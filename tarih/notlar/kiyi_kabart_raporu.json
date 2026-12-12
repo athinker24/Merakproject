@@ -2,35 +2,35 @@
  "uc_karsilik": "Yüksek Atlas batı ucu",
  "uc_olcek_kaynak_km_hedef_km": 0.57,
  "uc_donme_derece": -10.2,
- "uc_degisen_piksel": 2672,
+ "uc_degisen_piksel": 2759,
  "uc_en_yuksek_m": 3594,
  "kara_maskesi_farki": 0,
- "kabartilan_piksel": 29338,
- "etek_eklenen_en_cok_m": 387,
- "etek_piksel": 16145,
+ "kabartilan_piksel": 30639,
+ "etek_eklenen_en_cok_m": 391,
+ "etek_piksel": 16770,
  "kabarti_en_cok_m": 617,
  "0-3km_once_sonra_p50": [
-  3,
-  6
+  5,
+  7
  ],
  "3-6km_once_sonra_p50": [
-  12,
+  11,
   20
  ],
  "6-12km_once_sonra_p50": [
-  36,
-  53
+  24,
+  49
  ],
  "12-25km_once_sonra_p50": [
-  66,
-  128
+  58,
+  127
  ],
  "25-50km_once_sonra_p50": [
-  109,
-  374
+  114,
+  376
  ],
  "50-100km_once_sonra_p50": [
-  315,
-  686
+  274,
+  654
  ]
 }

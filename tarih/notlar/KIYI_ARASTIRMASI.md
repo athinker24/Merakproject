@@ -331,3 +331,21 @@ Geometrik yamalar burada tutmadı. Kural (CLAUDE.md 3.3) yeniden uygulandı: ger
 Sonuç: 2672 piksel 50 m'den fazla değişti, uç bölgesinde en yüksek 3594 m; kıyı ve deniz değişmedi.
 
 Ayrıca: çıktıya artık uç adımının alçalttığı pikseller de yazılır (önceden yalnız yükselenler yazılıyordu).
+
+## 21. tur: v18, maske.png kıyıları bütün dünyaya (12 Aralık, "Maske.png kıyılarını uygula", "Köprü hariç")
+
+Yeni adım `maske_kiyi.py`, zincirin başında (delik_doldur → **maske_kiyi** → ada_kiyi → bogaz_delik → burun → yunan_ada → adacik →
+merak_kiyi → kiyi_kabart). Maske 16k'ya `gercek_merak.kayit` ile taşınır (bir maske pikseli yaklaşık 0,81 piksel 16k), kara ve deniz
+maskeden alınır. Böylece sonraki bütün kıyı adımları (kıyı biçimlendirmesi, deltalar, kabartı, rampalar) yeni kıyıya göre çalışır.
+
+Ölçülen fark (v17 ile maske, 16k): IoU 0,970; maskede kara olup haritada deniz olan 92 340 piksel, tersi 36 341 piksel. Farkın çoğu
+kıyı boyunca 2 ile 6 piksellik bir şerittir (Merak dışa aktarımı kıyıyı her yerde geri çekmişti). İki büyük fark köprüyle ilgilidir:
+maskede Batı Körfezi'nin batı ağzı kara ile kapalıdır (8573 piksel), haritada açıktır; Köprü Kıstağı (3016 piksel) maskede yoktur.
+
+Hariç tutulanlar: köprü (sahibin isteği; batı ağzı açık kalır, Köprü Kıstağı merak_kiyi'de yine eklenir) ve orta ada (6) çevresi
+(ada_kiyi aynı maskeyi orada zaten uygular; sahibin istediği boğaz ve burun sonraki adımlarda korunur).
+
+Sonuç: 82 547 piksel karaya, 29 893 piksel denize döndü. Maske ile IoU 0,970 → 0,996; kalan fark köprü ve orta ada bölgesidir.
+Yeni kara şeridi kıyıdan içeri yükselen yüzey ve aynalanmış doku alır (ortanca 7 m, %90 55 m). Sahibin Merak'ta bıraktığı bir
+piksellik kara benekleri (96 tane) maskede olmadığı için kalktı; 30 000 pikselden küçük ada sayısı 160'tan 28'e indi (22'si 20
+piksel ve üstü). Kıyı biçimlendirmesi yeni kıyıda 567 delta üretti.

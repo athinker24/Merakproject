@@ -1,8 +1,8 @@
 {
  "bogaz_acilan_piksel": 1376,
  "bogaz_bagli": true,
- "doldurulan_delik_sayisi": 120,
- "doldurulan_delik_piksel": 636,
+ "doldurulan_delik_sayisi": 122,
+ "doldurulan_delik_piksel": 655,
  "en_buyuk_delikler": [
   41,
   39,
@@ -11,5 +11,5 @@
   27,
   26
  ],
- "kapanan_yarik_piksel": 420
+ "kapanan_yarik_piksel": 388
 }

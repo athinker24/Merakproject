@@ -1,0 +1,22 @@
+{
+ "yeni_kara_16k": 82547,
+ "denize_donen_16k": 29893,
+ "korunan_16k": {
+  "Batı köprüsü": 8573
+ },
+ "orta_ada_disarida_16k": 171816,
+ "maske_IoU_once_sonra": [
+  0.9713,
+  0.9979
+ ],
+ "yeni_kara_yukseklik_p50_p90": [
+  3,
+  32
+ ],
+ "kutu_16k": [
+  1714,
+  4078,
+  6454,
+  9548
+ ]
+}
