@@ -42,7 +42,7 @@ KIYI_RAMPA_KM = (25.0, 55.0)                     # kıyıdan içeri yumuşak ram
 KUCUK_ADA_KM = 25.0                              # iç genişliği (kıyıya en uzak nokta) bundan küçük parçalar ada sayılır
 ADA_TEPE = (40.0, 45.0, 750.0)                   # ada tepe hedefi: 40 m + 45 m/km iç genişlik, en çok 750 m (Kitira 506, Andikitira 378)
 YEREL_RAMPA = 0.9                                # rampa genişliği en çok yerel iç genişliğin bu katı
-YEREL_PENCERE_PX = 25                            # yerel iç genişliğin ölçüldüğü pencere (yaklaşık 60 km)
+YEREL_PENCERE_PX = 13                            # yerel iç genişliğin ölçüldüğü pencere (yaklaşık 32 km)
 KIYI_TABAN = 0.06                                # kıyıdaki pikselde kalan yükseklik payı (önceki 0,3 dağları bıçakla kesiyordu)
 BUKME_PX = 6.0
 
@@ -110,6 +110,7 @@ def main():
     for c in range(1, nc + 1):
         if ic[c - 1] >= KUCUK_ADA_KM: continue
         m = Lc == c
+        if m.sum() < 20: continue                      # birkaç piksellik adacık tek piksellik tepe olmasın
         R[m] = np.minimum(R[m], max(4.0, 0.9 * ic[c - 1]))
         hedef_tepe = min(ADA_TEPE[0] + ADA_TEPE[1] * ic[c - 1], ADA_TEPE[2])
         t = np.percentile(z[m], 95)

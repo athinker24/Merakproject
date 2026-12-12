@@ -100,7 +100,7 @@ def main():
     b = np.where(ust, kodla(h).astype(np.int32), b)
     # gürültü eşiğinin bıraktığı benekler: burun çevresindeki küçük kara parçaları denize, küçük deniz delikleri karaya
     k = b > S; L, n = ndimage.label(k); sz = ndimage.sum(k, L, range(1, n + 1))
-    yakin = ndimage.binary_dilation(burun | ada, iterations=12)
+    yakin = ndimage.binary_dilation(burun | ada, iterations=25)
     sec = [i + 1 for i in np.nonzero(sz < 12)[0] if (yakin & (L == i + 1)).any()]
     kucuk = np.isin(L, sec)
     _, (si, sj) = ndimage.distance_transform_edt(k, return_indices=True)       # en yakın deniz pikseli

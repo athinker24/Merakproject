@@ -1,9 +1,9 @@
 {
  "kayit_iou": 0.9898,
  "max_elev_m": 5450.0,
- "kara_hucresi": 440216,
- "denizden_karaya": 4132,
- "karadan_denize": 720,
+ "kara_hucresi": 440178,
+ "denizden_karaya": 4110,
+ "karadan_denize": 736,
  "kara_yuksekligi_p10_p50_p90": [
   77.0,
   577.0,

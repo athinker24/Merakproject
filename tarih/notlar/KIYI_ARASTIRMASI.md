@@ -236,14 +236,18 @@ yaklaşık 14 piksel genişlikte, birbirine paralel iki düz kıyıydı. Şimdi 
 uçta genişliğin %28'i kalır), boğaz verev (0,2) ve yarı genişliği 2,3 px. İkincisi yükseklik: `yunan_ada.py` kıyıda kaynak
 yüksekliğin %30'unu bırakıyordu (rampa 30 km); Mora dağları kıyıda kesiliyordu. Şimdi kıyıda %6 kalır, rampa 25 ile 55 km
 gürültülü genişlikte, dar dillerde ve küçük adalarda yerel iç genişliğin 0,9 katına daralır. İç genişliği 25 km'den az olan
-adaların tepesi 40 m + 45 m/km iç genişlik (en çok 750 m) hedefine getirilir; önceki sürümde burun adası düz ve özelliksizdi.
+adaların tepesi 40 m + 45 m/km iç genişlik (en çok 750 m) hedefine getirilir (20 pikselden küçükler hariç); önceki sürümde burun
+adası düz ve özelliksizdi. Yerel genişlik 13 piksellik pencerede ölçülür; 25 piksellik pencerede lobun ucu 2 ile 100 m'lik düz bir
+dil olarak kalıyordu, 13 pikselle 100 ile 450 m kabartıyla boğaza iner. Bantlarda kıyı önü ortancaları v12'ye yakın kaldı; fark
+bantlarda değil, kıyıda kesilen tepelerin ve boğazın iki düz yakasının kalkmasında. Burundaki benek temizliği 25 piksele genişletildi
+(sahibin eklediği karadan kalan 3 piksellik benek kalıyordu).
 
 Ada 6 ve adacıkları, kıyıdan uzaklık bantlarında yükseklik ortancası / %90 / %99 (m):
 
 | Bant | Sahibin üslubu (s2d) | v12 | v13 |
 |---|---|---|---|
-| 0 ile 3 km | 3 / 23 / 138 | 18 / 68 / 134 | 19 / 71 / 151 |
-| 3 ile 6 km | 4 / 43 / 281 | 44 / 171 / 338 | 31 / 116 / 243 |
-| 6 ile 12 km | 6 / 87 / 445 | 85 / 315 / 582 | 64 / 231 / 442 |
-| 12 ile 25 km | 20 / 192 / 536 | 163 / 553 / 1022 | 145 / 489 / 876 |
-| 25 ile 50 km | 98 / 268 / 635 | 300 / 887 / 1462 | 289 / 874 / 1479 |
+| 0 ile 3 km | 3 / 23 / 138 | 18 / 68 / 134 | 16 / 61 / 137 |
+| 3 ile 6 km | 4 / 43 / 281 | 44 / 171 / 338 | 47 / 163 / 326 |
+| 6 ile 12 km | 6 / 87 / 445 | 85 / 315 / 582 | 93 / 315 / 589 |
+| 12 ile 25 km | 20 / 192 / 536 | 163 / 553 / 1022 | 166 / 520 / 963 |
+| 25 ile 50 km | 98 / 268 / 635 | 300 / 887 / 1462 | 294 / 865 / 1407 |
