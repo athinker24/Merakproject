@@ -281,3 +281,17 @@ bıraktı. Eteğe eklenen en çok 388 m, toplam kabartı en çok 617 m.
 | 12 ile 25 km | 55 | 111 |
 | 25 ile 50 km | 82 | 304 |
 | 50 ile 100 km (etek) | 280 | 666 |
+
+## 18. tur: v15, Kaynak Sırası'nın güneybatı ucu uzatıldı (12 Aralık)
+
+Sahip: "sırayı böyle biraz daha uzat, uca doğru kalınlığı incelsin, ve denize ulaşmadan bitsin"; "kabaca çizdim ben". İşaret
+benim önizleme çerçevemdeydi (960 × 1168); kırmızı piksellerden ve eksen dönüşümünden ölçüldü: (7830, 2501) → (7790, 2528).
+Sıra orada zaten 2700 m'ye kadar yüksekti; uzantı payı yaklaşık 12 ile 20 pikseldi.
+
+Denenen ve bırakılanlar: eksen boyunca çizilen sırt (sıranın dokusu kaydırılarak), sivri kesitle ince bir çizik gibi göründü. Geniş
+tepeli kesitte uzantı kıyı sönümü yüzünden düz, yatay bir alt kenarla kesildi. Kabartının dağlıkta sönmesi uzantıdan sonraki
+yükseklikten hesaplanınca uzantının çevresinde mavi bir kama kaldı; bu düzeltildi, sönüm artık uzatmadan önceki yükseklikten.
+
+Kalan yöntem (`kiyi_kabart.sira_uzat`): sıranın kendi güneybatı ucu (merkez 2516, 7808; yarıçap 20 px, gürültülü) işaret yönünde
+(10, −15) px kaydırılıp üst üste bindirilir. Kopya ileri yarısında %70'e alçalır ve kıyıdan 4 ile 20 km arasında söner. Biçim, yamaç
+dokusu ve incelme sıranın kendisinden gelir. 605 piksel 50 m'den fazla yükseldi; kıyı ve deniz değişmedi.

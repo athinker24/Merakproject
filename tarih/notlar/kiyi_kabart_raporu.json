@@ -1,8 +1,10 @@
 {
+ "uzatma_piksel": 605,
+ "uzatma_en_yuksek_m": 3281,
  "kara_maskesi_farki": 0,
- "kabartilan_piksel": 29287,
+ "kabartilan_piksel": 29296,
  "etek_eklenen_en_cok_m": 388,
- "etek_piksel": 16259,
+ "etek_piksel": 16215,
  "kabarti_en_cok_m": 617,
  "0-3km_once_sonra_p50": [
   3,
@@ -10,22 +12,22 @@
  ],
  "3-6km_once_sonra_p50": [
   10,
-  18
+  19
  ],
  "6-12km_once_sonra_p50": [
   33,
-  47
+  50
  ],
  "12-25km_once_sonra_p50": [
-  55,
-  111
+  57,
+  119
  ],
  "25-50km_once_sonra_p50": [
-  82,
-  304
+  93,
+  341
  ],
  "50-100km_once_sonra_p50": [
-  280,
-  666
+  285,
+  671
  ]
 }

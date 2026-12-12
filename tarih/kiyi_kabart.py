@@ -5,6 +5,7 @@ Hikâye: sıranın önünde sıkışmanın kaldırdığı etek (Toroslar önünd
 alçak kalır, içeriye doğru etek tepeleri yükselir. Yöntem: kara üstüne yalnız artı yönde düzgün bir kabartı eklenir; mevcut doku
 korunur. Kabartı kıyıdan uzaklığa göre artar (ilk OVA_KM düz kalır), dağlıkta söner (yüksekliği DAG_SONUM aralığında olan yer
 az kabarır). Ardından dağ eteği yumuşatılır (koni genişlemesi, ETEK_EGIM). Bölge sahibin işaretinden ölçülen çokgendir (16k), kenarları gürültüyle bükülür ve yumuşatılır. Kıyı ve deniz değişmez.
+Önce sıranın güneybatı ucu işaret boyunca incelerek uzatılır (sira_uzat).
 Kullanım: python3 kiyi_kabart.py GIRDI_16k.png CIKTI_16k.png
 """
 import json, sys
@@ -26,6 +27,12 @@ KABARTI_M = 260.0                                # tam kabartı
 OVA_KM = 0.0                                     # ayrı düz ova bandı yok: kabartı kıyıda eğimsiz sıfırdan başlar (sahip: "kıyıya doğru seamless bir geçiş")
 YUKSELIS_KM = (55.0, 80.0)                       # ova bitiminden tam kabartıya uzanan etek, gürültülü genişlik
 DAG_SONUM = (350.0, 1100.0)                       # bu yükseklik aralığında kabartı tam değerden sıfıra iner
+# sıra uzatma: sahibin işareti (7830, 2501) → (7790, 2528), önizleme çerçevesinden ölçüldü
+UZAT_UC_MERKEZ = (2516, 7808)                     # sıranın güneybatı ucu (y, x)
+UZAT_UC_YARICAP = 20.0                            # kopyalanan uç bölgesi, px
+UZAT_KAYMA = (10, -15)                            # (dy, dx): uç işaret yönünde yaklaşık 18 px kayar
+UZAT_OLCEK = 0.7                                  # kopyanın en ucunda kalan yükseklik payı
+UZAT_KIYI_KM = (4.0, 20.0)                        # uzantı kıyıya bu aralıkta söner: denize ulaşmadan biter
 DALGA = 0.15                                     # kabartının büyük ölçekli dalgalanma payı (tek düze rampa olmasın)
 TEPE_SIGMA = (10.0, 4.5)                         # etek tepelerinin dokusu, px (y, x): kuzey güney uzanımlı
 TEPE_TABAN = 0.75                                # vadilerde kalan kabartı payı (sahip: "çok engebeli olmamalı"; ilk deneme 0,35)
@@ -39,12 +46,41 @@ ETEK_KIYI_KM = 45.0                              # etek kabartısı kıyıda sı
 ETEK_GENISLET_PX = 4                             # etek ağırlığı çokgenden bu kadar dışarı taşar
 
 
+def sira_uzat(z, kara, yy, xx):
+    """Kaynak Sırası'nın güneybatı ucu işaret yönünde uzar; uca doğru incelir, denize ulaşmadan biter (sahip: "sırayı böyle
+    biraz daha uzat, uca doğru kalınlığı incelsin, ve denize ulaşmadan bitsin"; "kabaca çizdim ben"). Sıranın kendi ucu (biçimi,
+    yamaç dokusu ve incelmesiyle) UZAT_KAYMA kadar işaret yönünde kaydırılıp üst üste bindirilir; kopya uca doğru UZAT_OLCEK ile
+    alçalır. Eksen boyunca çizilen sırt denemeleri düz bir dil ya da çizik gibi görünüyordu."""
+    cy, cx = UZAT_UC_MERKEZ
+    dy, dx = UZAT_KAYMA
+    ys, xs = yy - dy, xx - dx                                   # kaynak konum
+    yi = np.clip(np.round(ys - yy[0, 0]).astype(int), 0, z.shape[0] - 1); xi = np.clip(np.round(xs - xx[0, 0]).astype(int), 0, z.shape[1] - 1)
+    kopya = z[yi, xi]
+    rng = np.random.default_rng(47)
+    n = ndimage.gaussian_filter(rng.standard_normal(z.shape), 4.0); n /= n.std()
+    r = np.hypot(ys - cy, xs - cx) / (UZAT_UC_YARICAP * (1 + 0.2 * np.clip(n, -2, 2)))
+    wk = np.clip((1 - r) * 2.0, 0, 1); wk = wk * wk * (3 - 2 * wk)        # düz tepeli ağırlık: kopya kubbe gibi durmasın
+    # uca doğru (kaydırma yönünde) alçalma: kopyanın ileri yarısı daha alçak
+    ux, uy = dx / np.hypot(dx, dy), dy / np.hypot(dx, dy)
+    ileri = np.clip(((xx - cx) * ux + (yy - cy) * uy) / (UZAT_UC_YARICAP + np.hypot(dx, dy)), 0, 1)
+    olcek = 1 - (1 - UZAT_OLCEK) * ileri
+    dk = ndimage.distance_transform_edt(kara) * 2.46
+    kiyi = np.clip((dk - UZAT_KIYI_KM[0]) / (UZAT_KIYI_KM[1] - UZAT_KIYI_KM[0]), 0, 1); kiyi = kiyi * kiyi * (3 - 2 * kiyi)
+    h = kopya * wk * olcek * kiyi
+    fark = np.where(kara, np.clip(h - z, 0, None), 0.0)
+    yeni = np.where(kara, z + fark, z)
+    rp = {"uzatma_piksel": int((fark > 50).sum()), "uzatma_en_yuksek_m": round(float(fark.max()))}
+    return yeni, rp
+
+
 def main():
     G = np.asarray(Image.open(sys.argv[1])).astype(np.int32)
     y0, y1, x0, x1 = PENCERE
     b = G[y0:y1, x0:x1]; kara = b > S; z = coz(b).astype(np.float64)
     rng = np.random.default_rng(31)
     yy, xx = np.mgrid[y0:y1, x0:x1].astype(np.float64)
+    z0 = z.copy()                                   # kabartının dağlıkta sönmesi uzatmadan önceki yükseklikten (yoksa uzantı
+    z, uz_rap = sira_uzat(z, kara, yy, xx)          # kabartıyı silip çevresinden alçak bir kama bırakıyordu)
     bk = [ndimage.gaussian_filter(rng.standard_normal(b.shape), 18.0) for _ in range(2)]
     bk = [v / np.abs(v).max() for v in bk]
     ic = Path(POLIGON).contains_points(np.c_[(xx + BUKME_PX * bk[1]).ravel(), (yy + BUKME_PX * bk[0]).ravel()]).reshape(b.shape)
@@ -56,7 +92,7 @@ def main():
     R = YUKSELIS_KM[0] + (YUKSELIS_KM[1] - YUKSELIS_KM[0]) * gr
     u = np.clip((dk - OVA_KM) / R, 0, 1); u = u * u * (3 - 2 * u)
     dg = ndimage.gaussian_filter(rng.standard_normal(b.shape), 25.0); dg /= dg.std()
-    dag = 1 - np.clip((z - DAG_SONUM[0]) / (DAG_SONUM[1] - DAG_SONUM[0]), 0, 1)
+    dag = 1 - np.clip((z0 - DAG_SONUM[0]) / (DAG_SONUM[1] - DAG_SONUM[0]), 0, 1)
     # etek tepeleri: kıyıya dik (kuzey güney) uzanan sırt ve vadiler; akarsular denize iner
     tepe = np.zeros(b.shape)
     for sg, a in ((TEPE_SIGMA, 0.6), (tuple(v / 2 for v in TEPE_SIGMA), 0.4)):
@@ -91,7 +127,7 @@ def main():
         m = m0 & kara & (dk > a) & (dk <= c)
         if m.sum():
             bant[f"{a}-{c}km_once_sonra_p50"] = [round(float(np.median(z[m]))), round(float(np.median(yeni[m])))]
-    r = {"kara_maskesi_farki": int((once ^ sonra).sum()), "kabartilan_piksel": int((dz > 0.5).sum()),
+    r = {**uz_rap, "kara_maskesi_farki": int((once ^ sonra).sum()), "kabartilan_piksel": int((dz > 0.5).sum()),
          "etek_eklenen_en_cok_m": round(float(fazla.max())), "etek_piksel": int((fazla > 5).sum()),
          "kabarti_en_cok_m": round(float(dz.max())), **bant}
     json.dump(r, open("notlar/kiyi_kabart_raporu.json", "w"), ensure_ascii=False, indent=1); print(r)
