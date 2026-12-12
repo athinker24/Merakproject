@@ -198,13 +198,18 @@ Atlas: `atlas_ana.py` atlas deposunun yeni yerleşimine (girdi/) uyar; 16k'da 15
 (24 adacık, 2226 tuval pikseli). `atlas_tektonik.py` kayıp parça etiketi dosyası yerine önceki levha kimliği çıktısını kullanır.
 Atlas özeti: IoU 0.9896, en yüksek 5450 m, kara %10/%50/%90 70/571/1627 m.
 
-## 14. tur: v12, köşe lobu ve sıranın devamı olan ada (12 Aralık)
+## 14. tur: v12, köşe ve sıranın boğazla kesilen devamı (12 Aralık)
 
-Sahibin işaretleri üzerine `burun.py` yeniden kuruldu. Önce uzun burun "çok sivri" bulundu. Ardından Merak görüntüsüyle "aradaki
-denizi kapatıp geçiş boğazları oluşturacak bir ada" istendi; sonra köşenin adanın şekline uyması, en son da adanın köşedeki
-sıranın devamı gibi olması istendi. Köşe artık önceki dışa aktarımdaki (3 Aralık) dar dili izleyip güney güneybatıya incelen bir
-lob (589 piksel, sırt 210 m'den uca alçalır). Sahibin bu sürümde eklediği batıya kıvrık çengel ve küçük adacık kaldırıldı (388
-piksel); güneydeki çıkıntı kaldı. Lobun ucundan aynı eksende güneye uzanan bir ada çizildi: 339 piksel, yaklaşık 60 × 20 km;
-sırtı 190 m'den güney ucuna doğru yarıya iner, sırt adanın doğu yanına yakındır (bakışımsız kesit). Ada ile lob arasında yaklaşık
-15 km, ada ile güneydeki çıkıntı arasında yaklaşık 8 km boğaz var. Boğaz sınırı Öklid uzaklığıyla en az 3,5 pikseldir. Kıyı üç
-ölçekli gürültüyle kıvrılır, ince diller açma işlemiyle silinir.
+Sahibin işaretleri üzerine `burun.py` birkaç kez yeniden kuruldu. Sırasıyla:
+1. Uzun burun "çok sivri" bulundu.
+2. Merak görüntüsüyle "aradaki denizi kapatıp geçiş boğazları oluşturacak bir ada" istendi.
+3. Köşenin adanın şekline uyması istendi.
+4. Adanın "şu sıranın devamı gibi" olması istendi.
+5. "Bu onun devamı gibi gözükmüyor" dendi.
+
+Ayrı çizilen ada, ne kadar hizalansa da ayrı bir tümsek gibi duruyordu. Son biçim şöyle kuruldu. Köşedeki sıranın güneybatı ucundan
+güney güneybatıya tek bir sırt çizildi; önceki dışa aktarımdaki (3 Aralık) dar dil bu sırtın içinde kaldı. Yükseklik, sıranın
+kendi sırt çizgisinden (50 piksel kuzey, 20 piksel doğu) kaydırılarak alındı; böylece aynı doku ve aynı genişlik sürer. Sırt sonra
+y ≈ 3077'de kıvrık, hafif verev bir boğazla kesildi (2 ile 4 piksel, yaklaşık 5 ile 9 km). Sırt boğaza doğru eğer gibi alçalır ve
+öbür yanda yeniden yükselir. Güney parça (ada, 353 piksel) ile güneydeki çıkıntı arasında da en az 3,5 piksellik boğaz kalır.
+Sahibin bu sürümde eklediği çengel ve küçük adacık kaldırıldı (388 piksel).

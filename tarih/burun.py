@@ -16,17 +16,19 @@ from merak_birlestir import coz, kodla, S
 
 Image.MAX_IMAGE_PIXELS = None
 PENCERE = (3035, 3115, 7330, 7420)               # y0, y1, x0, x1 (16k)
-# burun ekseni (y, x, yarı genişlik px): köşeden güney güneybatıya
-# ikinci istek ("çok sivri olmuş, daha normal bir çıkıntı olsun"): kısa, geniş, küt uçlu; uç adacığı yok
-# üçüncü istek (Merak görüntüsüyle): "aradaki denizi kapatıp geçiş boğazları oluşturacak bir ada": köşe yuvarlak bir lob,
-# lob ile güneydeki çıkıntı arasında doğu batı uzanan bir ada; iki yanında en az BOGAZ px boğaz
-EKSEN = [(3047, 7410, 11.0), (3057, 7403, 8.5), (3065, 7400, 5.5), (3071, 7399, 3.5)]   # önceki dışa aktarımdaki dar dili izler
-# dördüncü işaret ("şu sıranın devamı gibi olsa"): ada, köşedeki sıranın devamı olarak güneye uzanır; sırtı oradan alçalarak sürer
-ADA_EKSEN = [(3080, 7402, 3.0), (3084, 7402, 6.0), (3090, 7400, 8.0), (3097, 7396, 6.5), (3104, 7393, 3.5)]   # adanın kolları gibi KKD-GGB
-BOGAZ = 3                                        # px (yaklaşık 7 km)
-ADA_DORUK_M = 190.0                              # köşedeki sıranın doruğu yaklaşık 200 ile 230 m
-DORUK_M = 210.0
-KAYDIR = (-60, 70)                               # doku kaynağı: adanın iç kesimi
+# Sahibin işaretleriyle sırası: (1) uzun burun "çok sivri"; (2) "aradaki denizi kapatıp geçiş boğazları oluşturacak bir ada";
+# (3) köşe "adanın şekline uygun" olsun; (4) "şu sıranın devamı gibi olsa"; (5) "bu onun devamı gibi gözükmüyor".
+# Son biçim: köşedeki sıranın güneybatı ucundan güneye tek bir sırt çizilir (aynı genişlik, aynı doku), sonra bu sırt dar ve kıvrık
+# bir boğazla kesilir; sırt boğaza doğru eğer gibi alçalır ve öbür yanda yeniden yükselir. Güney parça (ada) ile güneydeki çıkıntı
+# arasında da en az BOGAZ px boğaz kalır.
+EKSEN = [(3046, 7410, 11.0), (3058, 7404, 10.0), (3070, 7401, 9.0), (3082, 7401, 8.5), (3088, 7400, 8.0), (3094, 7396, 7.0),
+         (3100, 7394, 5.5), (3107, 7391, 3.0)]                     # (y, x, yarı genişlik px); önceki dışa aktarımdaki dar dili içine alır
+KANAL = (3077.5, 7400.0)                         # boğazın sırtı kestiği nokta
+KANAL_YARI = 1.8                                 # px; boğaz genişliği yaklaşık 2 × 1,8 × 2,46 ≈ 9 km
+SIRA_KAYMA = (-50, 20)                           # yükseklik kaynağı (y + dy, x + dx): sıranın güneybatı ucundaki sırt çizgisi
+SIRA_OLCEK = 1.0
+BOGAZ = 3                                        # güneydeki çıkıntıyla arasındaki en dar boğaz, px
+DORUK_M = 190.0
 
 
 def main():
@@ -36,56 +38,55 @@ def main():
     b = G[y0:y1, x0:x1].copy(); kara = b > S; eski = E[y0:y1, x0:x1]
     ham = np.asarray(Image.open(sys.argv[3]))[y0:y1, x0:x1] > S
     sonradan = kara & ~eski & ham                                       # yalnız sahibin eklediği (ada kıyısı onarımı değil)
-    sonradan[:, 7406 - x0:] = False
+    sonradan[:, 7406 - x0:] = False                                  # adanın batı kıyısının doğusuna dokunulmaz
     sonradan[3062 - y0:, 7406 - x0:7414 - x0] = (kara & ~eski & ham)[3062 - y0:, 7406 - x0:7414 - x0]   # sarkan lobun kalıntısı
-    sonradan[3090 - y0:, :] = False                                  # güneydeki çıkıntı (alttaki parça) kalır                                  # adanın batı kıyısının doğusuna dokunulmaz
+    sonradan[3090 - y0:, :] = False                                  # güneydeki çıkıntı (alttaki parça) kalır
     # sonradan eklenen ama ana adaya değmeyen ya da yumru olan her şey kalkar
     _, (qi, qj) = ndimage.distance_transform_edt(kara & ~sonradan, return_indices=True)
     _, (di, dj) = ndimage.distance_transform_edt(kara, return_indices=True)     # en yakın deniz
     b = np.where(sonradan, b[di, dj], b)
     yy, xx = np.mgrid[y0:y1, x0:x1].astype(np.float64)
     e = np.array(EKSEN)
-    t = np.linspace(0, 1, 200); tt = np.linspace(0, 1, len(e))
+    t = np.linspace(0, 1, 400); tt = np.linspace(0, 1, len(e))
     py, px, pw = (np.interp(t, tt, e[:, k]) for k in range(3))
-    d = np.full(yy.shape, 1e9); w = np.ones(yy.shape); s = np.zeros(yy.shape)
+    yay = np.concatenate([[0], np.cumsum(np.hypot(np.diff(py), np.diff(px)))])          # eksen boyunca uzunluk, px
+    d = np.full(yy.shape, 1e9); w = np.ones(yy.shape); s = np.zeros(yy.shape); a = np.zeros(yy.shape)
     for k in range(len(t)):
-        dk = np.hypot(yy - py[k], xx - px[k])
-        m = dk < d
-        d = np.where(m, dk, d); w = np.where(m, pw[k], w); s = np.where(m, t[k], s)
+        dk = np.hypot(yy - py[k], xx - px[k]); m = dk < d
+        d = np.where(m, dk, d); w = np.where(m, pw[k], w); s = np.where(m, t[k], s); a = np.where(m, yay[k], a)
+    a0 = yay[np.argmin(np.hypot(py - KANAL[0], px - KANAL[1]))]
     rng = np.random.default_rng(5)
     nz = ndimage.gaussian_filter(rng.standard_normal(yy.shape), 1.6); nz /= nz.std()
-    burun = d < w * (1 + 0.28 * np.clip(nz, -2, 2))
-    ea = np.array(ADA_EKSEN); tta = np.linspace(0, 1, len(ea))
-    qy, qx, qw = (np.interp(t, tta, ea[:, k]) for k in range(3))
-    da = np.full(yy.shape, 1e9); wa = np.ones(yy.shape); sa = np.zeros(yy.shape)
-    for k in range(len(t)):
-        dk = np.hypot(yy - qy[k], xx - qx[k]); m = dk < da
-        da = np.where(m, dk, da); wa = np.where(m, qw[k], wa); sa = np.where(m, t[k], sa)
-    nb = ndimage.gaussian_filter(rng.standard_normal(yy.shape), 4.0); nb /= nb.std()   # iri ölçekli kıvrım
-    ra = np.random.default_rng(11)                                   # ada kıyısı için ayrı gürültü
-    nb = ndimage.gaussian_filter(ra.standard_normal(yy.shape), 4.0); nb /= nb.std()
-    nm = ndimage.gaussian_filter(ra.standard_normal(yy.shape), 2.0); nm /= nm.std()
-    ada = da < wa * (1 + 0.15 * np.clip(nz, -2, 2) + 0.25 * np.clip(nm, -2, 2) + 0.2 * np.clip(nb, -2, 2))
-    ada = ndimage.binary_opening(ada, iterations=2)                    # ince dil ve çıkıntı kalmasın
-    # boğazlar: ada, öteki karadan en az BOGAZ px uzak kalır
-    obur = ((b > S) & ~sonradan) | burun
-    ada &= ndimage.distance_transform_edt(~obur) > BOGAZ + 0.5 + 0.8 * np.clip(nb, 0, 2)   # Öklid uzaklığı: boğaz kenarı düz kesik olmasın
-    burun &= ~ada
+    nm = ndimage.gaussian_filter(rng.standard_normal(yy.shape), 2.5); nm /= nm.std()
+    nb = ndimage.gaussian_filter(rng.standard_normal(yy.shape), 4.0); nb /= nb.std()
+    sirt = d < w * (1 + 0.15 * np.clip(nz, -2, 2) + 0.28 * np.clip(nm, -2, 2) + 0.15 * np.clip(nb, -2, 2))
+    sirt = ndimage.binary_opening(sirt, iterations=1)
+    # boğaz: sırtı eksene dik kesen, kıvrık kanal
+    ak = a - a0 + 1.5 * np.clip(nb, -2, 2) + 0.05 * (xx - KANAL[1])                       # hafif verev
+    kanal = (np.abs(ak) < KANAL_YARI * (1 + 0.2 * np.clip(nm, -2, 2))) & (d < w * 2.2)
+    burun = sirt & (ak < 0) & ~kanal
+    ada = sirt & (ak > 0) & ~kanal
+    obur = (b > S) & ~sonradan & ~sirt
+    obur[:3075 - y0, :] = False                                                            # yalnız güneydeki çıkıntı
+    ada &= ndimage.distance_transform_edt(~obur) > BOGAZ + 0.5 + 0.8 * np.clip(nb, 0, 2)
+    ada = ndimage.binary_opening(ada, iterations=1)
     yeni = burun | ada
-    # yükseklik: sırt ekseninde en yüksek, uca doğru alçalır; kıyıya doğru iner; doku
-    n2 = ndimage.gaussian_filter(rng.standard_normal(yy.shape), 1.6); n2 /= n2.std()
-    h_b = DORUK_M * (1 - 0.4 * s) * np.clip(1 - d / np.maximum(w, 1), 0, 1) ** 0.8
-    h_a = ADA_DORUK_M * (1 - 0.55 * sa) * np.clip(1 - da / np.maximum(wa, 1), 0, 1) ** 1.1   # sırt güneye alçalır
-    # doku: adanın kendi iç kesiminden (KAYDIR kadar ötedeki) yüksek geçirgen doku; boru görünmesin
-    oy, ox = KAYDIR
-    Z = coz(G[y0 + oy:y1 + oy, x0 + ox:x1 + ox]).astype(np.float32)
-    tex = np.clip(Z - ndimage.gaussian_filter(Z, 3.0), -60, 60)
-    h = np.where(burun, h_b, h_a) * (1 + 0.1 * n2) + tex * 0.9 * np.clip(np.where(burun, d, da) / 3.0, 0, 1)
+    # yükseklik: sıranın kendi yüksekliği eksen boyunca kaydırılarak; uca doğru alçalır, kıyıya iner, boğaza doğru eğer olur
+    ky, kx = SIRA_KAYMA
+    Zs = coz(G[y0 + ky:y1 + ky, x0 + kx:x1 + kx]).astype(np.float64)
+    kenar = np.clip(1 - d / np.maximum(w, 1), 0, 1)
+    eyer = np.clip(np.abs(ak) / 8.0, 0.25, 1) ** 0.7
+    h = np.maximum(SIRA_OLCEK * Zs * (1 - 0.35 * s), DORUK_M * 0.5 * kenar) * np.clip(kenar * 1.3, 0, 1) ** 1.5 * eyer
     h = np.maximum(h, 4.0)
     eklenecek = yeni & ~(b > S)
     b = np.where(eklenecek, kodla(h).astype(np.int32), b)
-    # burunun adaya değdiği yerde mevcut kara alçaksa burun yüksekliğine çıkar (geçiş)
-    z = coz(b); ust = burun & (b > S) & (z < h)
+    # kanal deniz olur (önceki dışa aktarımdaki dil kanala uzanıyorsa o da)
+    _, (di, dj) = ndimage.distance_transform_edt(b > S, return_indices=True)
+    kanal_deniz = kanal & (b > S) & (d < w * 1.6)
+    b = np.where(kanal_deniz, b[di, dj], b)
+    b = np.where(kanal_deniz & (b > S), S - 400, b)
+    # sırt üstündeki mevcut kara alçaksa sırt yüksekliğine çıkar (geçiş)
+    z = coz(b); ust = yeni & (b > S) & (z < h)
     b = np.where(ust, kodla(h).astype(np.int32), b)
     # gürültü eşiğinin bıraktığı benekler: burun çevresindeki küçük kara parçaları denize, küçük deniz delikleri karaya
     k = b > S; L, n = ndimage.label(k); sz = ndimage.sum(k, L, range(1, n + 1))
@@ -100,13 +101,13 @@ def main():
     # lob ile ada kıyısı arasındaki 1 ile 2 piksellik dikiş kanalları kapanır (boğazlar ada çevresinde, burada değil)
     k = b > S
     kap = ndimage.binary_closing(k, iterations=2) & ~k & ndimage.binary_dilation(burun, iterations=4) \
-        & ~ndimage.binary_dilation(ada, iterations=BOGAZ)
+        & ~ndimage.binary_dilation(ada | kanal, iterations=BOGAZ)
     _, (li, lj) = ndimage.distance_transform_edt(~k, return_indices=True)     # en yakın kara
     b = np.where(kap, b[li, lj], b)
     out = G.copy(); out[y0:y1, x0:x1] = b
     Image.fromarray(out.astype(np.uint16)).save(sys.argv[4])
     r = {"kaldirilan_sonradan_kara": int(sonradan.sum()), "eklenen_kara": int(eklenecek.sum()),
-         "burun_piksel": int(burun.sum()), "adacik_piksel": int(ada.sum())}
+         "burun_piksel": int(burun.sum()), "adacik_piksel": int(ada.sum()), "kanal_piksel": int(kanal_deniz.sum())}
     json.dump(r, open("notlar/burun_raporu.json", "w"), ensure_ascii=False, indent=1); print(r)
 
 
