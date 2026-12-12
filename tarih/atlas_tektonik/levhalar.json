@@ -21,7 +21,7 @@
     170,
     110
    ],
-   "kara_payi_cercevede": 0.513
+   "kara_payi_cercevede": 0.514
   },
   "Doğu Dil Levhası": {
    "kimlik": 2,
@@ -34,15 +34,15 @@
    ],
    "sira": 6,
    "tohum_16k_px": [
-    8554,
-    3328
+    8556,
+    3324
    ],
    "renk": [
     120,
     190,
     110
    ],
-   "kara_payi_cercevede": 0.545
+   "kara_payi_cercevede": 0.55
   },
   "Orta Blok": {
    "kimlik": 3,
@@ -55,15 +55,15 @@
    ],
    "sira": 5,
    "tohum_16k_px": [
-    7816,
-    3846
+    7818,
+    3844
    ],
    "renk": [
     200,
     120,
     200
    ],
-   "kara_payi_cercevede": 0.392
+   "kara_payi_cercevede": 0.396
   },
   "Uzun Yarımada Bloğu": {
    "kimlik": 4,
@@ -76,15 +76,15 @@
    ],
    "sira": 4,
    "tohum_16k_px": [
-    8130,
-    3760
+    8134,
+    3764
    ],
    "renk": [
     240,
     230,
     120
    ],
-   "kara_payi_cercevede": 0.217
+   "kara_payi_cercevede": 0.219
   },
   "Ada Bloğu": {
    "kimlik": 5,
@@ -97,15 +97,15 @@
    ],
    "sira": 7,
    "tohum_16k_px": [
-    7626,
-    2910
+    7624,
+    2912
    ],
    "renk": [
     240,
     150,
     70
    ],
-   "kara_payi_cercevede": 0.425
+   "kara_payi_cercevede": 0.429
   },
   "Doğu Havza Levhası": {
    "kimlik": 6,
@@ -140,7 +140,7 @@
    "sira": 2,
    "tohum_16k_px": [
     12548,
-    4034
+    4036
    ],
    "renk": [
     70,

@@ -47,11 +47,16 @@ def main():
     kara16 = A > S
     kara = np.asarray(Image.fromarray((kara16 * 255).astype(np.uint8)).resize((8000, 3859), Image.BOX)) > 127
     E = coz(np.asarray(Image.fromarray(coz(A).astype(np.float32), "F").resize((8000, 3859), Image.BOX)))
-    LB = np.load("/tmp/claude-0/-home-user-Tectonic/1cb340b3-df7d-519b-96f4-5170b8cfb37a/scratchpad/LB8.npy")
-    esle = {1: 1, 2: 1, 3: 1, 5: 1, 4: 2, 6: 3, 8: 4, 7: 5}
     pl = np.zeros(kara.shape, np.int16)
-    for k, v in esle.items():
-        pl[(LB == k) & kara] = v
+    lb8 = "/tmp/claude-0/-home-user-Tectonic/1cb340b3-df7d-519b-96f4-5170b8cfb37a/scratchpad/LB8.npy"
+    if os.path.exists(lb8):
+        LB = np.load(lb8)
+        esle = {1: 1, 2: 1, 3: 1, 5: 1, 4: 2, 6: 3, 8: 4, 7: 5}
+        for k, v in esle.items():
+            pl[(LB == k) & kara] = v
+    else:                                       # parça etiketi dosyası kayıp: önceki çıktının kıta levhaları (1 ile 5) kullanılır
+        eski = np.asarray(Image.open(os.environ.get("LEVHA_ESKI", f"{CIK}/levha_kimlik_8k.png"))).astype(np.int16)
+        pl[kara & (eski >= 1) & (eski <= 5)] = eski[kara & (eski >= 1) & (eski <= 5)]
     _, (iy, ix) = ndimage.distance_transform_edt(pl == 0, return_indices=True)
     pl = pl[iy, ix]
     yy, xx = np.mgrid[0:3859, 0:8000]

@@ -4,7 +4,10 @@ Güncel Merak haritasında adanın batı kolu ve güneydoğu lobu küçük parç
 çekilmişti. Adanın çevresinde (eski maskede en yakın karası 6 olan ve ona 30 pikselden yakın hücreler) kara ve deniz eski
 maskeden alınır. Yeni kara geçici bir yükseklik alır (gerçek yükseklik sonraki aşamalarda gelir); denize dönen kara en yakın
 deniz pikselinin derinliğini alır. Haritanın geri kalanı değişmez.
-Kullanım: python3 ada_kiyi.py GIRDI_16k.png CIKTI_16k.png
+İkinci kullanım (12 Aralık): sahibin önceki dışa aktarımı (ESKI) verilirse, sahibin sonradan eklediği kara (ESKI'de deniz, GIRDI'de
+kara: yeni adacıklar) denize çevrilmez. Yeni kara geçici 30 m yerine en yakın karanın yüksekliğinin yarısını alır (kıyı işlemi
+sonra biçimlendirir).
+Kullanım: python3 ada_kiyi.py GIRDI_16k.png CIKTI_16k.png [ESKI_16k.png]
 """
 import json, sys
 import numpy as np
@@ -38,9 +41,29 @@ def main():
     kara = blok > S
     yeni_kara = bolge & hedef & ~kara
     yeni_deniz = bolge & ~hedef & kara
+    if len(sys.argv) > 3:                                                        # sahibin sonradan eklediği kara kalır
+        E = np.asarray(Image.open(sys.argv[3]))[a0:a1, b0:b1] > S
+        yeni_deniz &= E
     _, (qi, qj) = ndimage.distance_transform_edt(kara, return_indices=True)     # en yakın deniz pikseli
     blok = np.where(yeni_deniz, blok[qi, qj], blok)
-    blok = np.where(yeni_kara, int(kodla(np.array([30.0]))[0]), blok)
+    from merak_birlestir import coz
+    _, (ki, kj) = ndimage.distance_transform_edt(~kara, return_indices=True)    # en yakın kara pikseli
+    # eski kıyıdan yeni kıyıya doğrusal inen yüzey ve iki ölçekli doku (düz, boş görünmesin)
+    yk_kara = (blok > S) | yeni_kara
+    ds = ndimage.distance_transform_edt(yk_kara); dl = ndimage.distance_transform_edt(~kara)
+    zn = coz(blok[ki, kj])
+    rng = np.random.default_rng(11)
+    n1 = ndimage.gaussian_filter(rng.standard_normal(blok.shape), 4.0); n1 /= n1.std()
+    n2 = ndimage.gaussian_filter(rng.standard_normal(blok.shape), 1.5); n2 /= n2.std()
+    # doku: eski kıyıya göre aynalanmış kara dokusu (en yakın kara pikselinin içeri doğru simetriği)
+    zb = coz(np.where(kara, G[a0:a1, b0:b1], S)).astype(np.float32)
+    hp = zb - ndimage.gaussian_filter(zb, 3.0)
+    Y_, X_ = np.mgrid[0:blok.shape[0], 0:blok.shape[1]]
+    ry = np.clip(2 * ki - Y_, 0, blok.shape[0] - 1); rx = np.clip(2 * kj - X_, 0, blok.shape[1] - 1)
+    tex = np.where(kara[ry, rx], hp[ry, rx], 0.0)
+    hk = 5.0 + (zn - 5.0) * ds / np.maximum(ds + dl, 1) * np.clip(1 + 0.3 * n1, 0.3, 1.8)
+    hk = np.maximum(hk + tex * np.clip(ds / 4.0, 0, 1) * 0.8, 3.0)
+    blok = np.where(yeni_kara, kodla(hk).astype(np.int32), blok)
     out = G.copy(); out[a0:a1, b0:b1] = blok
     Image.fromarray(out.astype(np.uint16)).save(sys.argv[2])
     L, n = ndimage.label(np.where(bolge, blok > S, False))

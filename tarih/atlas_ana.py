@@ -24,8 +24,9 @@ F = 4                                                   # ana haritayı 4'e indi
 def main():
     ana = sys.argv[1]; ATLAS = sys.argv[2] if len(sys.argv) > 2 else "/home/user/athinker24/dunyam-atlas-mobil"
     os.makedirs(CIK, exist_ok=True)
-    w = json.load(open(f"{ATLAS}/dunya/dunyam.json")); hm = w["heightmap"]
-    tuval = np.asarray(Image.open(f"{ATLAS}/dunya/dunyam_heightmap.png")).astype(np.float64)
+    kl = "dunya" if os.path.isdir(f"{ATLAS}/dunya") else "girdi"           # atlas deposu girdileri girdi/ altına taşıdı
+    w = json.load(open(f"{ATLAS}/{kl}/dunyam.json")); hm = w["heightmap"]
+    tuval = np.asarray(Image.open(f"{ATLAS}/{kl}/dunyam_heightmap.png")).astype(np.float64)
     deniz = float(hm["sea_level_value"]); kara_t = tuval >= deniz
     A = np.asarray(Image.open(ana)).astype(np.int32)
     H, W = A.shape
@@ -61,7 +62,18 @@ def main():
     yeni_kara = np.zeros_like(kara_t)
     yeni_kara[r0:r1, c0:c1] = ndimage.map_coordinates(mf, [(R - oy) / sy, (C - ox) / sx], order=1, cval=0) > 0.5
     # küçük benekler (tuvalde 4 pikselden küçük kara) atılır
-    L, n = ndimage.label(yeni_kara); s = ndimage.sum(yeni_kara, L, range(1, n + 1)); yeni_kara = np.isin(L, np.nonzero(s >= 4)[0] + 1)
+    # adacıklar (sahibin isteği, 12 Aralık: "atlasa çıkacak şekilde"): 16k'da 15 ile 5000 piksellik kara parçaları, 4'e indirmede
+    # ve benek elemesinde kayboluyordu. Her adacığın pikselleri doğrudan tuvale işlenir; yüksekliği tuval pikselindeki en yüksek değeri.
+    Lk, nk = ndimage.label(kara16); szk = ndimage.sum(kara16, Lk, range(1, nk + 1))
+    kucuk = np.nonzero((szk >= 15) & (szk <= 5000))[0] + 1
+    iy, ix = np.nonzero(np.isin(Lk, kucuk)); del Lk
+    tr_ = np.round(iy / F * sy + oy).astype(int); tc_ = np.round(ix / F * sx + ox).astype(int)
+    ada_h = np.full(tuval.shape, -1.0); np.maximum.at(ada_h, (tr_, tc_), m16[iy, ix])
+    adacik = ada_h > 0
+    print("adacık tuval pikseli", int(adacik.sum()), "adacık sayısı", len(kucuk))
+    yk0 = yeni_kara.copy(); yeni_kara |= adacik
+    L, n = ndimage.label(yeni_kara); s = ndimage.sum(yeni_kara, L, range(1, n + 1))
+    korunan = np.unique(L[adacik]); yeni_kara = np.isin(L, np.union1d(np.nonzero(s >= 4)[0] + 1, korunan[korunan > 0]))
     # yükseklik: tuval pikseli yaklaşık 1/sx ana/F pikseli; örtüşmesin diye o ölçekte yalnız karada süz
     _, (ii, jj) = ndimage.distance_transform_edt(~maske, return_indices=True)
     zk = np.maximum(np.where(maske, mm, mm[ii, jj]), 1.0)
@@ -69,6 +81,7 @@ def main():
     zk = np.maximum(ndimage.gaussian_filter(zk, s_), 1.0)
     h = np.zeros_like(tuval)
     h[r0:r1, c0:c1] = ndimage.map_coordinates(zk, [(R - oy) / sy, (C - ox) / sx], order=1, mode="nearest")
+    h = np.where(adacik & ~yk0, np.maximum(ada_h, 1.0), h)              # yalnız tuvalde kaybolan adacık pikseli: kendi doruğu
     max_m = float(np.ceil(h[yeni_kara].max() / 10) * 10)
     out = tuval.copy()
     v = deniz + np.clip(h / max_m, 0, 1) * (65535 - deniz)
@@ -80,7 +93,7 @@ def main():
     Image.fromarray(out).save(f"{CIK}/dunyam_heightmap.png")
     cikan = yeni_kara & ~kara_t
     blok = {k: v for k, v in hm.items() if k != "kabartma"}
-    blok["file"] = "dunya/dunyam_heightmap.png"
+    blok["file"] = hm.get("file", "dunya/dunyam_heightmap.png")
     blok.update({"max_elev_m": max_m, "elev_gamma": 1.0, "elev_curve": [[0.0, 0.0], [1.0, max_m]]})
     blok["kabartma"] = {k: hm["kabartma"][k] for k in ("file", "sx", "sy", "ox", "oy")} | {"iou": hm["kabartma"].get("iou")}
     json.dump({"heightmap": blok,

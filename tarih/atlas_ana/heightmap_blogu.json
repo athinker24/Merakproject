@@ -1,8 +1,8 @@
 {
  "heightmap": {
-  "file": "dunya/dunyam_heightmap.png",
+  "file": "data/work/dunyam_heightmap.png",
   "sea_level_value": 11934,
-  "max_elev_m": 4870.0,
+  "max_elev_m": 5450.0,
   "max_depth_m": -1492.0,
   "elev_gamma": 1.0,
   "bounds": [
@@ -18,17 +18,17 @@
    ],
    [
     1.0,
-    4870.0
+    5450.0
    ]
   ],
   "kabartma": {
-   "file": "dunya/kabartma_kaynak.jpg",
+   "file": "girdi/kabartma_kaynak.jpg",
    "sx": 0.437054,
    "sy": 0.437127,
    "ox": 1516.746,
-   "oy": 324.15,
+   "oy": 267.15,
    "iou": 0.9859
   }
  },
- "_not": "Sahibin Merak ana haritası (dunyam_ana_16k, 16000 × 7719). Kıyı ana haritadan: tuvalde 2413 piksel denizden karaya, 17853 piksel karadan denize döndü (ikincisi deniz seviyesinin 400 gri altına). Kayıt: tuval = (ana/4) × (sx 1.28976, sy 1.29215) + (ox -540.06, oy -212.29), IoU 0.9556. Eğri doğrusal: değer metreyi doğrudan taşır."
+ "_not": "Sahibin Merak ana haritası (dunyam_ana_16k, 16000 × 7719). Kıyı ana haritadan: tuvalde 4196 piksel denizden karaya, 751 piksel karadan denize döndü (ikincisi deniz seviyesinin 400 gri altına). Kayıt: tuval = (ana/4) × (sx 1.28977, sy 1.29129) + (ox -540.94, oy -269.38), IoU 0.9896. Eğri doğrusal: değer metreyi doğrudan taşır."
 }

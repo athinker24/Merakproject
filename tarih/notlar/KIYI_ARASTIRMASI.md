@@ -186,3 +186,14 @@ Kıyı biçimlendirmesi (`kiyi_gercek.bicimle`, piksel 2,46 km) sahibin arazisin
 çok yaklaşık 48 km içeriye, yükseltme yapmaz. Sahibin kıyıları zaten alçaktı (0 ile 3 km ortanca 1 m); değişen asıl kıyıya inen
 yüksek kesimler: 90. yüzdelik 3 ile 6 km 129 → 116 m, 6 ile 12 km 293 → 240 m, 12 ile 25 km 507 → 449 m; 99. yüzdelik 6 ile 12 km
 1092 → 691 m. 619 ırmak ağzında delta ovası. Kara maskesi ve deniz farkı yalnız kıstak (3134 piksel); deniz pikselleri aynen.
+
+## 13. tur: v11, delikler, orta ada, burun, adacıklar, atlas (12 Aralık)
+
+Zincir (sahibin yeni dışa aktarımından): `delik_doldur.py` (922 delik, 2397 piksel; iki göl kalır) → `ada_kiyi.py` (orta ada yine
+bölünmüştü: 13 617 piksel karaya, 837 denize; sahibin bu sürümde eklediği kara korunur; onarılan kıyı şeridi düz kalmasın diye
+eski kıyıdan yeni kıyıya inen yüzey ve aynalanmış kara dokusu alır) → `burun.py` (adanın güneybatı köşesindeki yumru, adanın
+kolları gibi güney güneybatıya incelen burun ve ucunda adacık; doku adanın iç kesiminden) → `adacik.py` (kabartısız 60 küçük ada,
+30 ile 70 m doruk) → `merak_kiyi.py` (kıstak ve kıyı biçimlendirmesi; 531 delta).
+Atlas: `atlas_ana.py` atlas deposunun yeni yerleşimine (girdi/) uyar; 16k'da 15 ile 5000 piksellik adacıklar tuvale ayrıca işlenir
+(24 adacık, 2226 tuval pikseli). `atlas_tektonik.py` kayıp parça etiketi dosyası yerine önceki levha kimliği çıktısını kullanır.
+Atlas özeti: IoU 0.9896, en yüksek 5450 m, kara %10/%50/%90 70/571/1627 m.
