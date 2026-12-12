@@ -213,3 +213,18 @@ kendi sırt çizgisinden (50 piksel kuzey, 20 piksel doğu) kaydırılarak alın
 y ≈ 3077'de kıvrık, hafif verev bir boğazla kesildi (2 ile 4 piksel, yaklaşık 5 ile 9 km). Sırt boğaza doğru eğer gibi alçalır ve
 öbür yanda yeniden yükselir. Güney parça (ada, 353 piksel) ile güneydeki çıkıntı arasında da en az 3,5 piksellik boğaz kalır.
 Sahibin bu sürümde eklediği çengel ve küçük adacık kaldırıldı (388 piksel).
+
+## 15. tur: boğaz, delikler, maske karşılaştırması, Yunanistan dokusu (12 Aralık)
+
+`bogaz_delik.py`: sahibin işaretlediği boğaz (güneybatı lob ile doğusundaki kol arası) yeniden açıldı (1376 piksel, bağlı).
+Sahibin dışa aktarımında ve maske.png'de bu boğaz var; maskenin 16k kaydı burada yaklaşık 8 piksel kaydığı için ada_kiyi.py
+boğazı karaya çevirmişti. ada_kiyi.py'den kalan 120 kapalı delik (636 piksel) ve bir iki piksellik yarıklar (420 piksel) doldu.
+
+maske.png kıyısının bütün dünyaya uygulanması (8k'da ölçüldü): IoU 0,967. Maske, şimdiki kıyının ortalama 1,5 piksel (8k,
+yaklaşık 7 km) dışına taşar; şimdiki kara maskenin 0,46 piksel dışına taşar. Ortak kalıp: Merak dışa aktarımı kıyıyı her yerde bir
+iki piksel geri çeker. En büyük fark Köprü Kıstağı (maskede var, dışa aktarımda yok). Orta adada kayıt kaydığı için maske
+uygulanırsa sahibin boğazı kapanır, adacıklar yer değiştirir.
+
+`yunan_ada.py`: orta adanın ve adacıklarının yüksekliği Yunanistan'dan sıfırdan kuruldu (kıyı değişmedi). Ayrıntı betik başında.
+Kaynakta deniz payı %29,5 (çoğu körfez ve iç deniz şeritleri); kara %10/%50/%90/%99 44/215/833/1453 m, en yüksek 2404 m.
+Zincir: ada_kiyi → bogaz_delik → burun → yunan_ada → adacik → merak_kiyi.

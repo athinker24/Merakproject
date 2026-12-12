@@ -1,0 +1,40 @@
+{
+ "bolgeler": [
+  {
+   "ad": "güneybatı: Mora",
+   "olcek": 1.93,
+   "donme_derece": -7.6,
+   "benzerlik_artigi_km": [
+    2.0,
+    4.0,
+    3.0
+   ]
+  },
+  {
+   "ad": "orta ve kuzey gövde: Teselya, Pindos, Agrafa",
+   "olcek": 1.93,
+   "donme_derece": -0.0,
+   "benzerlik_artigi_km": [
+    0.0
+   ]
+  },
+  {
+   "ad": "doğu: Eğriboz, Boeotia, Attika, Othrys",
+   "olcek": 1.93,
+   "donme_derece": -43.0,
+   "benzerlik_artigi_km": [
+    0.0
+   ]
+  }
+ ],
+ "kaynakta_deniz_payi": 0.295,
+ "parca_sayisi": 16,
+ "kara_piksel": 104066,
+ "yukseklik_yuzdelik_10_50_90_99": [
+  44,
+  215,
+  833,
+  1453
+ ],
+ "en_yuksek_m": 2404
+}
