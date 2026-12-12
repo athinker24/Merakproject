@@ -1,0 +1,15 @@
+{
+ "bogaz_acilan_piksel": 1376,
+ "bogaz_bagli": true,
+ "doldurulan_delik_sayisi": 120,
+ "doldurulan_delik_piksel": 636,
+ "en_buyuk_delikler": [
+  41,
+  39,
+  38,
+  33,
+  27,
+  26
+ ],
+ "kapanan_yarik_piksel": 420
+}
