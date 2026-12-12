@@ -1,0 +1,36 @@
+{
+ "ada_donme_derece": 28.0,
+ "ada_piksel_once_sonra": [
+  2177,
+  1739
+ ],
+ "boğaz_en_az_px": 7,
+ "yarimada_piksel": 45901,
+ "kaynakta_deniz_payi_yarimada": 0.373,
+ "kaynakta_deniz_payi_ada": 0.235,
+ "bolgeler": [
+  {
+   "ad": "kök ve gövde: Abruzzo, Molise, Kampanya Apenini",
+   "olcek": 2.3,
+   "donme": -44.0
+  },
+  {
+   "ad": "kuyruk: Kalabriya, Pollino, Sila",
+   "olcek": 2.1,
+   "donme": -88.0
+  }
+ ],
+ "yarimada_yuksek_yuzdelik_10_50_90_99": [
+  56,
+  354,
+  732,
+  1209
+ ],
+ "yarimada_en_yuksek_m": 1833,
+ "ada_en_yuksek_m": 1311,
+ "once_yarimada_p50_p90_max": [
+  419,
+  775,
+  2413
+ ]
+}

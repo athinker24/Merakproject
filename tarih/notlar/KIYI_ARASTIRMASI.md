@@ -356,3 +356,13 @@ piksel ve üstü). Kıyı biçimlendirmesi yeni kıyıda 567 delta üretti.
 Gauss ile (σ 6 piksel 16k) yumuşatılır, kenarda 15 piksellik geçiş. Sivri diller kısalır, girintiler dolar; 656 piksel değişti (yaklaşık 2,5 piksel
 kayma), kıyının genel şekli aynı. Zincir baştan çalıştı. En yüksek 5500 m, atlas kara %10/%50/%90 67/567/1622 m. Yarımada (parça 7) Apenin
 dokusu isteği bu turda yapılmadı.
+
+## 23. tur: v20, Uzun Yarımada Apenin dokusu ve ada boğazı (12 Aralık)
+
+`apenin_yarimada.py` (yunan_ada'dan sonra, adacık'tan önce). Yarımada (parça 7) iki bölge, benzerlik dönüşümüyle İtalya'dan kurulur:
+kök ve gövde Abruzzo, Molise, Kampanya Apenini (ölçek 2,3, −44°), kuyruk Kalabriya, Pollino, Sila (ölçek 2,1, −88°); bölgeler 80 piksellik
+gürültülü geçişle birleşir. Kaynakta deniz payı %37 (Tiren ve Adriya, ayna dolgusu); bu yerlerde eski araziye %60 dönülür, iç kesimde eski
+arazinin %15'i korunur, kıtaya bağlanan kenarda 120 piksellik geçiş (ortama uyum). Ada ağırlık merkezi çevresinde 28° döndürüldü ve
+diğer karadan en az 7 piksel (yaklaşık 17 km) uzağa çekilerek boğaz açıldı (2177 → 1739 piksel); yüksekliği Sicilya'nın kuzeydoğusundan
+(Peloritani, Nebrodi). Yarımada ortancası 419 → 354 m, %90 775 → 732 m, en yüksek 2413 → 1833 m; ada en yüksek 1311 m. Önceki denemeler:
+tek bölge ve ölçek 1,17 kaynakta %53 deniz verdi, eski arazinin payı olmadan ortadan kopuk görünüyordu.

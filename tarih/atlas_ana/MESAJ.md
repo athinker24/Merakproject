@@ -1,4 +1,5 @@
 Arazi ve kıyı değişti (v19, 12 Aralık), sahibin yeni Merak sürümü üzerine:
+- v20: Uzun Yarımada (7) İtalya'nın Apenin dokusuyla yeniden kuruldu (ortanca 419 → 354 m, en yüksek 1833 m); ucundaki ada döndürülüp yarımadadan en az 17 km uzağa çekildi (boğaz), Sicilya dokusu. Kara payı değişimini ve boğazın atlasta göründüğünü doğrula.
 - v19: İç Deniz'in kuzey kıyısında (Kaynak Sırası'nın güneyi) sivri kıyı dilleri yumuşatıldı; kıyı yer yer 2 ile 3 piksel (16k) oynadı.
 - v18: bütün dünyanın kıyısı sahibin ilk maskesine (maske.png) döndü; köprü bölgesi (Batı Körfezi ağzı ve Köprü Kıstağı) ve orta
   ada hariç. Kıyı çoğu yerde 1 ile 3 atlas pikseli dışarı çıktı, kıyı önündeki tek piksellik benekler kalktı. Kara payını ve
@@ -19,11 +20,11 @@ Arazi ve kıyı değişti (v19, 12 Aralık), sahibin yeni Merak sürümü üzeri
 1. dunyam_heightmap.png → heightmap bloğundaki file yolu (data/work/dunyam_heightmap.png; tuvali _mk_heightmap.py üretiyorsa kaynak
    olarak bu paketle gelen Merak 16k dosyasını worldinfo/'ya koy ve tuvali yeniden üret, ikisi aynı araziyi verir). 4096 × 2048, 16 bit.
    Okyanus pikselleri aynen.
-2. heightmap_blogu.json → girdi/dunyam.json içindeki heightmap bloğunda yalnız max_elev_m (5500),
+2. heightmap_blogu.json → girdi/dunyam.json içindeki heightmap bloğunda yalnız max_elev_m (5540),
    elev_gamma (1.0) ve elev_curve (doğrusal) alanlarını değiştir.
 3. kabartma_kaynak.jpg → girdi/kabartma_kaynak.jpg (aynı çerçeve, yeni araziden).
 4. Kıyı değişti (v18: bütün kıyılar maskeye göre; kıstak, orta ada boğazı, adacıklar): akıntıları yeniden kur (_akinti_kur.py), sonra uret.py ve araziye bağlı katmanlar.
-Kara yükseklikleri %10/%50/%90: [67.0, 567.0, 1622.0] m. Kayıt IoU 0.9756 (atlasın eski kıyısına göre; düşüş yeni kıyıdan); tuvalde 10526 piksel denizden karaya,
+Kara yükseklikleri %10/%50/%90: [68.0, 566.0, 1622.0] m. Kayıt IoU 0.9756 (atlasın eski kıyısına göre; düşüş yeni kıyıdan); tuvalde 10526 piksel denizden karaya,
 829 piksel karadan denize.
 Kaynak eşiğini aynı yöntemle (çanak tabanı 41,7°K 4,8°D) ölç ve bildir.
 Bitince kara payını, iklim bölgelerinin ve bozkır poligonunda BS payının önceki sürüme göre değişimini sayılarla bildir; orta adanın
