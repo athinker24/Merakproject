@@ -305,3 +305,29 @@ dokusuyla uzar, hiçbir parça yinelenmez. Bükme yalnız yükseltir ve kıyıda
 uzayıp ince bir yarık oluşturduğu için, bükülen alanda kapamanın 600 m'den derin bulduğu dar çukurlar (yarı genişlik 3 px) doldurulur;
 daha sığ yamaç dokusu kalır. Kopya, gri kapama (r 6; uzantıyı şişirdi) ve eksen sırtı denemeleri bırakıldı. 1444 piksel 50 m'den fazla
 yükseldi; kıyı ve deniz değişmedi.
+
+## 20. tur: v17, sıra ucu gerçek karşılıkla (12 Aralık)
+
+Sahip: "ucu biraz daha uzat, daha ince bitsin", "mızrak gibi uzamasın, doğal gözükmeli", "hâlâ doğal değil" (uç bölgesini
+daireyle işaretledi). Denenip bırakılanlar şunlar:
+- Ardışık, enine dar bükmeler: uç tek ve sivri bir dil gibi uzadı ("mızrak").
+- Eksen boyunca yükseklik incelmesi: uç düz, sarı bir kamaya döndü.
+- Gürültülü bükme: S biçimli, yapay bir uç bıraktı.
+- Alçalan tepe kümesi.
+Geometrik yamalar burada tutmadı. Kural (CLAUDE.md 3.3) yeniden uygulandı: gerçek bir yerin yükseklik modeli.
+
+`kiyi_kabart.sira_uzat` artık uç bölgesine gerçek bir sıra ucu yerleştirir.
+- İlk aday Büyük Kafkasların kuzeybatı ucuydu (Novorossiysk, Anapa). Yüksek kesim eksenin ilk %15'inde bittiği için uç bölgesi
+  1000 m'nin altına düştü, bırakıldı.
+- Kalan karşılık Yüksek Atlas'ın batı ucudur. Sırt 8,9°B'ye kadar 2500 m'nin üstünde sürer, sonra daralıp tepelere dağılarak alçalır
+  ve Ghir Burnu'nda Atlantik'e varır. Güneyinde Sus ovası vardır; bizde bunun karşılığı kıyı şerididir. Uca doğru yürürken kıyı her
+  ikisinde de soldadır, bu yüzden ayna gerekmez.
+- Eşleme iki noktayla yapılan bir benzerlik dönüşümüdür: (2501, 7830) ↔ 30,93°K 8,45°B ve (2531, 7766) ↔ 30,70°K 9,45°B (kıyıdan
+  yaklaşık 40 km içeride). Ölçek kaynak/hedef 0,57, dönme −10°, yükseklik çarpanı 1,15.
+- Kaynaktaki deniz aynalanmış karayla doldurulur.
+- Ağırlık eksen boyunca %5 ile %35 arasında 0'dan 1'e çıkar ve işaretli dairenin (2520, 7795; yarıçap 34 px, gürültülü) dışında söner.
+- Kıyıdan içeri 12 km'lik rampa vardır.
+
+Sonuç: 2672 piksel 50 m'den fazla değişti, uç bölgesinde en yüksek 3594 m; kıyı ve deniz değişmedi.
+
+Ayrıca: çıktıya artık uç adımının alçalttığı pikseller de yazılır (önceden yalnız yükselenler yazılıyordu).

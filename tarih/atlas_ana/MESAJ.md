@@ -1,6 +1,6 @@
-Arazi değişti (v16, 12 Aralık), sahibin yeni Merak sürümü üzerine:
-- v16: Kaynak Sırası'nın güneybatı ucu bölünmeden yaklaşık 18 piksel (16k, yaklaşık 45 km) güneybatıya uzadı; uca doğru incelir,
-  kıyıya ulaşmaz.
+Arazi değişti (v17, 12 Aralık), sahibin yeni Merak sürümü üzerine:
+- v17: Kaynak Sırası'nın güneybatı ucu gerçek bir sıra ucuyla (Yüksek Atlas'ın batı ucu) değiştirildi: dallanarak alçalır,
+  tepelere dağılır, kıyıya ulaşmaz.
 - v14: Kaynak Sırası'nın güneyindeki İç Deniz kıyı şeridi kabartıldı; kıyıda ova alçak kalır (0 ile 3 km ortanca 6 m), içeriye
   doğru yumuşakça yükselir (25 ile 50 km ortanca 82 m'den 304 m'ye), dağ eteği yumuşak geçişli (etek bandı ortancası 280 m'den 666
   m'ye). Kıyı ve deniz değişmedi. Bu şeritte yağış ve biyom değişimini (özellikle kıyı ovası ile etek arasında) bildir.

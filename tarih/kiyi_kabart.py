@@ -5,7 +5,7 @@ Hikâye: sıranın önünde sıkışmanın kaldırdığı etek (Toroslar önünd
 alçak kalır, içeriye doğru etek tepeleri yükselir. Yöntem: kara üstüne yalnız artı yönde düzgün bir kabartı eklenir; mevcut doku
 korunur. Kabartı kıyıdan uzaklığa göre artar (ilk OVA_KM düz kalır), dağlıkta söner (yüksekliği DAG_SONUM aralığında olan yer
 az kabarır). Ardından dağ eteği yumuşatılır (koni genişlemesi, ETEK_EGIM). Bölge sahibin işaretinden ölçülen çokgendir (16k), kenarları gürültüyle bükülür ve yumuşatılır. Kıyı ve deniz değişmez.
-Önce sıranın güneybatı ucu işaret boyunca incelerek uzatılır (sira_uzat).
+Önce sıranın güneybatı ucu gerçek bir sıra ucuyla (Yüksek Atlas batı ucu) değiştirilir (sira_uzat).
 Kullanım: python3 kiyi_kabart.py GIRDI_16k.png CIKTI_16k.png
 """
 import json, sys
@@ -28,12 +28,19 @@ OVA_KM = 0.0                                     # ayrı düz ova bandı yok: ka
 YUKSELIS_KM = (55.0, 80.0)                       # ova bitiminden tam kabartıya uzanan etek, gürültülü genişlik
 DAG_SONUM = (350.0, 1100.0)                       # bu yükseklik aralığında kabartı tam değerden sıfıra iner
 # sıra uzatma: sahibin işareti (7830, 2501) → (7790, 2528), önizleme çerçevesinden ölçüldü
-UZAT_UC_MERKEZ = (2518, 7806)                     # sıranın güneybatı ucu (y, x)
-UZAT_KAYMA = (9, -15)                             # (dy, dx): uç işaret yönünde yaklaşık 20 px çekilir
-UZAT_SIGMA = 12.0                                 # bükme çanı, px (en büyük gradyan < 1 olmalı: katlanma olmasın)
-UZAT_YARIK_PX = 3                                 # doldurulan yarığın en çok yarı genişliği
-UZAT_YARIK_DERIN = 600.0                          # kapamanın bu kadardan derin bulduğu çukurlar dolar (yamaç dokusu kalır)
-UZAT_KIYI_KM = (4.0, 20.0)                        # uzantı kıyıya bu aralıkta söner: denize ulaşmadan biter
+# (uç merkezi (y, x), kayma (dy, dx), eksen boyunca σ px, enine σ px); eksen boyunca gradyan < 1 (katlanma olmasın)
+# v17 uç karşılığı: Yüksek Atlas'ın batı ucu (Fas). Sırt 2500 m üstünde 8,9°B'ye kadar sürer, sonra daralıp tepelere
+# dağılarak alçalır ve Ghir Burnu'nda Atlantik'e varır; güneyinde Sus ovası (bizde kıyı şeridi). Kıyı uca doğru yürürken solda,
+# bizde de öyle (ayna yok). Önce Kafkas kuzeybatı ucu denendi: yüksek kesim eksenin ilk %15'inde bitiyor, uç bölgesi 1000 m altına
+# düştü. Daha önce v16 bükmesi, dar bükmeler, kopya, çizilen sırt ve tepe kümesi denendi; sahip yapay buldu ("mızrak gibi",
+# "hâlâ doğal değil").
+UC_KUTU = (-10.2, -7.4, 30.2, 31.7)                    # kaynak kutusu (lon0, lon1, lat0, lat1)
+UC_HEDEF = ((2501, 7830), (2531, 7766))                # hedef: sıranın yüksek kesimi → yeni uç (y, x), 16k
+UC_KAYNAK = ((30.93, -8.45), (30.70, -9.45))           # kaynak: (enlem, boylam) yüksek sırt → kıyıdan 40 km içerideki uç
+UC_CARPAN = 1.15                                       # yükseklik çarpanı (birleşimde bizim sıraya yakın kalsın)
+UC_BIRLESIM = (0.05, 0.35)                             # eksen boyunca ağırlığın 0'dan 1'e çıktığı aralık
+UC_BOLGE = (2520, 7795, 34.0)                          # sahibin işaretli dairesi (y, x, yarıçap px)
+UC_KIYI_KM = 12.0                                      # kıyıdan içeri yükseklik rampası
 DALGA = 0.15                                     # kabartının büyük ölçekli dalgalanma payı (tek düze rampa olmasın)
 TEPE_SIGMA = (10.0, 4.5)                         # etek tepelerinin dokusu, px (y, x): kuzey güney uzanımlı
 TEPE_TABAN = 0.75                                # vadilerde kalan kabartı payı (sahip: "çok engebeli olmamalı"; ilk deneme 0,35)
@@ -48,29 +55,40 @@ ETEK_GENISLET_PX = 4                             # etek ağırlığı çokgenden
 
 
 def sira_uzat(z, kara, yy, xx):
-    """Kaynak Sırası'nın güneybatı ucu işaret yönünde uzar; uca doğru incelir, denize ulaşmadan biter, bölünmez (sahip: "sırayı
-    böyle biraz daha uzat, uca doğru kalınlığı incelsin, ve denize ulaşmadan bitsin"; "kabaca çizdim ben"; "sıra bölünmeden devam
-    etsin, sen kesmişsin"). Yöntem: sürekli bükme (sıvılaştırma). Her nokta, ucun çevresinde yumuşak bir çan ile ağırlıklandırılmış
-    UZAT_KAYMA kadar geriden örneklenir; sıra kendi ucunun biçimiyle uzar, hiçbir parça yinelenmez. Bükme yalnız yükseltir; kıyıya
-    doğru söner. Önceki denemeler: eksen boyunca sırt (çizik gibi), ucun kaydırılmış kopyası (ucun vadisi de yinelendi ve uzantı
-    ana sıradan ayrı kaldı), gri kapama (uzantıyı şişirdi)."""
-    dy, dx = UZAT_KAYMA
-    cy, cx = UZAT_UC_MERKEZ
-    phi = np.exp(-((yy - cy - 0.5 * dy) ** 2 + (xx - cx - 0.5 * dx) ** 2) / (2 * UZAT_SIGMA ** 2))
-    ys = yy - dy * phi; xs = xx - dx * phi
-    buk = ndimage.map_coordinates(z, [ys - yy[0, 0], xs - xx[0, 0]], order=1, mode="nearest")
+    """Kaynak Sırası'nın güneybatı ucu gerçek bir sıra ucuyla değiştirilir: Büyük Kafkasların kuzeybatı ucu (Novorossiysk, Anapa).
+    Orada sıra 2800 m'den kuzeybatıya doğru alçalır, tepelere dağılarak kıyıya ulaşmadan biter; kıyı sıranın sol yanındadır,
+    bizde de öyle (ayna yok). Sahibin istekleri: "ucu biraz daha uzat, daha ince bitsin", "mızrak gibi uzamasın, doğal
+    gözükmeli", "hâlâ doğal değil" (bükme, kopya ve çizilen sırt denemeleri yapay bulundu). Benzerlik dönüşümü iki noktadan:
+    UC_HEDEF ↔ UC_KAYNAK. Kaynakta deniz, kıyıya göre aynalanmış karayla doldurulur. Ağırlık birleşim noktasından uca doğru artar
+    ve işaretli bölgenin dışında söner; kıyıya doğru yükseklik rampayla iner."""
+    from dem import Kaynak
+    K = Kaynak(*UC_KUTU, 7); K.doldur(kutu=UC_KUTU)
+    (ty1, tx1), (ty2, tx2) = UC_HEDEF
+    (la1, lo1), (la2, lo2) = UC_KAYNAK
+    C = np.cos(np.radians((la1 + la2) / 2))
+    T1 = complex(tx1 * 2.46, -ty1 * 2.46); T2 = complex(tx2 * 2.46, -ty2 * 2.46)
+    S1 = complex(lo1 * 111.32 * C, la1 * 110.6); S2 = complex(lo2 * 111.32 * C, la2 * 110.6)
+    a = (S2 - S1) / (T2 - T1)
+    Tq = xx * 2.46 - 1j * yy * 2.46
+    Sq = S1 + a * (Tq - T1)
+    lon = Sq.real / (111.32 * C); lat = Sq.imag / 110.6
+    zk = K.ornek(lon.ravel(), lat.ravel()).reshape(z.shape) * UC_CARPAN
+    # ağırlık: eksen boyunca birleşimden sonra artar; işaretli dairenin dışında söner (sınır gürültüyle kıvrılır)
+    vy, vx = ty2 - ty1, tx2 - tx1
+    ta = ((yy - ty1) * vy + (xx - tx1) * vx) / (vy * vy + vx * vx)
+    wa = np.clip((ta - UC_BIRLESIM[0]) / (UC_BIRLESIM[1] - UC_BIRLESIM[0]), 0, 1); wa = wa * wa * (3 - 2 * wa)
+    rg = np.random.default_rng(53)
+    nb = ndimage.gaussian_filter(rg.standard_normal(z.shape), 6.0); nb /= nb.std()
+    r = np.hypot(yy - UC_BOLGE[0], xx - UC_BOLGE[1]) / (UC_BOLGE[2] * (1 + 0.15 * np.clip(nb, -2, 2)))
+    wr = np.clip((1 - r) / 0.35, 0, 1); wr = wr * wr * (3 - 2 * wr)
+    w = wa * wr
     dk = ndimage.distance_transform_edt(kara) * 2.46
-    kiyi = np.clip((dk - UZAT_KIYI_KM[0]) / (UZAT_KIYI_KM[1] - UZAT_KIYI_KM[0]), 0, 1); kiyi = kiyi * kiyi * (3 - 2 * kiyi)
-    fark = np.where(kara, np.clip(buk - z, 0, None) * kiyi, 0.0)
-    yeni = z + fark
-    # ucun küçük vadisi bükmeyle uzayıp sırayı ikiye ayıran ince bir yarık oluyordu: bükülen alanda dar çukurlar dolar
-    oy_, ox_ = np.mgrid[-UZAT_YARIK_PX:UZAT_YARIK_PX + 1, -UZAT_YARIK_PX:UZAT_YARIK_PX + 1]
-    kap = ndimage.grey_closing(yeni, footprint=np.hypot(oy_, ox_) <= UZAT_YARIK_PX)
-    m = np.clip((phi - 0.05) / 0.25, 0, 1) * kiyi
-    yeni = np.where(kara, yeni + np.clip(kap - yeni - UZAT_YARIK_DERIN, 0, None) * m, z)   # yalnız derin yarıklar dolar
-    fark = yeni - z
-    rp = {"uzatma_piksel": int((fark > 50).sum()), "uzatma_en_yuksek_m": round(float(fark.max())),
-          "bukme_en_buyuk_gradyan": round(float(np.hypot(dy, dx) * 0.607 / UZAT_SIGMA), 2)}
+    kr = np.clip(dk / UC_KIYI_KM, 0, 1); kr = kr * kr * (3 - 2 * kr)
+    hedef = np.maximum(zk, 0) * kr + np.minimum(z, 5.0) * (1 - kr)
+    yeni = np.where(kara, (1 - w) * z + w * hedef, z)
+    rp = {"uc_karsilik": "Yüksek Atlas batı ucu", "uc_olcek_kaynak_km_hedef_km": round(abs(a), 2),
+          "uc_donme_derece": round(float(np.degrees(np.angle(a))), 1), "uc_degisen_piksel": int((np.abs(yeni - z) > 50).sum()),
+          "uc_en_yuksek_m": round(float(yeni[w > 0.5].max())) if (w > 0.5).any() else 0}
     return yeni, rp
 
 
@@ -119,7 +137,7 @@ def main():
     yeni = yeni + fazla
     dz = dz + fazla
     out = G.copy()
-    out[y0:y1, x0:x1] = np.where(kara & ((dz > 0.5) | (yeni - z0 > 0.5)), kodla(yeni).astype(np.int32), b)   # uzatma da yazılır
+    out[y0:y1, x0:x1] = np.where(kara & ((dz > 0.5) | (np.abs(yeni - z0) > 0.5)), kodla(yeni).astype(np.int32), b)   # uzatma da yazılır
     Image.fromarray(out.astype(np.uint16)).save(sys.argv[2])
     once = (G > S); sonra = out > S
     bant = {}
