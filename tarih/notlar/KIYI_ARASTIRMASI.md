@@ -366,3 +366,15 @@ arazinin %15'i korunur, kıtaya bağlanan kenarda 120 piksellik geçiş (ortama 
 diğer karadan en az 7 piksel (yaklaşık 17 km) uzağa çekilerek boğaz açıldı (2177 → 1739 piksel); yüksekliği Sicilya'nın kuzeydoğusundan
 (Peloritani, Nebrodi). Yarımada ortancası 419 → 354 m, %90 775 → 732 m, en yüksek 2413 → 1833 m; ada en yüksek 1311 m. Önceki denemeler:
 tek bölge ve ölçek 1,17 kaynakta %53 deniz verdi, eski arazinin payı olmadan ortadan kopuk görünüyordu.
+
+## 24. tur: v21, Sarı Sıradağları'nın doğusundaki ova ve plato (12 Aralık, "çok yapmacık")
+
+`plato_dokusu.py` (apenin_yarimada'dan sonra, adacık'tan önce). Ölçülen sorun: bölge düz bir tabaka (plato ortancası 635 m, çevre 379 m, yerel
+kabartma 7 m). Sahip: Sarı Sıradağları Zagros, ön ova Mezopotamya, doğu ucu Anadolu. Karşılık: ovanın çoğu Mezopotamya (Dicle, Fırat, Cezire;
+doğu batı aynalı, ölçek 2), doğu ucu ve kuzey uç İç Anadolu (Konya, Kapadokya; kuzey için Eskişehir çevresi, ayrı eşleme noktasıyla kutu
+içinde). Kaynak AWS Terrain Tiles z9 (yaklaşık 300 m), hedef piksele Gauss 2 ile ortalanır; yalnız ince doku (yüksek geçiren) alınır, taban
+sahibin arazisinin çevre ortancasına çekilmiş hali. Etki alanı: yüksek (çevreden 60 m fazla) ve düz kesim; dağ duvarı ve yarımadanın Apenin
+dokulu doğusu (sütun 7940 sonrası) dışarıda. Elenenler: Büyük Ovalar (Sand Hills çizgileri), z7 kaynak (nehir taraçası çizgileri), medyan ve
+yapay gürültü (cansız ve yumuşak), kaynak kutusu dışına taşan kuzey (dolgu düz kaldı). Sonuç plato ortancası 635 → 389 m, %90 778 → 458 m, yerel
+kabartma ortancası 7,4 → 9,0 m. Sahibin "diğer yerlere dokunma" notuyla çıktı, plato penceresi (y 3300–3900, x 7690–7990) dışında v20 ile
+birebir aynıdır (pencere içinde 89 865 piksel değişti; kara farkı 0).

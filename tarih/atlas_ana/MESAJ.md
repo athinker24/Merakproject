@@ -1,4 +1,5 @@
 Arazi ve kıyı değişti (v19, 12 Aralık), sahibin yeni Merak sürümü üzerine:
+- v21: Sarı Sıradağları'nın doğusundaki ova ve plato Mezopotamya ve İç Anadolu dokusuyla yeniden kuruldu; plato ortancası 635 → 389 m (çevre 379 m), yalnız bu bölge değişti. Bu bölgede yağış, nem ve biyomu yeniden ölç.
 - v20: Uzun Yarımada (7) İtalya'nın Apenin dokusuyla yeniden kuruldu (ortanca 419 → 354 m, en yüksek 1833 m); ucundaki ada döndürülüp yarımadadan en az 17 km uzağa çekildi (boğaz), Sicilya dokusu. Kara payı değişimini ve boğazın atlasta göründüğünü doğrula.
 - v19: İç Deniz'in kuzey kıyısında (Kaynak Sırası'nın güneyi) sivri kıyı dilleri yumuşatıldı; kıyı yer yer 2 ile 3 piksel (16k) oynadı.
 - v18: bütün dünyanın kıyısı sahibin ilk maskesine (maske.png) döndü; köprü bölgesi (Batı Körfezi ağzı ve Köprü Kıstağı) ve orta
@@ -24,7 +25,7 @@ Arazi ve kıyı değişti (v19, 12 Aralık), sahibin yeni Merak sürümü üzeri
    elev_gamma (1.0) ve elev_curve (doğrusal) alanlarını değiştir.
 3. kabartma_kaynak.jpg → girdi/kabartma_kaynak.jpg (aynı çerçeve, yeni araziden).
 4. Kıyı değişti (v18: bütün kıyılar maskeye göre; kıstak, orta ada boğazı, adacıklar): akıntıları yeniden kur (_akinti_kur.py), sonra uret.py ve araziye bağlı katmanlar.
-Kara yükseklikleri %10/%50/%90: [68.0, 566.0, 1622.0] m. Kayıt IoU 0.9756 (atlasın eski kıyısına göre; düşüş yeni kıyıdan); tuvalde 10526 piksel denizden karaya,
+Kara yükseklikleri %10/%50/%90: [68.0, 552.0, 1622.0] m. Kayıt IoU 0.9756 (atlasın eski kıyısına göre; düşüş yeni kıyıdan); tuvalde 10526 piksel denizden karaya,
 829 piksel karadan denize.
 Kaynak eşiğini aynı yöntemle (çanak tabanı 41,7°K 4,8°D) ölç ve bildir.
 Bitince kara payını, iklim bölgelerinin ve bozkır poligonunda BS payının önceki sürüme göre değişimini sayılarla bildir; orta adanın
