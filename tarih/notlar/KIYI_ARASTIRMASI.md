@@ -251,3 +251,33 @@ Ada 6 ve adacıkları, kıyıdan uzaklık bantlarında yükseklik ortancası / %
 | 6 ile 12 km | 6 / 87 / 445 | 85 / 315 / 582 | 93 / 315 / 589 |
 | 12 ile 25 km | 20 / 192 / 536 | 163 / 553 / 1022 | 166 / 520 / 963 |
 | 25 ile 50 km | 98 / 268 / 635 | 300 / 887 / 1462 | 294 / 865 / 1407 |
+
+## 17. tur: v14, Kaynak Sırası'nın güney eteği (12 Aralık)
+
+Sahip: "şu dağların güneyini, kırmızı alanı kabaca, daha uygun bir yüksekliğe çıkaralım, şu an çok düşük, kıyı ovası kimliğini
+bozmadan"; ardından "kıyıya doğru seamless bir geçiş lazım", "çok engebeli olmamalı" ve sıranın güneybatı ucunu işaretleyerek "dağlar
+da yumuşak geçişli olsun aynı şekilde". İşaret etiketli haritanın 900 × 2000 kırpıntısındaydı; etiketli haritaya FFT korelasyonuyla
+oturtuldu (ölçek 0,61, eşleşme 0,91), çokgen 16k'ya `gercek_merak.kayit` ile taşındı (7715 ile 8069 sütun, 2477 ile 2627 satır).
+Önce şerit ortancası 61 m'ydi; kıyıdan 25 ile 50 km içeride 82 m.
+
+`kiyi_kabart.py` (zincirde `merak_kiyi.py`'den sonra, s4 → s5) kara üstüne yalnız artı yönde iki adlı kabartı ekler; kıyı ve deniz
+değişmez (kara maskesi farkı 0, değişen deniz pikseli 0).
+
+Kıyı kabartısı tam değerde 260 m'dir. Kıyıda eğimsiz sıfırdan başlar ve 55 ile 80 km arasında gürültülü bir genişlikte tam değere
+çıkar. Ayrı bir düz ova bandı yoktur, çünkü ilk denemedeki 5 km'lik bant bir çizgi bırakıyordu. Kabartı dağlıkta 350 ile 1100 m
+arasında söner. Doku kuzey güney uzanımlı, hafif sırtlı bir gürültüdür ve vadilerde kabartının %75'i kalır; ilk denemedeki %35
+sahibe göre fazla engebeliydi.
+
+Dağ eteği şöyle kurulur: her nokta, dağın 1200 m'ye kadarki kesiminden 30 m/km ile alçalan bir koninin altında kalmaz (en çok
+70 km). Koni yüzeyi 6 piksel düzleştirilir, eklenen yükseklik 500 m'ye yumuşakça yaklaşır ve kıyıya doğru 45 km içinde söner.
+İlk denemede koni doruklardan (4000 m'yi aşan) başlıyordu ve eteği 3700 m kaldırdı; düzleştirmesiz sürüm etek boyunca yuvarlak dilimler
+bıraktı. Eteğe eklenen en çok 388 m, toplam kabartı en çok 617 m.
+
+| Kıyıdan uzaklık | Önce (ortanca, m) | Sonra (ortanca, m) |
+|---|---|---|
+| 0 ile 3 km | 3 | 6 |
+| 3 ile 6 km | 10 | 18 |
+| 6 ile 12 km | 33 | 47 |
+| 12 ile 25 km | 55 | 111 |
+| 25 ile 50 km | 82 | 304 |
+| 50 ile 100 km (etek) | 280 | 666 |
