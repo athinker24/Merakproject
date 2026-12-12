@@ -5,28 +5,28 @@
   132.0,
   272.0
  ],
- "kiyi_degisen_piksel": 538726,
- "delta_sayisi": 531,
+ "kiyi_degisen_piksel": 541203,
+ "delta_sayisi": 526,
  "kara_maskesi_farki": 3134,
  "deniz_farki": 3134,
  "0-3km_once_sonra_p50": [
-  2,
+  3,
   2
  ],
  "3-6km_once_sonra_p50": [
-  14,
-  13
+  20,
+  17
  ],
  "6-12km_once_sonra_p50": [
-  39,
-  40
+  50,
+  49
  ],
  "12-25km_once_sonra_p50": [
-  97,
-  101
+  121,
+  118
  ],
  "25-50km_once_sonra_p50": [
-  209,
-  219
+  228,
+  241
  ]
 }

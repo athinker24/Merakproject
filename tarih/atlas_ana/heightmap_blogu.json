@@ -30,5 +30,5 @@
    "iou": 0.9859
   }
  },
- "_not": "Sahibin Merak ana haritası (dunyam_ana_16k, 16000 × 7719). Kıyı ana haritadan: tuvalde 4196 piksel denizden karaya, 751 piksel karadan denize döndü (ikincisi deniz seviyesinin 400 gri altına). Kayıt: tuval = (ana/4) × (sx 1.28977, sy 1.29129) + (ox -540.94, oy -269.38), IoU 0.9896. Eğri doğrusal: değer metreyi doğrudan taşır."
+ "_not": "Sahibin Merak ana haritası (dunyam_ana_16k, 16000 × 7719). Kıyı ana haritadan: tuvalde 4132 piksel denizden karaya, 720 piksel karadan denize döndü (ikincisi deniz seviyesinin 400 gri altına). Kayıt: tuval = (ana/4) × (sx 1.28979, sy 1.29127) + (ox -540.99, oy -269.36), IoU 0.9898. Eğri doğrusal: değer metreyi doğrudan taşır."
 }

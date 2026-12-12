@@ -251,10 +251,10 @@ Batı Okyanusu, Kutup ve Güney Okyanusu levhaları (8, 9, 10) yer tutucudur: ha
 | Doğu Okyanusu Levhası / Kutup Levhası | dalma (Subduction) | 3002 |  |
 | Kuzey Levhası / Orta Blok | kıta çarpışması (Continental collision) | 2970 | Sarı Sıradağları: 5, 4'ün altına giriyor (Zagros benzeri, 8 MYÖ'den beri) |
 | Kuzey Levhası / Doğu Dil Levhası | kıta çarpışması (Continental collision) | 2958 | Mor Sıradağları: 3, 2'nin altına giriyor (Himalaya benzeri, 50 MYÖ'den beri) |
-| Kuzey Levhası / Doğu Havza Levhası | yanal (Transform) | 2832 | iç denizin kuzey kıyısı: Doğu Havza batıya 0,5 cm/yıl, sınıra paralel kayma baskın (karışık, yaklaşık %46 yanal) |
+| Kuzey Levhası / Doğu Havza Levhası | yanal (Transform) | 2824 | iç denizin kuzey kıyısı: Doğu Havza batıya 0,5 cm/yıl, sınıra paralel kayma baskın (karışık, yaklaşık %46 yanal) |
 | Doğu Dil Levhası / Doğu Havza Levhası | yanal (Transform) | 2753 | Doğu Havza'nın doğu kenarı: yanal ve ayrılma karışık (yaklaşık %37 ve %37), zayıf hareket |
 | Orta Blok / Uzun Yarımada Bloğu | yanal (Transform) | 2697 | Kanal fayı: 7, 5'e göre kuzeybatıya kayıyor (Ölü Deniz fayı benzeri) |
-| Ada Bloğu / Doğu Havza Levhası | dalma (Subduction) | 1647 | Ada Hendeği: doğu iç deniz tabanı 6'nın altına dalıyor |
+| Ada Bloğu / Doğu Havza Levhası | dalma (Subduction) | 1631 | Ada Hendeği: doğu iç deniz tabanı 6'nın altına dalıyor |
 | Orta Blok / Doğu Havza Levhası | ayrılma (Divergent) | 1386 | Orta Blok'un kuzey kıyısı: Orta Blok batıya giderken Doğu Havza'dan uzaklaşır; Güneydoğu Kanalı açılmasının kuzey kolu, ayrılma (hikâye tasarımı) |
 | Doğu Dil Levhası / Güney Okyanusu Levhası | ayrılma (Divergent) | 1248 |  |
 | Orta Blok / Güney Okyanusu Levhası | ayrılma (Divergent) | 616 |  |
