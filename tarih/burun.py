@@ -21,10 +21,11 @@ PENCERE = (3035, 3115, 7330, 7420)               # y0, y1, x0, x1 (16k)
 # üçüncü istek (Merak görüntüsüyle): "aradaki denizi kapatıp geçiş boğazları oluşturacak bir ada": köşe yuvarlak bir lob,
 # lob ile güneydeki çıkıntı arasında doğu batı uzanan bir ada; iki yanında en az BOGAZ px boğaz
 EKSEN = [(3047, 7410, 11.0), (3057, 7403, 8.5), (3065, 7400, 5.5), (3071, 7399, 3.5)]   # önceki dışa aktarımdaki dar dili izler
-ADA_EKSEN = [(3077, 7396, 4.0), (3080, 7389, 6.5), (3084, 7380, 6.5), (3088, 7370, 4.0)]   # adanın kolları gibi KKD-GGB
+# dördüncü işaret ("şu sıranın devamı gibi olsa"): ada, köşedeki sıranın devamı olarak güneye uzanır; sırtı oradan alçalarak sürer
+ADA_EKSEN = [(3080, 7402, 3.0), (3084, 7402, 6.0), (3090, 7400, 8.0), (3097, 7396, 6.5), (3104, 7393, 3.5)]   # adanın kolları gibi KKD-GGB
 BOGAZ = 3                                        # px (yaklaşık 7 km)
-ADA_DORUK_M = 140.0
-DORUK_M = 170.0
+ADA_DORUK_M = 190.0                              # köşedeki sıranın doruğu yaklaşık 200 ile 230 m
+DORUK_M = 210.0
 KAYDIR = (-60, 70)                               # doku kaynağı: adanın iç kesimi
 
 
@@ -56,12 +57,16 @@ def main():
     burun = d < w * (1 + 0.28 * np.clip(nz, -2, 2))
     ea = np.array(ADA_EKSEN); tta = np.linspace(0, 1, len(ea))
     qy, qx, qw = (np.interp(t, tta, ea[:, k]) for k in range(3))
-    da = np.full(yy.shape, 1e9); wa = np.ones(yy.shape)
+    da = np.full(yy.shape, 1e9); wa = np.ones(yy.shape); sa = np.zeros(yy.shape)
     for k in range(len(t)):
         dk = np.hypot(yy - qy[k], xx - qx[k]); m = dk < da
-        da = np.where(m, dk, da); wa = np.where(m, qw[k], wa)
+        da = np.where(m, dk, da); wa = np.where(m, qw[k], wa); sa = np.where(m, t[k], sa)
     nb = ndimage.gaussian_filter(rng.standard_normal(yy.shape), 4.0); nb /= nb.std()   # iri ölçekli kıvrım
-    ada = da < wa * (1 + 0.18 * np.clip(nz, -2, 2) + 0.3 * np.clip(nb, -2, 2))
+    ra = np.random.default_rng(11)                                   # ada kıyısı için ayrı gürültü
+    nb = ndimage.gaussian_filter(ra.standard_normal(yy.shape), 4.0); nb /= nb.std()
+    nm = ndimage.gaussian_filter(ra.standard_normal(yy.shape), 2.0); nm /= nm.std()
+    ada = da < wa * (1 + 0.15 * np.clip(nz, -2, 2) + 0.25 * np.clip(nm, -2, 2) + 0.2 * np.clip(nb, -2, 2))
+    ada = ndimage.binary_opening(ada, iterations=2)                    # ince dil ve çıkıntı kalmasın
     # boğazlar: ada, öteki karadan en az BOGAZ px uzak kalır
     obur = ((b > S) & ~sonradan) | burun
     ada &= ndimage.distance_transform_edt(~obur) > BOGAZ + 0.5 + 0.8 * np.clip(nb, 0, 2)   # Öklid uzaklığı: boğaz kenarı düz kesik olmasın
@@ -70,7 +75,7 @@ def main():
     # yükseklik: sırt ekseninde en yüksek, uca doğru alçalır; kıyıya doğru iner; doku
     n2 = ndimage.gaussian_filter(rng.standard_normal(yy.shape), 1.6); n2 /= n2.std()
     h_b = DORUK_M * (1 - 0.4 * s) * np.clip(1 - d / np.maximum(w, 1), 0, 1) ** 0.8
-    h_a = ADA_DORUK_M * np.clip(1 - da / np.maximum(wa, 1), 0, 1) ** 0.8
+    h_a = ADA_DORUK_M * (1 - 0.55 * sa) * np.clip(1 - da / np.maximum(wa, 1), 0, 1) ** 1.1   # sırt güneye alçalır
     # doku: adanın kendi iç kesiminden (KAYDIR kadar ötedeki) yüksek geçirgen doku; boru görünmesin
     oy, ox = KAYDIR
     Z = coz(G[y0 + oy:y1 + oy, x0 + ox:x1 + ox]).astype(np.float32)

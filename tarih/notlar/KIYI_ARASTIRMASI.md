@@ -198,11 +198,13 @@ Atlas: `atlas_ana.py` atlas deposunun yeni yerleşimine (girdi/) uyar; 16k'da 15
 (24 adacık, 2226 tuval pikseli). `atlas_tektonik.py` kayıp parça etiketi dosyası yerine önceki levha kimliği çıktısını kullanır.
 Atlas özeti: IoU 0.9896, en yüksek 5450 m, kara %10/%50/%90 70/571/1627 m.
 
-## 14. tur: v12, köşe lobu ve boğazlı ada (12 Aralık)
+## 14. tur: v12, köşe lobu ve sıranın devamı olan ada (12 Aralık)
 
-Sahibin iki işareti üzerine `burun.py` yeniden kuruldu: uzun burun "çok sivri" bulundu. Ardından Merak görüntüsüyle "aradaki
-denizi kapatıp geçiş boğazları oluşturacak bir ada" istendi, köşe kısmının da adanın şekline uyması istendi. Köşe artık önceki dışa
-aktarımdaki (3 Aralık) dar dili izleyip güney güneybatıya incelen bir lob (589 piksel). Sahibin bu sürümde eklediği batıya kıvrık
-çengel ve küçük adacık kaldırıldı (388 piksel); güneydeki çıkıntı kaldı. Lobun ucundan aynı yönde uzanan bir ada çizildi (329
-piksel, yaklaşık 60 × 25 km, doruk 140 m). Ada ile lob, ada ile güneydeki çıkıntı arasında Öklid uzaklığıyla en az 3,5 piksel
-(yaklaşık 9 km) boğaz bırakıldı; kenar iri ölçekli gürültüyle kıvrılır, düz kesik olmaz.
+Sahibin işaretleri üzerine `burun.py` yeniden kuruldu. Önce uzun burun "çok sivri" bulundu. Ardından Merak görüntüsüyle "aradaki
+denizi kapatıp geçiş boğazları oluşturacak bir ada" istendi; sonra köşenin adanın şekline uyması, en son da adanın köşedeki
+sıranın devamı gibi olması istendi. Köşe artık önceki dışa aktarımdaki (3 Aralık) dar dili izleyip güney güneybatıya incelen bir
+lob (589 piksel, sırt 210 m'den uca alçalır). Sahibin bu sürümde eklediği batıya kıvrık çengel ve küçük adacık kaldırıldı (388
+piksel); güneydeki çıkıntı kaldı. Lobun ucundan aynı eksende güneye uzanan bir ada çizildi: 339 piksel, yaklaşık 60 × 20 km;
+sırtı 190 m'den güney ucuna doğru yarıya iner, sırt adanın doğu yanına yakındır (bakışımsız kesit). Ada ile lob arasında yaklaşık
+15 km, ada ile güneydeki çıkıntı arasında yaklaşık 8 km boğaz var. Boğaz sınırı Öklid uzaklığıyla en az 3,5 pikseldir. Kıyı üç
+ölçekli gürültüyle kıvrılır, ince diller açma işlemiyle silinir.
