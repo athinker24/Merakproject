@@ -29,8 +29,9 @@ ELIPS = (3655, 7830, 95.0, 105.0)   # merkez satır, sütun, yarı eksenler (sat
 TAB_CEVRE_PAY = 0.3           # taban: çevrenin ortancasına çekilir, yalnız bu payı kadar fazlası kalır
 TABAN_SIGMA = 25.0            # px: sahibin arazisinin yumuşatılmışı (yaklaşık 60 km)
 DOKU_SIGMA = 18.0             # px: kaynaktan alınan ince dokunun alt sınırı (daha geniş dalga taban sayılır)
-GENLIK = 0.9
-GENLIK_M = 1.0               # Mezopotamya çok düz; ince doku biraz büyütülür (yoksa yine tabaka)
+HP_TAVAN = 70.0               # m: ince doku yumuşak tavanı (sivri uç ve çizgiler yapay duruyordu)
+GENLIK = 0.8
+GENLIK_M = 2.2               # Mezopotamya çok düz; ince doku biraz büyütülür (yoksa yine tabaka)
 TAVAN_M = 420.0              # taban yumuşak tavanı: ova/plato çok yüksek durmasın (400 m sürekli düzlük yapmacıktı)
 KIYI_KM = 450.0               # kıyıdan bu uzaklıkta tam yükseklik
 KIYI_ORAN = 0.45              # kıyıda tabanın payı
@@ -59,10 +60,10 @@ def main():
     zlp2 = ndimage.gaussian_filter(zk, 10.0) / np.maximum(ndimage.gaussian_filter(kara.astype(float), 10.0), 1e-3)
     CEVRE_M = float(np.median(z[kara & (egim < EGIM_ESIK) & (zlp2 < 450) & (zlp2 > 250)]))
     w = np.clip((zlp2 - (CEVRE_M + 60.0)) / 120.0, 0, 1) * np.clip((EGIM_ESIK - egim) / 6.0, 0, 1)
-    w = ndimage.gaussian_filter(w, 8.0)
+    w = ndimage.gaussian_filter(w, 20.0)
     xg = xx_ + x0
     w *= np.clip((7945 - xg) / 25.0, 0, 1) * np.clip((xg - 7700) / 40.0, 0, 1)      # doğuda yarımadanın Apenin dokulu kısmı, batıda dağ duvarı
-    w = np.clip(w * 1.5, 0, 1); w = w * w * (3 - 2 * w)
+    w = np.clip(w * 1.3, 0, 1); w = w * w * (3 - 2 * w)
     w *= kara
     rng = np.random.default_rng(51)
     bk = [ndimage.gaussian_filter(rng.standard_normal(b.shape), 25.0) for _ in range(2)]
@@ -75,7 +76,8 @@ def main():
         dx = (xs - c_) * (-1.0 if ayna else 1.0)
         zz = (dx * PX - 1j * (ys - r_) * PX) / olcek
         zs = K.ornek(lo0 + zz.real / (111.32 * C), la0 + zz.imag / 110.6)
-        return ndimage.gaussian_filter(zs - ndimage.gaussian_filter(zs, DOKU_SIGMA), 1.0)
+        hp = ndimage.median_filter(zs - ndimage.gaussian_filter(zs, DOKU_SIGMA), size=3)      # ince çizgisel yapıları (nehir taraçası, kanal) at
+        return ndimage.gaussian_filter(HP_TAVAN * np.tanh(hp / HP_TAVAN), 0.8)
     hp_m = doku(KUTU_M, CAPA_M, OLCEK_M, True)
     hp_a = doku(KUTU_A, CAPA_A, OLCEK_A, False)
     wa = np.clip((xs - ANADOLU_X[0]) / (2 * ANADOLU_X[1]) + 0.5, 0, 1); wa = wa * wa * (3 - 2 * wa)
