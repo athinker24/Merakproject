@@ -349,3 +349,10 @@ Sonuç: 82 547 piksel karaya, 29 893 piksel denize döndü. Maske ile IoU 0,970 
 Yeni kara şeridi kıyıdan içeri yükselen yüzey ve aynalanmış doku alır (ortanca 7 m, %90 55 m). Sahibin Merak'ta bıraktığı bir
 piksellik kara benekleri (96 tane) maskede olmadığı için kalktı; 30 000 pikselden küçük ada sayısı 160'tan 28'e indi (22'si 20
 piksel ve üstü). Kıyı biçimlendirmesi yeni kıyıda 567 delta üretti.
+
+## 22. tur: v19, Doğu Havzası kuzey kıyısı yumuşatıldı (12 Aralık, "kıyı çok keskin, biraz yumuşat")
+
+`maske_kiyi.py` içinde `YUMUSAT` çokgeni (sahibin etiketli haritada çizdiği işaret; kıyı boyunca yaklaşık 700 km): maske kıyısı bu çokgende
+Gauss ile (σ 6 piksel 16k) yumuşatılır, kenarda 15 piksellik geçiş. Sivri diller kısalır, girintiler dolar; 656 piksel değişti (yaklaşık 2,5 piksel
+kayma), kıyının genel şekli aynı. Zincir baştan çalıştı. En yüksek 5500 m, atlas kara %10/%50/%90 67/567/1622 m. Yarımada (parça 7) Apenin
+dokusu isteği bu turda yapılmadı.

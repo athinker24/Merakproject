@@ -187,7 +187,7 @@
    "Doğu Havza Levhası"
   ],
   "tur": "yanal (Transform)",
-  "uzunluk_km_yaklasik": 2926,
+  "uzunluk_km_yaklasik": 2911,
   "aciklama": "iç denizin kuzey kıyısı: Doğu Havza batıya 0,5 cm/yıl, sınıra paralel kayma baskın (karışık, yaklaşık %46 yanal)",
   "beklenen_yaklasik_pay": {
    "yanal": 0.4,
@@ -229,7 +229,7 @@
    "Doğu Havza Levhası"
   ],
   "tur": "dalma (Subduction)",
-  "uzunluk_km_yaklasik": 1639,
+  "uzunluk_km_yaklasik": 1647,
   "aciklama": "Ada Hendeği: doğu iç deniz tabanı 6'nın altına dalıyor",
   "beklenen_yaklasik_pay": {
    "yanal": 0.18,

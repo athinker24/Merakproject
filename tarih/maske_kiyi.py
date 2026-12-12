@@ -22,6 +22,12 @@ Image.MAX_IMAGE_PIXELS = None
 ESIK_SIGMA = 0.6
 KORU = {"Batı köprüsü": (2650, 2960, 6560, 6800)}    # y0, y1, x0, x1 (16k); merkezi bu kutuda olan fark parçaları
 KORU_EN_AZ = 500                                     # piksel; daha küçük kıyı şeridi parçaları uygulanır
+# Sahibin işaretlediği keskin kıyı (12 Aralık: "kıyı çok keskin, biraz yumuşat"): etiketli haritadaki kırpıntıda (1329 × 715, başlangıç
+# maske (1434,0, 881,97), 2 katı ölçek) işaret çevresi; kıyı bu çokgende Gauss ile yumuşatılır, kenarda 15 piksellik geçiş.
+YUMUSAT = [(345, 215), (420, 240), (700, 300), (935, 380), (935, 470), (870, 485), (700, 480), (440, 420), (370, 380)]
+YUMUSAT_ORIGIN = (1434.03, 881.97)               # maske x, y
+YUMUSAT_SIGMA = 6.0
+YUMUSAT_GECIS = 15.0
 ADA_YARICAP = 30                                     # maske pikseli (ada_kiyi.py ile aynı)
 
 
@@ -35,6 +41,13 @@ def main():
     Y, X = np.mgrid[a0:a1, b0:b1].astype(np.float32)
     my, mx = geri(Y, X); del Y, X
     hedef = ndimage.map_coordinates(ndimage.gaussian_filter(m.astype(np.float32), ESIK_SIGMA), [my, mx], order=1, cval=0) > 0.5
+    from matplotlib.path import Path
+    pm = np.array([(YUMUSAT_ORIGIN[0] + cx / 2, YUMUSAT_ORIGIN[1] + cy / 2) for cx, cy in YUMUSAT])   # (x, y) maske
+    ic0 = Path(pm).contains_points(np.c_[mx.ravel(), my.ravel()]).reshape(mx.shape)
+    wy = ndimage.gaussian_filter(ic0.astype(np.float32), YUMUSAT_GECIS)
+    wy = np.clip(wy * 1.6, 0, 1); del ic0
+    hs = ndimage.gaussian_filter(hedef.astype(np.float32), YUMUSAT_SIGMA)
+    hedef = (wy * hs + (1 - wy) * hedef.astype(np.float32)) > 0.5
     ic = (my >= 0) & (my <= ny - 1) & (mx >= 0) & (mx <= nx - 1)
     lab, adlar = B.parca_etiket(ny, nx)
     d, (ii, jj) = ndimage.distance_transform_edt(~m, return_indices=True)

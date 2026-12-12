@@ -1,4 +1,5 @@
-Arazi ve kıyı değişti (v18, 12 Aralık), sahibin yeni Merak sürümü üzerine:
+Arazi ve kıyı değişti (v19, 12 Aralık), sahibin yeni Merak sürümü üzerine:
+- v19: İç Deniz'in kuzey kıyısında (Kaynak Sırası'nın güneyi) sivri kıyı dilleri yumuşatıldı; kıyı yer yer 2 ile 3 piksel (16k) oynadı.
 - v18: bütün dünyanın kıyısı sahibin ilk maskesine (maske.png) döndü; köprü bölgesi (Batı Körfezi ağzı ve Köprü Kıstağı) ve orta
   ada hariç. Kıyı çoğu yerde 1 ile 3 atlas pikseli dışarı çıktı, kıyı önündeki tek piksellik benekler kalktı. Kara payını ve
   kıyı kuşağındaki biyomları yeniden ölç.
@@ -18,7 +19,7 @@ Arazi ve kıyı değişti (v18, 12 Aralık), sahibin yeni Merak sürümü üzeri
 1. dunyam_heightmap.png → heightmap bloğundaki file yolu (data/work/dunyam_heightmap.png; tuvali _mk_heightmap.py üretiyorsa kaynak
    olarak bu paketle gelen Merak 16k dosyasını worldinfo/'ya koy ve tuvali yeniden üret, ikisi aynı araziyi verir). 4096 × 2048, 16 bit.
    Okyanus pikselleri aynen.
-2. heightmap_blogu.json → girdi/dunyam.json içindeki heightmap bloğunda yalnız max_elev_m (5470),
+2. heightmap_blogu.json → girdi/dunyam.json içindeki heightmap bloğunda yalnız max_elev_m (5500),
    elev_gamma (1.0) ve elev_curve (doğrusal) alanlarını değiştir.
 3. kabartma_kaynak.jpg → girdi/kabartma_kaynak.jpg (aynı çerçeve, yeni araziden).
 4. Kıyı değişti (v18: bütün kıyılar maskeye göre; kıstak, orta ada boğazı, adacıklar): akıntıları yeniden kur (_akinti_kur.py), sonra uret.py ve araziye bağlı katmanlar.
