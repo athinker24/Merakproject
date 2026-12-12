@@ -292,6 +292,16 @@ Denenen ve bırakılanlar: eksen boyunca çizilen sırt (sıranın dokusu kaydı
 tepeli kesitte uzantı kıyı sönümü yüzünden düz, yatay bir alt kenarla kesildi. Kabartının dağlıkta sönmesi uzantıdan sonraki
 yükseklikten hesaplanınca uzantının çevresinde mavi bir kama kaldı; bu düzeltildi, sönüm artık uzatmadan önceki yükseklikten.
 
-Kalan yöntem (`kiyi_kabart.sira_uzat`): sıranın kendi güneybatı ucu (merkez 2516, 7808; yarıçap 20 px, gürültülü) işaret yönünde
-(10, −15) px kaydırılıp üst üste bindirilir. Kopya ileri yarısında %70'e alçalır ve kıyıdan 4 ile 20 km arasında söner. Biçim, yamaç
-dokusu ve incelme sıranın kendisinden gelir. 605 piksel 50 m'den fazla yükseldi; kıyı ve deniz değişmedi.
+v15'te kullanılan yöntem ucun kaydırılmış kopyasıydı. Sahip: "sıra bölünmeden devam etsin, sen kesmişsin". Ucun kendi kuzey güney
+vadisi kopyayla yinelenmişti ve uzantı ana sıradan ayrı bir blok gibi kalmıştı. Ayrıca bir yazım hatası vardı: çıktıya yalnız
+kabartının değdiği pikseller yazılıyordu. Dağlıkta kabartı sıfır olduğundan uzantının dağ içindeki kısmı hiç yazılmıyor, orijinal
+alçak pikseller bir yarık olarak kalıyordu. Bu düzeltildi: uzatmanın değiştirdiği pikseller de yazılır.
+
+## 19. tur: v16, sıra ucu bükmeyle uzatıldı (12 Aralık)
+
+`kiyi_kabart.sira_uzat` artık sürekli bir bükme (sıvılaştırma) yapar. Her nokta, ucun çevresindeki bir çanla (σ 12 px)
+ağırlıklandırılarak (9, −15) px geriden örneklenir; en büyük gradyan 0,88 olduğu için katlanma olmaz. Sıra kendi ucunun biçimi ve
+dokusuyla uzar, hiçbir parça yinelenmez. Bükme yalnız yükseltir ve kıyıdan 4 ile 20 km arasında söner. Ucun küçük vadisi bükmeyle
+uzayıp ince bir yarık oluşturduğu için, bükülen alanda kapamanın 600 m'den derin bulduğu dar çukurlar (yarı genişlik 3 px) doldurulur;
+daha sığ yamaç dokusu kalır. Kopya, gri kapama (r 6; uzantıyı şişirdi) ve eksen sırtı denemeleri bırakıldı. 1444 piksel 50 m'den fazla
+yükseldi; kıyı ve deniz değişmedi.
