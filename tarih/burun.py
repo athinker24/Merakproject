@@ -17,14 +17,18 @@ from merak_birlestir import coz, kodla, S
 Image.MAX_IMAGE_PIXELS = None
 PENCERE = (3035, 3115, 7330, 7420)               # y0, y1, x0, x1 (16k)
 # Sahibin işaretleriyle sırası: (1) uzun burun "çok sivri"; (2) "aradaki denizi kapatıp geçiş boğazları oluşturacak bir ada";
-# (3) köşe "adanın şekline uygun" olsun; (4) "şu sıranın devamı gibi olsa"; (5) "bu onun devamı gibi gözükmüyor".
+# (3) köşe "adanın şekline uygun" olsun; (4) "şu sıranın devamı gibi olsa"; (5) "bu onun devamı gibi gözükmüyor";
+# (6) "hâlâ bıçakla kesilmiş gibi": boğazın iki yakası INCELME_PX boyunca burun gibi incelir, boğaz verev ve daha geniş.
 # Son biçim: köşedeki sıranın güneybatı ucundan güneye tek bir sırt çizilir (aynı genişlik, aynı doku), sonra bu sırt dar ve kıvrık
 # bir boğazla kesilir; sırt boğaza doğru eğer gibi alçalır ve öbür yanda yeniden yükselir. Güney parça (ada) ile güneydeki çıkıntı
 # arasında da en az BOGAZ px boğaz kalır.
 EKSEN = [(3046, 7410, 11.0), (3058, 7404, 10.0), (3070, 7401, 9.0), (3082, 7401, 8.5), (3088, 7400, 8.0), (3094, 7396, 7.0),
          (3100, 7394, 5.5), (3107, 7391, 3.0)]                     # (y, x, yarı genişlik px); önceki dışa aktarımdaki dar dili içine alır
 KANAL = (3077.5, 7400.0)                         # boğazın sırtı kestiği nokta
-KANAL_YARI = 1.8                                 # px; boğaz genişliği yaklaşık 2 × 1,8 × 2,46 ≈ 9 km
+KANAL_YARI = 2.3                                 # px; boğaz genişliği yaklaşık 2 × 2,3 × 2,46 ≈ 11 km
+KANAL_VEREV = 0.2                               # boğaz eksene dik değil, verev
+INCELME_PX = (11.0, 14.0)                         # boğaza doğru incelme boyu: kuzey (lob), güney (ada), px
+INCELME_UC = 0.28                                # boğaz kıyısında kalan genişlik payı
 SIRA_KAYMA = (-50, 20)                           # yükseklik kaynağı (y + dy, x + dx): sıranın güneybatı ucundaki sırt çizgisi
 SIRA_OLCEK = 1.0
 BOGAZ = 3                                        # güneydeki çıkıntıyla arasındaki en dar boğaz, px
@@ -59,10 +63,16 @@ def main():
     nz = ndimage.gaussian_filter(rng.standard_normal(yy.shape), 1.6); nz /= nz.std()
     nm = ndimage.gaussian_filter(rng.standard_normal(yy.shape), 2.5); nm /= nm.std()
     nb = ndimage.gaussian_filter(rng.standard_normal(yy.shape), 4.0); nb /= nb.std()
+    # boğaza doğru iki yan da burun gibi incelir (12 Aralık, "hâlâ bıçakla kesilmiş gibi": geniş sırtın dik kesilmesi
+    # iki düz, paralel kıyı bırakıyordu). Kuzeyde uzun, güneyde kısa incelme; boğaz verev.
+    ak0 = a - a0 + 1.5 * np.clip(nb, -2, 2) + KANAL_VEREV * (xx - KANAL[1])
+    L_ = np.where(ak0 < 0, INCELME_PX[0], INCELME_PX[1]) * (1 + 0.25 * np.clip(nm, -2, 2))
+    q = np.clip(np.abs(ak0) / L_, 0, 1)
+    w = w * (INCELME_UC + (1 - INCELME_UC) * q * q * (3 - 2 * q))
     sirt = d < w * (1 + 0.15 * np.clip(nz, -2, 2) + 0.28 * np.clip(nm, -2, 2) + 0.15 * np.clip(nb, -2, 2))
     sirt = ndimage.binary_opening(sirt, iterations=1)
     # boğaz: sırtı eksene dik kesen, kıvrık kanal
-    ak = a - a0 + 1.5 * np.clip(nb, -2, 2) + 0.05 * (xx - KANAL[1])                       # hafif verev
+    ak = ak0
     kanal = (np.abs(ak) < KANAL_YARI * (1 + 0.2 * np.clip(nm, -2, 2))) & (d < w * 2.2)
     burun = sirt & (ak < 0) & ~kanal
     ada = sirt & (ak > 0) & ~kanal

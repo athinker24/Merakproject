@@ -27,14 +27,14 @@
    ]
   }
  ],
- "kaynakta_deniz_payi": 0.295,
- "parca_sayisi": 16,
- "kara_piksel": 104066,
+ "kaynakta_deniz_payi": 0.294,
+ "parca_sayisi": 17,
+ "kara_piksel": 103974,
  "yukseklik_yuzdelik_10_50_90_99": [
-  44,
-  215,
-  833,
-  1453
+  28,
+  180,
+  796,
+  1425
  ],
  "en_yuksek_m": 2404
 }

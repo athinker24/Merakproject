@@ -7,7 +7,8 @@ yalnız benzerlik dönüşümüyle; ince levha bükmesi denendi, noktalar tek ö
   orta ve kuzey gövde: Teselya, Pindos, Agrafa (dönmesiz)
   doğu: Eğriboz, Boeotia, Attika, Othrys (43° döndürülmüş; Eğriboz doğu kol boyunca, Kafireas kolun güney ucunda)
 Bölgeler kutularla, gürültüyle kıvrılan 80 piksellik geçişlerle birleşir. Kaynaktaki deniz kaynak sınıfının ayna dolgusuyla dolar
-(pay raporlanır). Tüm alan yaklaşık 15 km gürültüyle bükülür (kopya olmasın). Kıyıdan 30 km içeriye rampa.
+(pay raporlanır). Tüm alan yaklaşık 15 km gürültüyle bükülür (kopya olmasın). Kıyıdan içeri 25 ile 55 km gürültülü genişlikte rampa; kıyıda yüksekliğin %6'sı kalır (12 Aralık, sahip: "hâlâ bıçakla
+kesilmiş gibi": önceki 30 km ve %30 taban dağları kıyıda kesiyordu).
 Kullanım: python3 yunan_ada.py GIRDI_16k.png CIKTI_16k.png
 """
 import json, sys
@@ -37,7 +38,12 @@ BOLGELER = [
 ]
 SINIR_BUKME_PX = 20.0
 CARPAN = 0.9                                      # Olimpos 2917 m → yaklaşık 2600 m
-KIYI_RAMPA_KM = 30.0
+KIYI_RAMPA_KM = (25.0, 55.0)                     # kıyıdan içeri yumuşak rampa genişliği (gürültüyle bu aralıkta)
+KUCUK_ADA_KM = 25.0                              # iç genişliği (kıyıya en uzak nokta) bundan küçük parçalar ada sayılır
+ADA_TEPE = (40.0, 45.0, 750.0)                   # ada tepe hedefi: 40 m + 45 m/km iç genişlik, en çok 750 m (Kitira 506, Andikitira 378)
+YEREL_RAMPA = 0.9                                # rampa genişliği en çok yerel iç genişliğin bu katı
+YEREL_PENCERE_PX = 25                            # yerel iç genişliğin ölçüldüğü pencere (yaklaşık 60 km)
+KIYI_TABAN = 0.06                                # kıyıdaki pikselde kalan yükseklik payı (önceki 0,3 dağları bıçakla kesiyordu)
 BUKME_PX = 6.0
 
 
@@ -94,8 +100,23 @@ def main():
     z = np.zeros(b.shape); z[ii, jj] = h
     # kıyıya rampa (yalnız karada)
     dk = ndimage.distance_transform_edt(kara) * PX
-    u = np.clip(dk / KIYI_RAMPA_KM, 0, 1)
-    z = np.where(hedef, np.maximum(z * (0.3 + 0.7 * u * u * (3 - 2 * u)), 2.0), 0.0)
+    gr = ndimage.gaussian_filter(rng.standard_normal(b.shape), 15.0); gr = (gr - gr.min()) / (gr.max() - gr.min())
+    R = KIYI_RAMPA_KM[0] + (KIYI_RAMPA_KM[1] - KIYI_RAMPA_KM[0]) * gr
+    # küçük adalarda rampa adanın kendi genişliğine göre daralır ve tepe Ege adası boyuna getirilir; yoksa ada düz kalır
+    # dar yarımadalarda da rampa yerel genişliğe göre daralır (yoksa dar dil baştan sona kıyı rampasında kalır, düz görünür)
+    R = np.minimum(R, np.maximum(4.0, YEREL_RAMPA * ndimage.maximum_filter(dk, size=YEREL_PENCERE_PX)))
+    Lc, nc = ndimage.label(hedef)
+    ic = ndimage.maximum(dk, Lc, np.arange(1, nc + 1))
+    for c in range(1, nc + 1):
+        if ic[c - 1] >= KUCUK_ADA_KM: continue
+        m = Lc == c
+        R[m] = np.minimum(R[m], max(4.0, 0.9 * ic[c - 1]))
+        hedef_tepe = min(ADA_TEPE[0] + ADA_TEPE[1] * ic[c - 1], ADA_TEPE[2])
+        t = np.percentile(z[m], 95)
+        if t < hedef_tepe:   # alçak kaynak: tabanı koru, kabartıyı büyüt
+            z[m] = z[m].min() + (z[m] - z[m].min()) * (hedef_tepe - z[m].min()) / max(t - z[m].min(), 20.0)
+    u = np.clip(dk / R, 0, 1)
+    z = np.where(hedef, np.maximum(z * (KIYI_TABAN + (1 - KIYI_TABAN) * u * u * (3 - 2 * u)), 2.0), 0.0)
     out = G.copy()
     out[y0:y1, x0:x1] = np.where(hedef, kodla(z).astype(np.int32), b)
     Image.fromarray(out.astype(np.uint16)).save(sys.argv[2])

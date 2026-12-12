@@ -228,3 +228,22 @@ uygulanırsa sahibin boğazı kapanır, adacıklar yer değiştirir.
 `yunan_ada.py`: orta adanın ve adacıklarının yüksekliği Yunanistan'dan sıfırdan kuruldu (kıyı değişmedi). Ayrıntı betik başında.
 Kaynakta deniz payı %29,5 (çoğu körfez ve iç deniz şeritleri); kara %10/%50/%90/%99 44/215/833/1453 m, en yüksek 2404 m.
 Zincir: ada_kiyi → bogaz_delik → burun → yunan_ada → adacik → merak_kiyi.
+
+## 16. tur: v13, köşe boğazı ve kıyı inişi (12 Aralık, "hâlâ bıçakla kesilmiş gibi")
+
+İki neden ölçüldü. Birincisi geometri: `burun.py` sırtı tam genişlikte dik bir kanalla kesiyordu; lobun ucu ile adanın kuzey ucu
+yaklaşık 14 piksel genişlikte, birbirine paralel iki düz kıyıydı. Şimdi iki yan boğaza doğru incelir (lob 11 px, ada 14 px boyunca,
+uçta genişliğin %28'i kalır), boğaz verev (0,2) ve yarı genişliği 2,3 px. İkincisi yükseklik: `yunan_ada.py` kıyıda kaynak
+yüksekliğin %30'unu bırakıyordu (rampa 30 km); Mora dağları kıyıda kesiliyordu. Şimdi kıyıda %6 kalır, rampa 25 ile 55 km
+gürültülü genişlikte, dar dillerde ve küçük adalarda yerel iç genişliğin 0,9 katına daralır. İç genişliği 25 km'den az olan
+adaların tepesi 40 m + 45 m/km iç genişlik (en çok 750 m) hedefine getirilir; önceki sürümde burun adası düz ve özelliksizdi.
+
+Ada 6 ve adacıkları, kıyıdan uzaklık bantlarında yükseklik ortancası / %90 / %99 (m):
+
+| Bant | Sahibin üslubu (s2d) | v12 | v13 |
+|---|---|---|---|
+| 0 ile 3 km | 3 / 23 / 138 | 18 / 68 / 134 | 19 / 71 / 151 |
+| 3 ile 6 km | 4 / 43 / 281 | 44 / 171 / 338 | 31 / 116 / 243 |
+| 6 ile 12 km | 6 / 87 / 445 | 85 / 315 / 582 | 64 / 231 / 442 |
+| 12 ile 25 km | 20 / 192 / 536 | 163 / 553 / 1022 | 145 / 489 / 876 |
+| 25 ile 50 km | 98 / 268 / 635 | 300 / 887 / 1462 | 289 / 874 / 1479 |
