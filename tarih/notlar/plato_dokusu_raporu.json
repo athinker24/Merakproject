@@ -1,0 +1,20 @@
+{
+ "duzluk_piksel": 41790,
+ "once_p10_50_90_99": [
+  514,
+  635,
+  775,
+  1017
+ ],
+ "sonra_p10_50_90_99": [
+  314,
+  388,
+  464,
+  648
+ ],
+ "once_yerel_kabartma_p50_m": 7.5,
+ "sonra_yerel_kabartma_p50_m": 9.4,
+ "cevre_ortanca_m": 379,
+ "kaynak": "Mezopotamya (ayna) ve İç Anadolu (doğu uç)",
+ "olcek": 2.0
+}
