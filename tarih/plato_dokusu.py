@@ -23,6 +23,7 @@ PENCERE = (3300, 3900, 7560, 8040)
 # (Konya ovası, Kapadokya; aynasız). Sahibin isteği: "ön ovayı Mezopotamya + doğu ucunda Anadolu tarzı dene".
 KUTU_M = (38.0, 49.0, 30.0, 38.0); CAPA_M = ((3600, 7800), (34.0, 43.5)); OLCEK_M = 2.0
 KUTU_A = (30.0, 38.5, 36.5, 40.8); CAPA_A = ((3600, 7900), (38.4, 33.5)); OLCEK_A = 2.0
+CAPA_N = ((3440, 7780), (39.5, 32.0))   # kuzey uç: kaynak kutusunun içinde kalsın (üst kenar 40,8°K aşılınca dolgu düz kalıyordu)
 ANADOLU_X = (7835.0, 60.0)       # sütun, geçiş yarı genişliği: bunun doğusu Anadolu dokusu
 KUTU = KUTU_M; CAPA = CAPA_M; OLCEK = OLCEK_M
 ELIPS = (3655, 7830, 95.0, 105.0)   # merkez satır, sütun, yarı eksenler (satır, sütun)
@@ -83,9 +84,11 @@ def main():
         return ndimage.gaussian_filter(HP_TAVAN * np.tanh(hp / HP_TAVAN), 0.5)
     hp_m = doku(KUTU_M, CAPA_M, OLCEK_M, True)
     hp_a = doku(KUTU_A, CAPA_A, OLCEK_A, False)
+    hp_n = doku(KUTU_A, CAPA_N, OLCEK_A, False)
     wa = np.clip((xs - ANADOLU_X[0]) / (2 * ANADOLU_X[1]) + 0.5, 0, 1); wa = wa * wa * (3 - 2 * wa)
     wy = np.clip((3560.0 - ys) / 90.0, 0, 1); wy = wy * wy * (3 - 2 * wy)      # kuzey uç da Anadolu dokulu (çok yumuşak duruyordu)
     wa = np.maximum(wa, wy)
+    hp_a = (1 - wy) * hp_a + wy * hp_n
     hp = (1 - wa) * hp_m * GENLIK_M + wa * hp_a * GENLIK
     dk = ndimage.distance_transform_edt(kara) * PX
     f = KIYI_ORAN + (1 - KIYI_ORAN) * np.clip(dk / KIYI_KM, 0, 1) ** 0.8
