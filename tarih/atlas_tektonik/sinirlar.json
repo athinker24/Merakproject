@@ -131,10 +131,10 @@
    "Uzun Yarımada Bloğu"
   ],
   "tur": "ayrılma (Divergent)",
-  "uzunluk_km_yaklasik": 3088,
+  "uzunluk_km_yaklasik": 3041,
   "aciklama": "Güneydoğu Kanalı: 22 MYÖ'den beri açılan yarık, kuzeyinde okyanus kabuğu (Kızıldeniz benzeri)",
   "beklenen_yaklasik_pay": {
-   "yanal": 0.24,
+   "yanal": 0.23,
    "yaklasma": 0.04,
    "ayrilma": 0.73
   }

@@ -34,15 +34,15 @@
    ],
    "sira": 6,
    "tohum_16k_px": [
-    8554,
-    3330
+    8550,
+    3332
    ],
    "renk": [
     120,
     190,
     110
    ],
-   "kara_payi_cercevede": 0.556
+   "kara_payi_cercevede": 0.554
   },
   "Orta Blok": {
    "kimlik": 3,
@@ -76,15 +76,15 @@
    ],
    "sira": 4,
    "tohum_16k_px": [
-    8128,
-    3756
+    8122,
+    3742
    ],
    "renk": [
     240,
     230,
     120
    ],
-   "kara_payi_cercevede": 0.239
+   "kara_payi_cercevede": 0.253
   },
   "Ada Bloğu": {
    "kimlik": 5,

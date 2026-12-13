@@ -221,9 +221,9 @@ Kuzey Levhası sabit; yön pusula açısı; hız cm/yıl. Tohum: levhanın için
 | kimlik | levha | kapsam | yön | hız | doğu, kuzey | tohum |
 |---|---|---|---|---|---|---|
 | 1 | Kuzey Levhası | 1, 2 (şerit dahil), 4; Köprü Kıstağı; iç denizin batısı; kuzey, batı ve güney sahanlıkları | sabit | 0.0 | [0.0, 0.0] | [7272, 2440] |
-| 2 | Doğu Dil Levhası | 3 ve doğu kıyısının önü, Doğu Hendeği'ne kadar | 0° | 1.8 | [np.float64(0.0), np.float64(1.8)] | [8554, 3330] |
+| 2 | Doğu Dil Levhası | 3 ve doğu kıyısının önü, Doğu Hendeği'ne kadar | 0° | 1.8 | [np.float64(0.0), np.float64(1.8)] | [8550, 3332] |
 | 3 | Orta Blok | 5 (Sarı Sıradağları'nın doğu şeridi, Sarı Ön Havzası) | 270° | 2.8 | [np.float64(-2.8), np.float64(-0.0)] | [7816, 3844] |
-| 4 | Uzun Yarımada Bloğu | 7 (Uzun Yarımada) | 315° | 4.6 | [np.float64(-3.25), np.float64(3.25)] | [8128, 3756] |
+| 4 | Uzun Yarımada Bloğu | 7 (Uzun Yarımada) | 315° | 4.6 | [np.float64(-3.25), np.float64(3.25)] | [8122, 3742] |
 | 5 | Ada Bloğu | 6 (iç denizdeki ada) | 180° | 0.7 | [np.float64(0.0), np.float64(-0.7)] | [7626, 2910] |
 | 6 | Doğu Havza Levhası | iç denizin doğusu ve güneyi (eski Mor Okyanusu kalıntısı) | 270° | 0.5 | [np.float64(-0.5), np.float64(-0.0)] | [7960, 3018] |
 | 7 | Doğu Okyanusu Levhası | Doğu Hendeği'nin dışındaki okyanus | 270° | 6.5 | [np.float64(-6.5), np.float64(-0.0)] | [12548, 4036] |
@@ -248,7 +248,7 @@ Batı Okyanusu, Kutup ve Güney Okyanusu levhaları (8, 9, 10) yer tutucudur: ha
 | Doğu Dil Levhası / Doğu Okyanusu Levhası | dalma (Subduction) | 3377 | Doğu Hendeği: Doğu Okyanusu 3'ün altına dalıyor; Doğu Yay Dağları |
 | Kuzey Levhası / Güney Okyanusu Levhası | ayrılma (Divergent) | 3298 | güney okyanus sırtı (uzak) |
 | Kuzey Levhası / Ada Bloğu | ayrılma (Divergent) | 3278 | Ada'nın çevresi: ada güneye çekilirken kuzey kolu ayrılma (yay ardı gerilmesi), batı ve doğu kolları yanal |
-| Doğu Dil Levhası / Uzun Yarımada Bloğu | ayrılma (Divergent) | 3088 | Güneydoğu Kanalı: 22 MYÖ'den beri açılan yarık, kuzeyinde okyanus kabuğu (Kızıldeniz benzeri) |
+| Doğu Dil Levhası / Uzun Yarımada Bloğu | ayrılma (Divergent) | 3041 | Güneydoğu Kanalı: 22 MYÖ'den beri açılan yarık, kuzeyinde okyanus kabuğu (Kızıldeniz benzeri) |
 | Kuzey Levhası / Doğu Dil Levhası | kıta çarpışması (Continental collision) | 3029 | Mor Sıradağları: 3, 2'nin altına giriyor (Himalaya benzeri, 50 MYÖ'den beri) |
 | Doğu Okyanusu Levhası / Kutup Levhası | dalma (Subduction) | 3002 |  |
 | Kuzey Levhası / Orta Blok | kıta çarpışması (Continental collision) | 2938 | Sarı Sıradağları: 5, 4'ün altına giriyor (Zagros benzeri, 8 MYÖ'den beri) |
