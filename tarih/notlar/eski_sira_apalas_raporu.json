@@ -1,0 +1,18 @@
+{
+ "doku": "apalas",
+ "kara_farki_px": 0,
+ "deniz_degisen_px": 0,
+ "degisen_px": 43441,
+ "sira_alani_px": 39979,
+ "once_ort_p95_maks": [
+  665,
+  1019,
+  1746
+ ],
+ "sonra_ort_p95_maks": [
+  803,
+  1232,
+  1746
+ ],
+ "kaynak_deniz_payi": 0.0
+}
