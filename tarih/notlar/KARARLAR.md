@@ -91,3 +91,7 @@ Sahip Merak'taki ana haritaya (dunyam_ana_16k) 1'in güney kıyısı ile 4'ün k
 ekledi (16k'da 3328 piksel, yükseklik %10/%50/%90: 82/231/397 m). Başka kara değişikliği yok. Hikâyeye 3 MYÖ olayı olarak işlendi:
 Sarı çarpışmasının 4'ü kuzeye sıkıştırması ve makas yarığının en dar yerindeki tortu; Panama benzeri. İç denizin batı okyanusuna
 bağlantısı kesildi; iç deniz yalnız güneydoğu kanalıyla açık denize bağlı. Kıstak 1 ve 4 ile aynı (Kuzey) levhada; levha sınırı değil.
+
+## 13 Aralık: eski çarpışma sırası ve tarih
+- Uzun Yarımada'nın çarpışması `olaylar.py`'de 6 MYÖ'den 40 MYÖ (çarpışma) ve 30 MYÖ (sıra aşınır) olarak çekildi; `HIKAYE.md` yeniden üretildi (Mor çarpışması dönemine yazıldı). Sahibin kararı. Hikâye uyarısı (seçimim, sahibe söylendi): 7 20 MYÖ'de kanal fayıyla 5'in güney ucundan kesilen bloktu; olay metni "7'yi oluşturacak kıta parçası 5'e çarpar, sıra sonradan 7 ile 5 arasındaki eski dikiş olarak kalır" diye yazıldı. Landform tablosundaki "Uzun Yarımada Sırtı" (7'nin kendi sırtı, 3 MYÖ) bu olayla karıştırılmasın; ayrı kaldı.
+- 6 numaralı ada için gerçek topografya adayları `ada_adaylar.py` ile üretildi (Sulawesi, Ege, Filipinler); seçim sahibin.

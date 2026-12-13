@@ -1,0 +1,29 @@
+{
+ "Sulawesi": {
+  "iou": 0.456791846991484,
+  "donme": 255.8001164457237,
+  "olcek": 1.5313409555268842,
+  "ayna": false,
+  "kaynak_deniz_payi": 0.4650312029266193,
+  "maks": 3172.4482421875,
+  "ortanca": 197.1256866455078
+ },
+ "Ege (Yunanistan ve Batı Anadolu)": {
+  "iou": 0.4810326659641728,
+  "donme": 356.666350939496,
+  "olcek": 1.111045786498621,
+  "ayna": false,
+  "kaynak_deniz_payi": 0.4042546650680931,
+  "maks": 2734.69384765625,
+  "ortanca": 231.22451782226562
+ },
+ "Filipinler (Visayas, Mindanao)": {
+  "iou": 0.4308758664146188,
+  "donme": 76.18356273126803,
+  "olcek": 1.795488601972251,
+  "ayna": false,
+  "kaynak_deniz_payi": 0.44243598020228103,
+  "maks": 2668.935791015625,
+  "ortanca": 124.99329376220703
+ }
+}

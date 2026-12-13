@@ -169,11 +169,13 @@ Süper kıta batıdan ve güneyden yarıldı. 190 milyon yıl önce 1 ile 4'ün 
 - **45 MYÖ, Mor Sıradağları yükselir:** Doğu kesimde hızlı kalınlaşma.
 - **42 MYÖ, Ön ova çöker:** 3'ün kuzeyi sıradağın yükü altında esner; Mor Ön Ovası oluşur.
 - **40 MYÖ, Şerit Yaylası yükselir:** Sıradağların arkasında kabuk biraz kalınlaşır; Şerit dikişleri yeniden sıkışır.
+- **40 MYÖ, Uzun Yarımada çarpışması:** 7'yi oluşturacak kıta parçası 5'in doğu kenarına çarpar; ikisinin arasında platonun doğu ucu boyunca kuzey güney bir sıra yükselir (Ural benzeri çarpışma kuşağı).
 - **38 MYÖ, Doğu Düğümü:** Doğu köşede sıkışma düğümü; nehirler keskin dirsekler yapar.
 - **35 MYÖ, Batı ucu kapanır:** Çarpışma üçgen koya ulaşır; koy kapanmamış ön ülke denizi olarak kalır.
 - **32 MYÖ, Doğu iç deniz kuşatılır:** Yeni Mor Okyanusu'nun kalıntısı iç denizde kapana kısılır.
 - **30 MYÖ, Tuzak Çanağı kalkar:** Sıkışma kuzeye iletilir; sert Kır Çekirdeği kıvrılmadan bütün olarak yaklaşık 1 km yükselir, kenarındaki eski dikişler Çanak Sıraları olur, batısında 2 milyar yıllık Kaynak dikişi yeniden sıkışıp Kaynak Sırası'nı yükseltir; ortası düz kalır, dört yanı kapalı bir bozkır çanağı (Tarım benzeri).
 - **30 MYÖ, Derin Göl Yarığı:** 2'nin içinde çarpışmanın uzak etkisiyle kuzeydoğu güneybatı uzanan yarık açılır.
+- **30 MYÖ, Eski sıra aşınır:** Çarpışma durur; sıra uzun aşınmayla bugünkü alçak ve geniş haline iner (plato yüksekliğinin en çok 250 ile 300 m üstü). 22 MYÖ'de 5 kopar, 20 MYÖ'de kanal fayı 5'in güney ucunu keser ve 7 olarak kuzeybatıya kayar; sıra 7 ile 5 arasındaki eski dikiş olarak kalır.
 - **28 MYÖ, Uzak Sıra ve Kum Havzası:** Eski dikişler boyunca yeniden yükselme; arada çöküntü havzası.
 - **26 MYÖ, Kaçış Bloğu:** 2'nin güneydoğu köşesi Büyük Kaçış Fayı boyunca doğuya kaymaya başlar.
 
@@ -194,7 +196,6 @@ Doğu iç denizin okyanus tabanı 6'nın altına dalmaya başladı ve dalan levh
 - **8 MYÖ, Sarı çarpışması:** 5'in güney ucu 4'e çarpar; çarpışma kuzeye ilerler.
 - **8 MYÖ, Kanalda okyanus kabuğu:** Güneydoğu kanalının kuzeyinde deniz tabanı yayılması.
 - **6 MYÖ, Doğu Hendeği dolar:** Doğu Yay Dağları'ndan inen tortu, 3'ün doğu kıyısı önündeki hendeği güneyde doldurur; dalma sürer ama açık oluk yalnız 3'ün kuzeydoğu açığında kalır (bugün en derin yaklaşık 6,5 km). Barbados ve Makran gibi tortuyla örtülü dalma.
-- **6 MYÖ, Uzun Yarımada sırtı yükselir:** 7'nin 5'e bastırmasıyla dar sırt.
 - **5 MYÖ, Sarı Sıradağları hızla yükselir:** Genç, dik, hızla aşınan dağlar; Tayvan benzeri.
 - **4 MYÖ, Mor Sıradağları bugünkü yüksekliğinde:** En yüksek doruk 6,4 km (atlas çözünürlüğünde 5,5 km), sırt çoğunlukla 4 ile 5 km; arkadaki yayla ortalama 1 km.
 - **3 MYÖ, Köprü Kıstağı kapanır:** 1 ile 4 arasındaki boğaz, Köprü Dağları'nın doğusunda, Batı Körfezi'nin doğu ağzında 1'in güney kıyısını 4'ün kuzey kıyısına bağlayan dar bir kara şeridiyle kapanır (Panama benzeri): Sarı çarpışmasının 4'ü kuzeye sıkıştırması ve makas yarığının en dar yerinde biriken tortu. İç denizin batı okyanusuna bağlantısı kesilir; Batı Körfezi okyanusun bir körfezi olarak kalır, iç deniz yalnız güneydoğu kanalıyla açık denize bağlanır. 1 ile 4 arasında kara canlıları geçişi başlar.
