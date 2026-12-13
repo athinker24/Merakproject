@@ -394,3 +394,11 @@ Sonuç: tepe 2000 ile 3500 m, batı ucu 90 px'te ana sıraya iniyor, doğu ucu 1
 BİLİNMİYOR; atlas oturumu ölçecek. Kıyı ve deniz değişmedi; 23 929 piksel değişti, hepsi pencere içinde.
 
 v22b: sahibin işareti, sıra ile ana sıra eteği arasında (x 7840 ile 7940) boşluk kaldığını gösterdi. `yagmur_sirasi_bati.py` mevcut kıyı sırtı çizgisini (y≈2530 ile 2550, kıyıdan ~55 px içeride) izleyerek aynı Pontus dokulu sırtı batıya uzattı; önce kıyıya (d0=9) koyulan sürüm kıyıyı uçurum yaptı, elendi. v22 ile piksel bazında maksimum alındı; kara farkı 0, 8 397 piksel değişti. Başka yere dokunulmadı.
+
+## 26. Dinar tipi kuşak (v23, 13 Aralık)
+
+Sahip v22b'yi "çok yapay" buldu; hikâye için `MIKRO_LEVHA_ONERISI.md` yazıldı ve onaylandı ("Dinar tipi kuşağı kur"). `dinar_kusagi.py`, v21 girdisinden (v22 ve v22b
+sıraları atıldı) gerçek Dinar Dağları DEM'ini (AWS z8, Dubrovnik kıyısı hizası, +23,5° döndürme, yükseklik 500 m üstünde 2,2 kat) 16k x 7830 ile 8100'e
+yerleştirir; kıyıdan 6 ile 55 px içeride ağırlık açılır, doğuda 70 px'te söner. Elenenler: coğrafi eşleme bütün kıyı için (Dinar kıyısı
+GD'ya uzanıyor, bizimki D'ya; spiral çizgiler), kıyı uzaklığına göre kaynak kaydırma (körfez çevresinde kıvrım ve yarık dokusu), kuzeyi alçaltan
+(%80 tabanlı) karışım. Kuşak 25 km tırmanışı x 7860 ile 8020 arası 405 ile 1074 m. 27 537 piksel değişti, kara farkı 0. Yağış sonucu bilinmiyor.
