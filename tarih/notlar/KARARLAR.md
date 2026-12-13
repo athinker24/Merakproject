@@ -95,3 +95,7 @@ bağlantısı kesildi; iç deniz yalnız güneydoğu kanalıyla açık denize ba
 ## 13 Aralık: eski çarpışma sırası ve tarih
 - Uzun Yarımada'nın çarpışması `olaylar.py`'de 6 MYÖ'den 40 MYÖ (çarpışma) ve 30 MYÖ (sıra aşınır) olarak çekildi; `HIKAYE.md` yeniden üretildi (Mor çarpışması dönemine yazıldı). Sahibin kararı. Hikâye uyarısı (seçimim, sahibe söylendi): 7 20 MYÖ'de kanal fayıyla 5'in güney ucundan kesilen bloktu; olay metni "7'yi oluşturacak kıta parçası 5'e çarpar, sıra sonradan 7 ile 5 arasındaki eski dikiş olarak kalır" diye yazıldı. Landform tablosundaki "Uzun Yarımada Sırtı" (7'nin kendi sırtı, 3 MYÖ) bu olayla karıştırılmasın; ayrı kaldı.
 - 6 numaralı ada için gerçek topografya adayları `ada_adaylar.py` ile üretildi (Sulawesi, Ege, Filipinler); seçim sahibin.
+
+### 13 Aralık, 6 numaralı ada: hikâyeye uyumlu karşılık
+- Hikâye (olaylar.py, İç deniz evresi): dalma ve geri çekilme, üstte gerilme, parmak biçimli horst ve graben, güneyde yay volkanları. Bu Ege'nin kendi kurgusu; Sulawesi (çarpışma ve ofiyolit birleşmesi) ve Filipinler (yanal fay ağırlıklı) hikâyeye uymuyor. Seçimim: Ege.
+- `ada_doku.py` (Ege ince rölyefini adaya ekler) denendi: ana düzen yumuşatılınca bulanık, mevcut doku üstüne eklenince benekli çıktı (kaynak ile ada IoU 0,48, sırtlar parmaklarla hizalı değil). Harita dosyasına uygulanmadı; v27 geçerli.

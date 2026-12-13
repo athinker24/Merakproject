@@ -93,4 +93,5 @@ def main():
     json.dump({k: {kk: vv for kk, vv in v.items() if kk != "zs"} for k, v in sonuc.items()}, open("notlar/ada_adaylari_raporu.json", "w"), ensure_ascii=False, indent=1)
 
 
-main()
+if __name__ == "__main__":
+    main()
