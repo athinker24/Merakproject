@@ -421,4 +421,4 @@ Ada 6: ada_horst.py; parmak eksenleri kara maskesinden, horst parmak genişliği
 Boğaz adası: ada_bogaz.py; sahibin yeşil çokgenine (atlas ekran görüntüsü, ekranın 3,2 ile 3,4 katı 16k piksel) en iyi oturan döndürme ve ölçek (uyum 0,80), kıyı bilerek değişti (notlar/ada_bogaz_raporu.json).
 
 ## 30. Ada yayı volkanları (v29, 13 Aralık)
-ada_yay.py; sahibin ekranda kırmızıyla işaretlediği üç yer (sol ada, adacık, büyük adanın kuzeydoğusu) 16k'ya eşlendi (ölçek 2,05 ekran pikseli / 16k pikseli; parça 13, 17, 18 merkezleriyle doğrulandı). Koniler yalnız mevcut karada, yeni ada yok (notlar/ada_yay_raporu.json).
+ada_yay.py; sahibin ekranda kırmızıyla işaretlediği üç yer (sol ada, adacık, büyük adanın kuzeydoğusu) 16k'ya eşlendi (ölçek 2,05 ekran pikseli / 16k pikseli; parça 13, 17, 18 merkezleriyle doğrulandı). Gerçek volkan DEM dokusu (Rainier, Adams, St. Helens), yalnız mevcut karada, yeni ada yok; ilk sentetik koni elendi (notlar/ada_yay_raporu.json).

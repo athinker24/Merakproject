@@ -1,10 +1,14 @@
 {
  "volkanlar": [
   {
-   "ad": "büyük volkan",
+   "ad": "büyük volkan (Rainier)",
    "piksel": 1848,
    "once": 424.2571105957031,
-   "sonra": 1425.0,
+   "sonra": 1591.981455295623,
+   "kaynak_tepe_m": 4187.08447265625,
+   "kaynak_taban_m": 955.81201171875,
+   "dikey_olcek": 0.46421340107917786,
+   "yatay_kucultme": 0.9564801530368244,
    "zirve": [
     3133,
     7665
@@ -12,10 +16,14 @@
    "yaricap_km": 41.82
   },
   {
-   "ad": "sol ada volkanı",
+   "ad": "sol ada volkanı (Adams)",
    "piksel": 704,
    "once": 1091.781494140625,
-   "sonra": 1250.0,
+   "sonra": 1518.6459433544444,
+   "kaynak_tepe_m": 3539.16455078125,
+   "kaynak_taban_m": 1091.9832763671875,
+   "dikey_olcek": 0.5107917785644531,
+   "yatay_kucultme": 0.8130081300813008,
    "zirve": [
     3056,
     7554
@@ -23,16 +31,20 @@
    "yaricap_km": 41.82
   },
   {
-   "ad": "adacık volkanı",
+   "ad": "adacık volkanı (St. Helens)",
    "piksel": 344,
    "once": 600.11865234375,
-   "sonra": 684.4474697752609,
+   "sonra": 916.933270477686,
+   "kaynak_tepe_m": 2306.9287109375,
+   "kaynak_taban_m": 778.2100219726562,
+   "dikey_olcek": 0.6541425585746765,
+   "yatay_kucultme": 0.8130081300813008,
    "zirve": [
     3123,
     7619
    ],
-   "yaricap_km": 24.6
+   "yaricap_km": 29.52
   }
  ],
- "degisen_piksel": 1330
+ "degisen_piksel": 1858
 }
