@@ -378,3 +378,17 @@ dokulu doğusu (sütun 7940 sonrası) dışarıda. Elenenler: Büyük Ovalar (Sa
 yapay gürültü (cansız ve yumuşak), kaynak kutusu dışına taşan kuzey (dolgu düz kaldı). Sonuç plato ortancası 635 → 389 m, %90 778 → 458 m, yerel
 kabartma ortancası 7,4 → 9,0 m. Sahibin "diğer yerlere dokunma" notuyla çıktı, plato penceresi (y 3300–3900, x 7690–7990) dışında v20 ile
 birebir aynıdır (pencere içinde 89 865 piksel değişti; kara farkı 0).
+
+
+## 25. Yağmuru kesen kıyı sırası (v22, 13 Aralık)
+
+İstek (atlas ekran görüntüsü, kırmızı çember): "şuradaki sırayı yükselt yağmuru kesecek kadar". Atlas `moisture.py` engellenmeyi adım başına
+(25 km) tırmanışla ölçer: 300 m'ye kadar geçirgen, üstünde e-katlama 700 m (`dunyam.json` notu). Yani sırt kıyıdan yaklaşık 12 m/km'yi
+aşan bir yamaçla yükselmeli. v21'de kıyı sırası 1000 ile 1500 m idi (25 km tırmanış 100 ile 240 m, eşik altı); ana sıra x≈7900'de
+kuzeye dönüp kıyıdaki sırayı bırakıyordu.
+Yöntem (`yagmur_sirasi.py`): kıyıyı izleyen (kıyıdan ~60 km içeride, gürültülü) sırt profili eklendi, gerçek dokusu Pontus Dağları DEM'inden
+(z8, N-S çevrik, E-W aynalı, 40 km bükmeli). İlk denemeler elendi: yükseklik çarpanı (çıplak yumuşak balonlar), doğrudan Pontus
+yerleştirme (bir blok gibi, kıyıdan kopuk, kuzeyde çizgi dokular), düz toplama (3600 m tavanlı yayvan kütle).
+Sonuç: tepe 2000 ile 3500 m, batı ucu 90 px'te ana sıraya iniyor, doğu ucu 110 px'te incelerek bitiyor. 25 km tırmanış x 7920 ile 8060'ta
+350 ile 790 m (v21: 100 ile 610). Zayıf kalan: x≈7980 (346 m), x≈8080 (118, deniz girintisi), x≥8100 (280 ile 400). Atlas yağış sonucu
+BİLİNMİYOR; atlas oturumu ölçecek. Kıyı ve deniz değişmedi; 23 929 piksel değişti, hepsi pencere içinde.
