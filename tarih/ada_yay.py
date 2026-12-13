@@ -19,10 +19,15 @@ PENCERE = (3000, 3200, 7500, 7720)
 Z = 9
 # ad, hedef zirve (y, x) 16k, hedef yarıçap px, zirve yüksekliği m, kaynak (boylam, enlem), kaynak yarıçapı km, açı (derece)
 VOLKANLAR = [
-    ("büyük volkan (Rainier)", (3133, 7665), 17.0, 1500.0, (-121.760, 46.853), 40.0, 200.0),
+    ("büyük volkan (Rainier)", (3133, 7665), 17.0, 1250.0, (-121.760, 46.853), 40.0, 200.0),
     ("sol ada volkanı (Adams)", (3056, 7554), 17.0, 1250.0, (-121.491, 46.202), 34.0, 75.0),
     ("adacık volkanı (St. Helens)", (3123, 7619), 12.0, 1000.0, (-122.196, 46.191), 24.0, 310.0),
 ]
+
+
+# Büyük adanın geneli (sahip: "Bu adaya biraz daha topografya eklenebilir"): gerçek yay dağlığı dokusu (Kuzey Kaskadlar, Glacier Peak çevresi, iç kara), ana düzen kıyıdan içeri
+# yükselen kubbe, üstüne kaynağın yüksek geçireni; kıyıda sönük, kıyı değişmez.
+GENEL = dict(nokta=(3140, 7660), kaynak=(-121.11, 48.11), f=0.55, aci=30.0, dikey=0.55, kubbe_m=380.0, sigma_km=14.0)
 
 
 def sm(t):
@@ -36,6 +41,22 @@ def main():
     yy, xx = np.mgrid[y0:y1, x0:x1].astype(float)
     lab, n = ndimage.label(kara)
     zy = z.copy(); rap = []
+    gy, gx = GENEL["nokta"]; lg = lab[gy - y0, gx - x0]; assert lg > 0
+    adaG = lab == lg
+    K = dem.Kaynak(GENEL["kaynak"][0] - 1.2, GENEL["kaynak"][0] + 1.2, GENEL["kaynak"][1] - 0.8, GENEL["kaynak"][1] + 0.8, z=Z)
+    f = GENEL["f"]; a = np.radians(GENEL["aci"]); c, sn = np.cos(a), np.sin(a)
+    dx = (xx - gx) * PX * f; dy = -(yy - gy) * PX * f
+    ex = c * dx - sn * dy; ey = sn * dx + c * dy
+    la0, lo0 = GENEL["kaynak"][1], GENEL["kaynak"][0]
+    K.h = ndimage.gaussian_filter(K.h.astype(np.float64), max(PX * f / 0.25 / 2.2, 0.5) * 0.5).astype(np.float32)
+    hg = K.ornek(lo0 + ex / (111.32 * np.cos(np.radians(la0))), la0 + ey / 110.6, dolu=False)
+    hp = hg - ndimage.gaussian_filter(hg, GENEL["sigma_km"] / (PX * f) * 0 + GENEL["sigma_km"] / PX)
+    dkG = ndimage.distance_transform_edt(adaG)
+    wG = sm(dkG / 8.0) * adaG
+    kubbe = GENEL["kubbe_m"] * np.power(np.clip(dkG / max(dkG.max(), 1.0), 0, 1), 0.7)
+    zy = np.where(adaG, zy + wG * (kubbe + GENEL["dikey"] * hp), zy)
+    zy = np.where(adaG, np.maximum(zy, 3.0), zy)
+    rap.append(dict(ad="genel topografya (büyük ada)", once=float(z[adaG].max()), sonra=float(zy[adaG].max()), ortanca_once=float(np.median(z[adaG])), ortanca_sonra=float(np.median(zy[adaG]))))
     for ad, (py, px), R, Hh, (lo0, la0), Rkm, aci in VOLKANLAR:
         l = lab[int(py - y0), int(px - x0)]; assert l > 0, ad
         ada = lab == l

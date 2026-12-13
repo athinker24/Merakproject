@@ -422,3 +422,6 @@ Boğaz adası: ada_bogaz.py; sahibin yeşil çokgenine (atlas ekran görüntüs�
 
 ## 30. Ada yayı volkanları (v29, 13 Aralık)
 ada_yay.py; sahibin ekranda kırmızıyla işaretlediği üç yer (sol ada, adacık, büyük adanın kuzeydoğusu) 16k'ya eşlendi (ölçek 2,05 ekran pikseli / 16k pikseli; parça 13, 17, 18 merkezleriyle doğrulandı). Gerçek volkan DEM dokusu (Rainier, Adams, St. Helens), yalnız mevcut karada, yeni ada yok; ilk sentetik koni elendi (notlar/ada_yay_raporu.json).
+
+## 31. Büyük adaya genel topografya (v30, 13 Aralık)
+ada_yay.py GENEL adımı: sahip "Bu adaya biraz daha topografya eklenebilir" dedi; kıyıdan içeri yükselen +380 m kubbe ve Kuzey Kaskadlar'dan gerçek yüksek geçiren doku (yatay 0,55, dikey 0,55). Büyük volkan hedefi 1500 → 1250 m.

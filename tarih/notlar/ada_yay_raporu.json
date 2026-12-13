@@ -1,13 +1,20 @@
 {
  "volkanlar": [
   {
+   "ad": "genel topografya (büyük ada)",
+   "once": 424.2571105957031,
+   "sonra": 1284.1535544705127,
+   "ortanca_once": 41.93059539794922,
+   "ortanca_sonra": 154.49309115579572
+  },
+  {
    "ad": "büyük volkan (Rainier)",
    "piksel": 1848,
-   "once": 424.2571105957031,
-   "sonra": 1591.981455295623,
+   "once": 1284.1535544705127,
+   "sonra": 1587.2612721740093,
    "kaynak_tepe_m": 4187.08447265625,
    "kaynak_taban_m": 955.81201171875,
-   "dikey_olcek": 0.46421340107917786,
+   "dikey_olcek": 0.3868445158004761,
    "yatay_kucultme": 0.9564801530368244,
    "zirve": [
     3133,
@@ -46,5 +53,5 @@
    "yaricap_km": 29.52
   }
  ],
- "degisen_piksel": 1858
+ "degisen_piksel": 2840
 }
