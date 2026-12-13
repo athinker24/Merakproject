@@ -1,0 +1,38 @@
+{
+ "volkanlar": [
+  {
+   "ad": "büyük volkan",
+   "piksel": 1848,
+   "once": 424.2571105957031,
+   "sonra": 1425.0,
+   "zirve": [
+    3133,
+    7665
+   ],
+   "yaricap_km": 41.82
+  },
+  {
+   "ad": "sol ada volkanı",
+   "piksel": 704,
+   "once": 1091.781494140625,
+   "sonra": 1250.0,
+   "zirve": [
+    3056,
+    7554
+   ],
+   "yaricap_km": 41.82
+  },
+  {
+   "ad": "adacık volkanı",
+   "piksel": 344,
+   "once": 600.11865234375,
+   "sonra": 684.4474697752609,
+   "zirve": [
+    3123,
+    7619
+   ],
+   "yaricap_km": 24.6
+  }
+ ],
+ "degisen_piksel": 1330
+}
