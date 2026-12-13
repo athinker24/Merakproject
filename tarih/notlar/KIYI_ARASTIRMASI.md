@@ -402,3 +402,5 @@ sıraları atıldı) gerçek Dinar Dağları DEM'ini (AWS z8, Dubrovnik kıyıs�
 yerleştirir; kıyıdan 6 ile 55 px içeride ağırlık açılır, doğuda 70 px'te söner. Elenenler: coğrafi eşleme bütün kıyı için (Dinar kıyısı
 GD'ya uzanıyor, bizimki D'ya; spiral çizgiler), kıyı uzaklığına göre kaynak kaydırma (körfez çevresinde kıvrım ve yarık dokusu), kuzeyi alçaltan
 (%80 tabanlı) karışım. Kuşak 25 km tırmanışı x 7860 ile 8020 arası 405 ile 1074 m. 27 537 piksel değişti, kara farkı 0. Yağış sonucu bilinmiyor.
+
+v24: sahip sıraların ayrı ve paralel olmasını istedi. v23'te kaynak dokusu z8'de eşit yönlü süzülmüştü (σ 2,5 px ≈ 6 km); Dinar sıraları 5 ile 10 km genişliğinde, 15 ile 30 km aralıklı, yani bizim 2,46 km pikselde 2 ile 4 piksel; eşit yönlü süzgeç onları öbeklere çevirdi, 8 px'lik bükme ve döndürme de eksenleri dağıttı. Çözüm: ince süzgeç (σ 1) ve kıyı doğrultusunda yönlü Gauss (boyuna 3,5, enine 0,6 px, %35 süzülmemiş doku karışımı). Boyuna 7 px denendi: fırça darbesi gibi pürüzsüz, elendi. Doğu ucu (x 8000 ile 8040) kaynağın sıra doğrultusu kıyıdan saptığı için hâlâ öbekli.

@@ -18,7 +18,10 @@ PX = 2.46
 PENCERE = (2400, 2720, 7790, 8260)
 KUTU = (11.0, 24.0, 40.0, 47.5)
 KAYNAK_Z = 8
-ON_SUZ = 2.5
+ON_SUZ = 1.0
+KIYI_ACI = 12.5                                   # bizim kıyının doğrultusu (D'dan güneye, derece; y aşağı)
+SIGMA_BOYUNA, SIGMA_ENINE = 3.5, 0.6
+DOKU_PAY = 0.35                                   # süzülmemiş ince dokudan karışan pay
 CAPA = ((2588, 7940), (42.75, 17.95))     # hedef (y, x) ↔ kaynak (enlem, boylam): Dubrovnik kıyısı
 DONME_DERECE = 23.5
 OLCEK = 1.0
@@ -32,6 +35,15 @@ BUKME_PX = 8.0
 VADI_ALT = 0.97
 TOHUM = 2026
 ALINDI_ADIM = 0
+
+
+def yonlu_suz(a, aci_derece, s_boy, s_en):
+    """Yöne bağlı Gauss: kıyı doğrultusunda uzun, dik doğrultuda dar; sırt ile vadi kontrastı dik yönde korunur."""
+    r = int(4 * s_boy); y, x = np.mgrid[-r:r + 1, -r:r + 1].astype(float)
+    c, sn = np.cos(np.radians(aci_derece)), np.sin(np.radians(aci_derece))
+    u, v = x * c + y * sn, -x * sn + y * c
+    k = np.exp(-0.5 * ((u / s_boy) ** 2 + (v / s_en) ** 2)); k /= k.sum()
+    return ndimage.convolve(a, k, mode="nearest")
 
 
 def main():
@@ -73,6 +85,7 @@ def main():
         ok = gn > 0.4
         s = s + np.where(ok, adim / gn * (gx + 1j * gy) / gn * 0.8, 0)
     zsrc = K.ornek(*lonlat(s))
+    zsrc = (1 - DOKU_PAY) * yonlu_suz(zsrc, KIYI_ACI, SIGMA_BOYUNA, SIGMA_ENINE) + DOKU_PAY * zsrc      # sıralar kıyıya paralel uzar, birbirinden ayrı kalır
     zsrc = np.where(zsrc > ESIK_M, ESIK_M + (zsrc - ESIK_M) * CARPAN, zsrc)
 
     t = lambda a: np.clip(a, 0, 1) ** 2 * (3 - 2 * np.clip(a, 0, 1))
