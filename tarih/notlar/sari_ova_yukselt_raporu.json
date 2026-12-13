@@ -1,0 +1,28 @@
+{
+ "kutu_16k_x": [
+  7639.3,
+  7974.3
+ ],
+ "kutu_16k_y": [
+  3493.6,
+  3740.2
+ ],
+ "kara_farki_px": 0,
+ "deniz_degisen_px": 0,
+ "bolge_px": 105783,
+ "once_ort_ortanca_p5_p95": [
+  462,
+  402,
+  116,
+  1110
+ ],
+ "sonra_ort_ortanca_p5_p95": [
+  875,
+  958,
+  282,
+  1319
+ ],
+ "yukselti_ort_m": 413,
+ "yukselti_maks_m": 600,
+ "yerel_rolyef_degisti_mi_std_m": 205
+}
