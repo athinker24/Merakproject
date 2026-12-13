@@ -392,3 +392,5 @@ yerleştirme (bir blok gibi, kıyıdan kopuk, kuzeyde çizgi dokular), düz topl
 Sonuç: tepe 2000 ile 3500 m, batı ucu 90 px'te ana sıraya iniyor, doğu ucu 110 px'te incelerek bitiyor. 25 km tırmanış x 7920 ile 8060'ta
 350 ile 790 m (v21: 100 ile 610). Zayıf kalan: x≈7980 (346 m), x≈8080 (118, deniz girintisi), x≥8100 (280 ile 400). Atlas yağış sonucu
 BİLİNMİYOR; atlas oturumu ölçecek. Kıyı ve deniz değişmedi; 23 929 piksel değişti, hepsi pencere içinde.
+
+v22b: sahibin işareti, sıra ile ana sıra eteği arasında (x 7840 ile 7940) boşluk kaldığını gösterdi. `yagmur_sirasi_bati.py` mevcut kıyı sırtı çizgisini (y≈2530 ile 2550, kıyıdan ~55 px içeride) izleyerek aynı Pontus dokulu sırtı batıya uzattı; önce kıyıya (d0=9) koyulan sürüm kıyıyı uçurum yaptı, elendi. v22 ile piksel bazında maksimum alındı; kara farkı 0, 8 397 piksel değişti. Başka yere dokunulmadı.
