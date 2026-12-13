@@ -104,3 +104,4 @@ bağlantısı kesildi; iç deniz yalnız güneydoğu kanalıyla açık denize ba
 - v29: atlas oturumunun 5 ile 12 adacık isteği, sahibin üç yer işaretiyle daraltıldı: yeni kara eklenmedi, işaretlenen üç mevcut adada volkan konisi (1425, 1250, 684 m). Yükseklikler seçimim (atlasın 600 ile 1500 m aralığında, büyüğü en yüksek).
 - v30: büyük adaya (parça 18) gerçek yay dağlığı dokusu eklendi; kubbe 380 m, doku dikeyi 0,55 ve volkan hedefi 1250 m seçimim.
 - v31: sahip "En büyük olan gerçekten büyük olmalı, felakete yol açabilecek kadar" dedi: büyük ada volkanı 3800 m hedefli (ölçülen 4137 m), yarıçap 23 px (~57 km); atlasın 1500 m istediği bilerek aşıldı. Hikâyeye (olaylar.py, 10 MYÖ Ada yayı volkanları) dev yığın volkan notu eklendi. Hedef yükseklik ve yarıçap seçimim.
+- v32: büyük volkan Tambora'nın 1815 öncesi yüksekliğine (yaklaşık 4300 m; sonrası yaklaşık 2850 m) çıkarıldı, ölçülen 4300 m. Hedef parametresi 3963 m. Hikâye metni 4,3 km olarak güncellendi.

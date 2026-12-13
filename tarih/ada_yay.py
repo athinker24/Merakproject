@@ -19,7 +19,7 @@ PENCERE = (3000, 3200, 7500, 7720)
 Z = 9
 # ad, hedef zirve (y, x) 16k, hedef yarıçap px, zirve yüksekliği m, kaynak (boylam, enlem), kaynak yarıçapı km, açı (derece)
 VOLKANLAR = [
-    ("büyük volkan (Rainier)", (3133, 7665), 23.0, 3800.0, (-121.760, 46.853), 40.0, 200.0),
+    ("büyük volkan (Rainier)", (3133, 7665), 23.0, 3963.0, (-121.760, 46.853), 40.0, 200.0),
     ("sol ada volkanı (Adams)", (3056, 7554), 17.0, 1250.0, (-121.491, 46.202), 34.0, 75.0),
     ("adacık volkanı (St. Helens)", (3123, 7619), 12.0, 1000.0, (-122.196, 46.191), 24.0, 310.0),
 ]

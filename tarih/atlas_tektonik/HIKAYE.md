@@ -191,7 +191,7 @@ Doğu iç denizin okyanus tabanı 6'nın altına dalmaya başladı ve dalan levh
 - **14 MYÖ, Sarı yayı:** 4'ün doğu kenarında volkanlar (5'in önündeki okyanus kabuğu dalar).
 - **12 MYÖ, Kaynak eşiği:** Mor çarpışmasının batıya iletilen sıkışması Kaynak Sırası'nın güney ucunu iç deniz kıyısı boyunca yaklaşık 1 km'lik bir eşik olarak kaldırır; eşik üçgen koyun başında Mor'un batı ucuna kaynaşır. Çanaktan iç denize en alçak geçit yaklaşık 1000 m. Eşik Tuzak Çanağı'nı iç denizden fiziksel olarak ayırır ve çanağın batı lobunu kapalı tutar. Çanağın batısındaki bozkırın asıl sebebi eşik değil, denizden uzaklık ve baskın rüzgâr düzenidir (atlas modelinde eşik bozkır payını değiştirmedi).
 - **12 MYÖ, Ada Bloğu bağımsızlaşır:** 6 kendi hareketi olan bir mikro levha olur.
-- **10 MYÖ, Ada yayı volkanları:** 6'nın güney açığında volkan adaları; en büyüğü (güneydoğudaki ada) yaklaşık 3,8 km yükselen dev bir yığın volkandır, patlaması bölgesel felakete yol açabilir.
+- **10 MYÖ, Ada yayı volkanları:** 6'nın güney açığında volkan adaları; en büyüğü (güneydoğudaki ada) yaklaşık 4,3 km yükselen (1815 öncesi Tambora gibi) dev bir yığın volkandır, patlaması bölgesel felakete yol açabilir.
 - **9 MYÖ, Güney omzu kalkar:** Güneydoğu Kanalı açılırken 3'ün güney yarımadasının batı kenarı yükselir: kanala bakan dik basamak, kuzeydoğuya eğik yayla (Kızıldeniz kıyısındaki Asir ve Yemen dağları benzeri).
 - **8 MYÖ, Sarı çarpışması:** 5'in güney ucu 4'e çarpar; çarpışma kuzeye ilerler.
 - **8 MYÖ, Kanalda okyanus kabuğu:** Güneydoğu kanalının kuzeyinde deniz tabanı yayılması.
