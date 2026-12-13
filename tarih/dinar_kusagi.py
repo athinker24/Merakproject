@@ -21,7 +21,8 @@ KAYNAK_Z = 8
 ON_SUZ = 1.0
 KIYI_ACI = 12.5                                   # bizim kıyının doğrultusu (D'dan güneye, derece; y aşağı)
 SIGMA_BOYUNA, SIGMA_ENINE = 3.5, 0.6
-DOKU_PAY = 0.35                                   # süzülmemiş ince dokudan karışan pay
+DOKU_PAY = 0.35
+SIGMA_BOYUNA_DOGU, DOKU_PAY_DOGU = 8.0, 0.1                                   # süzülmemiş ince dokudan karışan pay
 CAPA = ((2588, 7940), (42.75, 17.95))     # hedef (y, x) ↔ kaynak (enlem, boylam): Dubrovnik kıyısı
 DONME_DERECE = 23.5
 OLCEK = 1.0
@@ -44,6 +45,18 @@ def yonlu_suz(a, aci_derece, s_boy, s_en):
     u, v = x * c + y * sn, -x * sn + y * c
     k = np.exp(-0.5 * ((u / s_boy) ** 2 + (v / s_en) ** 2)); k /= k.sum()
     return ndimage.convolve(a, k, mode="nearest")
+
+
+def yonlu_suz_alan(a, aci_alan, s_boy, s_en, adim=10.0):
+    """Konuma göre değişen doğrultu: açı kutularında süzülmüş sürümler açı alanına göre ağırlıklı toplanır."""
+    kut = np.arange(np.floor(aci_alan.min() / adim) * adim, np.ceil(aci_alan.max() / adim) * adim + adim, adim)
+    out = np.zeros_like(a); ag = np.zeros_like(a)
+    for k in kut:
+        w = np.clip(1 - np.abs(aci_alan - k) / adim, 0, 1)
+        if w.max() <= 0:
+            continue
+        out += w * yonlu_suz(a, k, s_boy, s_en); ag += w
+    return out / np.maximum(ag, 1e-6)
 
 
 def main():
@@ -85,7 +98,17 @@ def main():
         ok = gn > 0.4
         s = s + np.where(ok, adim / gn * (gx + 1j * gy) / gn * 0.8, 0)
     zsrc = K.ornek(*lonlat(s))
-    zsrc = (1 - DOKU_PAY) * yonlu_suz(zsrc, KIYI_ACI, SIGMA_BOYUNA, SIGMA_ENINE) + DOKU_PAY * zsrc      # sıralar kıyıya paralel uzar, birbirinden ayrı kalır
+    # yerel kıyı doğrultusu: kıyıya uzaklığın (yumuşatılmış) eş eğrisine teğet; ±45° ile sınırlı
+    dl = ndimage.gaussian_filter(kiyi_uz, 14.0)
+    gy_, gx_ = np.gradient(dl)
+    aci = np.degrees(np.arctan2(gx_, -gy_))                      # teğet: (−gy, gx)... y aşağı koordinatta
+    aci = np.where(aci > 90, aci - 180, np.where(aci < -90, aci + 180, aci))
+    aci = np.clip(ndimage.gaussian_filter(aci, 10.0), KIYI_ACI - 45, KIYI_ACI + 45)
+    q = np.clip((xx - 7975.0) / 30.0, 0, 1); q = q * q * (3 - 2 * q)       # doğu ucunda (kaynak sıraları kıyıdan sapıyor) daha uzun, daha az dokulu süzgeç
+    f1 = yonlu_suz_alan(zsrc, aci, SIGMA_BOYUNA, SIGMA_ENINE)
+    f2 = yonlu_suz_alan(zsrc, aci, SIGMA_BOYUNA_DOGU, SIGMA_ENINE)
+    pay = DOKU_PAY * (1 - q) + DOKU_PAY_DOGU * q
+    zsrc = (1 - pay) * ((1 - q) * f1 + q * f2) + pay * zsrc      # sıralar kıyıya paralel uzar, birbirinden ayrı kalır
     zsrc = np.where(zsrc > ESIK_M, ESIK_M + (zsrc - ESIK_M) * CARPAN, zsrc)
 
     t = lambda a: np.clip(a, 0, 1) ** 2 * (3 - 2 * np.clip(a, 0, 1))
