@@ -288,7 +288,7 @@ DONEMLER = [
             (20, "Kanal Fayı ve 7", "5'in güney ucu kesilir, 7 kuzeybatıya kaymaya başlar."),
             (18, "6, 4'ten kopar", "Ada bloğu güneye çekilirken 4'ten ayrılır; parmak biçimli horst ve graben dizisi."),
             (14, "Sarı yayı", "4'ün doğu kenarında volkanlar (5'in önündeki okyanus kabuğu dalar)."),
-            (10, "Ada yayı volkanları", "6'nın güney açığında volkan adaları."),
+            (10, "Ada yayı volkanları", "6'nın güney açığında volkan adaları; en büyüğü (güneydoğudaki ada) yaklaşık 3,8 km yükselen dev bir yığın volkandır, patlaması bölgesel felakete yol açabilir."),
             (8, "Sarı çarpışması", "5'in güney ucu 4'e çarpar; çarpışma kuzeye ilerler."),
             (9, "Güney omzu kalkar", "Güneydoğu Kanalı açılırken 3'ün güney yarımadasının batı kenarı yükselir: kanala bakan dik basamak, kuzeydoğuya eğik yayla (Kızıldeniz kıyısındaki Asir ve Yemen dağları benzeri)."),
             (8, "Kanalda okyanus kabuğu", "Güneydoğu kanalının kuzeyinde deniz tabanı yayılması."),

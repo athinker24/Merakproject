@@ -11,16 +11,16 @@
    "ad": "büyük volkan (Rainier)",
    "piksel": 1848,
    "once": 1284.1535544705127,
-   "sonra": 1587.2612721740093,
-   "kaynak_tepe_m": 4187.08447265625,
-   "kaynak_taban_m": 955.81201171875,
-   "dikey_olcek": 0.3868445158004761,
-   "yatay_kucultme": 0.9564801530368244,
+   "sonra": 4137.26127217401,
+   "kaynak_tepe_m": 4248.61279296875,
+   "kaynak_taban_m": 928.045654296875,
+   "dikey_olcek": 1.1443828344345093,
+   "yatay_kucultme": 0.7069635913750442,
    "zirve": [
     3133,
     7665
    ],
-   "yaricap_km": 41.82
+   "yaricap_km": 56.58
   },
   {
    "ad": "sol ada volkanı (Adams)",
@@ -53,5 +53,5 @@
    "yaricap_km": 29.52
   }
  ],
- "degisen_piksel": 2840
+ "degisen_piksel": 2848
 }

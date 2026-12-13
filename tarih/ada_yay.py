@@ -19,7 +19,7 @@ PENCERE = (3000, 3200, 7500, 7720)
 Z = 9
 # ad, hedef zirve (y, x) 16k, hedef yarıçap px, zirve yüksekliği m, kaynak (boylam, enlem), kaynak yarıçapı km, açı (derece)
 VOLKANLAR = [
-    ("büyük volkan (Rainier)", (3133, 7665), 17.0, 1250.0, (-121.760, 46.853), 40.0, 200.0),
+    ("büyük volkan (Rainier)", (3133, 7665), 23.0, 3800.0, (-121.760, 46.853), 40.0, 200.0),
     ("sol ada volkanı (Adams)", (3056, 7554), 17.0, 1250.0, (-121.491, 46.202), 34.0, 75.0),
     ("adacık volkanı (St. Helens)", (3123, 7619), 12.0, 1000.0, (-122.196, 46.191), 24.0, 310.0),
 ]
@@ -101,7 +101,7 @@ def main():
         from matplotlib.colors import LightSource
         ls = LightSource(315, 45); fig, ax = plt.subplots(1, 2, figsize=(14, 6.5))
         for a_, zz, bas in ((ax[0], z, "v28"), (ax[1], zy, "gerçek volkan dokusu")):
-            rgb = ls.shade(np.where(kara, np.clip(zz, 0, 1800), -300), plt.cm.terrain, vmin=-300, vmax=1800, vert_exag=0.06, blend_mode="soft")
+            rgb = ls.shade(np.where(kara, np.clip(zz, 0, 4000), -300), plt.cm.terrain, vmin=-300, vmax=4000, vert_exag=0.06, blend_mode="soft")
             rgb[~kara, :3] = [0.25, 0.42, 0.75]; a_.imshow(rgb, extent=(x0, x1, y1, y0)); a_.set_title(bas)
         plt.tight_layout(); plt.savefig(sys.argv[3], dpi=80)
 
