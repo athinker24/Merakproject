@@ -30,6 +30,9 @@ VOLKANLAR = [
 GENEL = dict(nokta=(3140, 7660), kaynak=(-121.11, 48.11), f=0.55, aci=30.0, dikey=0.55, kubbe_m=380.0, sigma_km=14.0)
 
 
+OVA = dict(merkez=(3133, 7665), yaricap_px=36.0, lob=0.3, ic_px=15.0, sigma_px=3.5, alcalt=0.7, doku_m=22.0, tohum=11, kaynak=(-113.5, 43.45), f=0.5, aci=120.0)
+
+
 def sm(t):
     t = np.clip(t, 0, 1); return t * t * (3 - 2 * t)
 
@@ -90,6 +93,35 @@ def main():
         rap.append(dict(ad=ad, piksel=int(ada.sum()), once=float(zy[ada].max()), sonra=float(yeni[ada].max()), kaynak_tepe_m=float(tepe), kaynak_taban_m=float(taban),
                         dikey_olcek=float(k), yatay_kucultme=float(f), zirve=[py, px], yaricap_km=R * PX))
         zy = yeni
+    # Kül ve lav ovası (sahip: "Volkanın etrafına kül ve lav ovası ekle"): büyük volkanın koni ayağından dışarı, loblu (lav dili) sınırlı alçak, düz, yumuşak bir örtü.
+    # Ova yalnız mevcut ada karasında; açısal olarak düzensiz yarıçap (lav dilleri), içinde ana düzen yumuşatılıp alçaltılır, üstüne gerçek lav ovası dokusu (Craters of the Moon) hafifçe eklenir.
+    py, px = OVA["merkez"]
+    r = np.hypot(yy - py, xx - px); th = np.arctan2(yy - py, xx - px)
+    rng = np.random.default_rng(OVA["tohum"])
+    kat = rng.normal(size=6); faz = rng.uniform(0, 2 * np.pi, 6)
+    gur = sum(kat[i] * np.cos((i + 2) * th + faz[i]) / (i + 2) for i in range(6))
+    gur = gur / np.abs(gur).max()
+    rext = OVA["yaricap_px"] * (1 + OVA["lob"] * gur)
+    w = sm((r - OVA["ic_px"]) / 7.0) * sm((rext - r) / 5.0)
+    adaG2 = adaG
+    dk2 = ndimage.distance_transform_edt(adaG2)
+    w = ndimage.gaussian_filter(w, 1.5) * sm(dk2 / 5.0) * adaG2
+    zk = np.where(adaG2, zy, 0)
+    zsm = ndimage.gaussian_filter(zk, OVA["sigma_px"]) / np.maximum(ndimage.gaussian_filter(adaG2.astype(float), OVA["sigma_px"]), 1e-3)
+    KL = dem.Kaynak(OVA["kaynak"][0] - 0.6, OVA["kaynak"][0] + 0.6, OVA["kaynak"][1] - 0.4, OVA["kaynak"][1] + 0.4, z=Z)
+    fo = OVA["f"]; ao = np.radians(OVA["aci"]); co, so = np.cos(ao), np.sin(ao)
+    dx = (xx - px) * PX * fo; dy = -(yy - py) * PX * fo
+    ex = co * dx - so * dy; ey = so * dx + co * dy
+    hl = KL.ornek(OVA["kaynak"][0] + ex / (111.32 * np.cos(np.radians(OVA["kaynak"][1]))), OVA["kaynak"][1] + ey / 110.6, dolu=False)
+    hl = hl - ndimage.gaussian_filter(hl, 6.0)
+    ova = OVA["alcalt"] * zsm + OVA["doku_m"] * np.clip(hl / max(np.percentile(np.abs(hl), 95), 1.0), -1.5, 1.5)
+    ova = np.maximum(ova, 6.0)
+    onceki = zy.copy()
+    zy = np.where(adaG2, (1 - w) * zy + w * ova, zy)
+    zy = np.where(adaG2, np.maximum(zy, 3.0), zy)
+    ovam = (w > 0.5)
+    rap.append(dict(ad="kül ve lav ovası", ova_piksel=int(ovam.sum()), ova_ortanca_once=float(np.median(onceki[ovam])), ova_ortanca_sonra=float(np.median(zy[ovam])),
+                    ova_p90_once=float(np.percentile(onceki[ovam], 90)), ova_p90_sonra=float(np.percentile(zy[ovam], 90))))
     zy = np.where(kara, np.maximum(zy, 3.0), z)
     out = G.copy(); out[y0:y1, x0:x1] = np.where(kara, kodla(zy), b)
     assert ((out > S) == (G > S)).all()

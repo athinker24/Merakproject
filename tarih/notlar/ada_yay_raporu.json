@@ -51,7 +51,15 @@
     7619
    ],
    "yaricap_km": 29.52
+  },
+  {
+   "ad": "kül ve lav ovası",
+   "ova_piksel": 554,
+   "ova_ortanca_once": 173.64078288126026,
+   "ova_ortanca_sonra": 144.9999241071768,
+   "ova_p90_once": 437.1340530743681,
+   "ova_p90_sonra": 345.149667495726
   }
  ],
- "degisen_piksel": 2848
+ "degisen_piksel": 2849
 }
