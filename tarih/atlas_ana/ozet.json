@@ -1,13 +1,14 @@
 {
  "kayit_iou": 0.975,
- "max_elev_m": 5550.0,
- "kara_hucresi": 446792,
- "denizden_karaya": 10797,
- "karadan_denize": 809,
+ "max_elev_m": 6783.0,
+ "kara_hucresi": 446789,
+ "denizden_karaya": 11127,
+ "karadan_denize": 1142,
  "kara_yuksekligi_p10_p50_p90": [
-  69.0,
-  598.0,
-  1632.0
+  65.0,
+  597.0,
+  1635.0
  ],
- "geri_acilan_en_yuksek": 5550
+ "geri_acilan_en_yuksek": 5550,
+ "tuval": "alan ortalaması (tuval_alan_ortalama.py)"
 }

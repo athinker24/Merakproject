@@ -130,6 +130,18 @@ def main():
             "kara_yuksekligi_p10_p50_p90": np.percentile(ak, [10, 50, 90]).round().tolist(), "geri_acilan_en_yuksek": round(float(ak.max()))}
     json.dump(ozet, open(f"{CIK}/ozet.json", "w"), ensure_ascii=False, indent=1)
     print(ozet)
+    # 14 Aralık (atlas isteği): tuval, 16k'nın tuval ayak izi alan ortalamasıyla (metreyle) yeniden üretilir; yukarıdaki eski tuval yerine geçer
+    import tuval_alan_ortalama as T
+    out2, h2, kara2, oz2 = T.uret(ana, tuval, CIK)
+    blok["max_elev_m"] = oz2["en_yuksek_m"]; blok["elev_curve"] = [[0.0, 0.0], [1.0, oz2["en_yuksek_m"]]]
+    jd = json.load(open(f"{CIK}/heightmap_blogu.json")); jd["heightmap"] = blok
+    jd["_not"] = ("Tuval: 16k ana haritanın her tuval pikselindeki ayak izinin alan ortalaması (metreyle, yalnız kara pikselleri), kayıt sabit: "
+                  "sütun = -541.31 + 0.322635 X, satır = -269.93 + 0.3232725 Y. Kara: ayak izinin en az yarısı kara. Doğrusal kodlama, değer = 11934 + m / max_elev_m × (65535 − 11934).")
+    json.dump(jd, open(f"{CIK}/heightmap_blogu.json", "w"), ensure_ascii=False, indent=1)
+    ozet.update({"max_elev_m": oz2["en_yuksek_m"], "kara_hucresi": oz2["kara_hucresi"], "kara_yuksekligi_p10_p50_p90": oz2["kara_yuksekligi_p10_p50_p90"],
+                 "denizden_karaya": oz2["denizden_karaya"], "karadan_denize": oz2["karadan_denize"], "tuval": "alan ortalaması (tuval_alan_ortalama.py)"})
+    json.dump(ozet, open(f"{CIK}/ozet.json", "w"), ensure_ascii=False, indent=1)
+    print("tuval alan ortalaması:", oz2)
 
 
 if __name__ == "__main__":
