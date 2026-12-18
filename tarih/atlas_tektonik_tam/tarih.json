@@ -1,0 +1,9025 @@
+{
+ "_not": "Tektonik tarih tek kaynağı olaylar.py'dir. Zaman MYÖ; konumlar hem enlem boylam (atlas tuvali, düz eşit dikdörtgen) hem 16k piksel. 'cerceve_px' alanları 2000 × 1530 çerçevedir (1 piksel = 4 km).",
+ "cerceve": {
+  "cerceve_px": [
+   2000,
+   1530
+  ],
+  "km_piksel": 4.0,
+  "enlem_formulu_cerceve": "50 − y × 4 / 111,2",
+  "cerceve_16k": "maske (3808 × 2914) = çerçeve × (1,904, 1,9046); 16k = gercek_merak.kayit(7719, 16000).ileri(maske)",
+  "16k_tuval": {
+   "sutun": "-541.31 + 0.322635 × X",
+   "satir": "-269.93 + 0.3232725 × Y",
+   "tuval": [
+    4096,
+    2048
+   ],
+   "boylam": "sutun / 4096 × 360 − 180",
+   "enlem": "90 − satir / 2048 × 180"
+  },
+  "hareket_denklemi": "p_gecmis = R(aci) · (p − c) + c + d; c parça ağırlık merkezi, R görüntüde saat yönü (+), d öteleme (çerçeve px)"
+ },
+ "parcalar": {
+  "1": {
+   "kimlik_8k": 1,
+   "ad": "Kuzeybatı (Ak Kalkan çevresi)"
+  },
+  "2": {
+   "kimlik_8k": 2,
+   "ad": "Kuzeydoğu (Boz Kalkan, Kır Çekirdeği)"
+  },
+  "serit": {
+   "kimlik_8k": 3,
+   "ad": "İnce Şerit"
+  },
+  "3": {
+   "kimlik_8k": 4,
+   "ad": "Doğu Dil (Kızıl Kalkan)"
+  },
+  "4": {
+   "kimlik_8k": 5,
+   "ad": "Güneybatı"
+  },
+  "5": {
+   "kimlik_8k": 6,
+   "ad": "Güney Orta (Orta Blok)"
+  },
+  "6": {
+   "kimlik_8k": 7,
+   "ad": "İç deniz adası (Ada Bloğu)"
+  },
+  "7": {
+   "kimlik_8k": 8,
+   "ad": "Uzun Yarımada Bloğu"
+  }
+ },
+ "parca_cizgileri": {
+  "mavi": {
+   "enlem_boylam": [
+    [
+     65.015,
+     -9.444
+    ],
+    [
+     56.233,
+     -9.225
+    ],
+    [
+     47.451,
+     -9.006
+    ],
+    [
+     38.67,
+     -8.874
+    ]
+   ],
+   "piksel_16k": [
+    [
+     7692,
+     1714
+    ],
+    [
+     7700,
+     2023
+    ],
+    [
+     7708,
+     2333
+    ],
+    [
+     7713,
+     2642
+    ]
+   ]
+  },
+  "mor": {
+   "enlem_boylam": [
+    [
+     38.011,
+     2.837
+    ],
+    [
+     40.206,
+     5.469
+    ],
+    [
+     39.899,
+     12.487
+    ],
+    [
+     37.44,
+     21.26
+    ],
+    [
+     34.718,
+     30.91
+    ]
+   ],
+   "piksel_16k": [
+    [
+     8126,
+     2665
+    ],
+    [
+     8218,
+     2588
+    ],
+    [
+     8466,
+     2598
+    ],
+    [
+     8775,
+     2685
+    ],
+    [
+     9116,
+     2781
+    ]
+   ]
+  },
+  "sari": {
+   "enlem_boylam": [
+    [
+     24.18,
+     -9.444
+    ],
+    [
+     22.643,
+     -10.102
+    ],
+    [
+     20.887,
+     -11.418
+    ],
+    [
+     18.472,
+     -12.296
+    ],
+    [
+     15.398,
+     -12.734
+    ],
+    [
+     12.325,
+     -12.866
+    ],
+    [
+     10.129,
+     -12.603
+    ],
+    [
+     6.617,
+     -11.857
+    ],
+    [
+     3.543,
+     -11.418
+    ]
+   ],
+   "piksel_16k": [
+    [
+     7692,
+     3152
+    ],
+    [
+     7669,
+     3206
+    ],
+    [
+     7623,
+     3267
+    ],
+    [
+     7592,
+     3352
+    ],
+    [
+     7576,
+     3461
+    ],
+    [
+     7572,
+     3569
+    ],
+    [
+     7581,
+     3646
+    ],
+    [
+     7607,
+     3770
+    ],
+    [
+     7623,
+     3878
+    ]
+   ]
+  },
+  "yesil": {
+   "enlem_boylam": [
+    [
+     16.057,
+     -4.62
+    ],
+    [
+     15.31,
+     -5.146
+    ],
+    [
+     14.52,
+     -5.716
+    ],
+    [
+     13.203,
+     -5.804
+    ],
+    [
+     11.666,
+     -5.277
+    ],
+    [
+     10.349,
+     -4.4
+    ],
+    [
+     9.031,
+     -3.304
+    ],
+    [
+     8.373,
+     -2.865
+    ]
+   ],
+   "piksel_16k": [
+    [
+     7863,
+     3437
+    ],
+    [
+     7844,
+     3464
+    ],
+    [
+     7824,
+     3492
+    ],
+    [
+     7821,
+     3538
+    ],
+    [
+     7839,
+     3592
+    ],
+    [
+     7870,
+     3638
+    ],
+    [
+     7909,
+     3685
+    ],
+    [
+     7924,
+     3708
+    ]
+   ]
+  },
+  "serit": {
+   "enlem_boylam": [
+    [
+     42.182,
+     1.96
+    ],
+    [
+     45.036,
+     7.224
+    ],
+    [
+     46.354,
+     16.874
+    ],
+    [
+     45.475,
+     25.646
+    ],
+    [
+     42.402,
+     34.419
+    ],
+    [
+     40.426,
+     42.753
+    ]
+   ],
+   "piksel_16k": [
+    [
+     8095,
+     2518
+    ],
+    [
+     8280,
+     2418
+    ],
+    [
+     8621,
+     2371
+    ],
+    [
+     8930,
+     2402
+    ],
+    [
+     9239,
+     2510
+    ],
+    [
+     9533,
+     2580
+    ]
+   ]
+  },
+  "kopru": {
+   "enlem_boylam": [
+    [
+     32.522,
+     -44.535
+    ],
+    [
+     30.327,
+     -40.588
+    ],
+    [
+     29.668,
+     -37.078
+    ]
+   ],
+   "piksel_16k": [
+    [
+     6455,
+     2858
+    ],
+    [
+     6594,
+     2935
+    ],
+    [
+     6718,
+     2958
+    ]
+   ]
+  }
+ },
+ "hareket_anahtar_kareleri": {
+  "parcalar_(yas_myo,aci,dx,dy)": {
+   "4": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     85,
+     0,
+     0,
+     0
+    ],
+    [
+     100,
+     -10,
+     25,
+     -40
+    ],
+    [
+     115,
+     -20,
+     50,
+     -80
+    ],
+    [
+     130,
+     -29,
+     76,
+     -116
+    ],
+    [
+     400,
+     -29,
+     76,
+     -116
+    ]
+   ],
+   "6": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     12,
+     -1,
+     -10,
+     -20
+    ],
+    [
+     25,
+     -4,
+     -30,
+     -55
+    ],
+    [
+     85,
+     -6,
+     -40,
+     -70
+    ],
+    [
+     100,
+     -11,
+     -52,
+     -100
+    ],
+    [
+     115,
+     -17,
+     -64,
+     -132
+    ],
+    [
+     130,
+     -22,
+     -76,
+     -164
+    ],
+    [
+     400,
+     -22,
+     -76,
+     -164
+    ]
+   ],
+   "3": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     10,
+     3,
+     0,
+     38
+    ],
+    [
+     20,
+     6,
+     0,
+     80
+    ],
+    [
+     35,
+     10,
+     -5,
+     150
+    ],
+    [
+     50,
+     16,
+     -20,
+     260
+    ],
+    [
+     66,
+     22,
+     -40,
+     520
+    ],
+    [
+     85,
+     28,
+     -60,
+     800
+    ],
+    [
+     120,
+     32,
+     -80,
+     1150
+    ],
+    [
+     150,
+     35,
+     -90,
+     1400
+    ],
+    [
+     400,
+     35,
+     -90,
+     1400
+    ]
+   ],
+   "serit": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     210,
+     0,
+     0,
+     0
+    ],
+    [
+     225,
+     2,
+     0,
+     300
+    ],
+    [
+     240,
+     4,
+     -10,
+     650
+    ],
+    [
+     255,
+     6,
+     -20,
+     1000
+    ],
+    [
+     270,
+     8,
+     -30,
+     1330
+    ],
+    [
+     400,
+     8,
+     -30,
+     1330
+    ]
+   ]
+  },
+  "5_ve_7_3e_bagli_(aci,dx,dy)": {
+   "5": [
+    -24,
+    176,
+    -44
+   ],
+   "7": [
+    0,
+    220,
+    108
+   ]
+  },
+  "5_7_kopma_myo": 22.0,
+  "guney_kita_(yas_myo,x,y_cerceve_px_oteleme)": [
+   [
+    0,
+    0,
+    1500
+   ],
+   [
+    60,
+    0,
+    1150
+   ],
+   [
+    100,
+    0,
+    700
+   ],
+   [
+    130,
+    0,
+    380
+   ],
+   [
+    160,
+    0,
+    0
+   ],
+   [
+    320,
+    0,
+    0
+   ],
+   [
+    340,
+    0,
+    260
+   ],
+   [
+    400,
+    0,
+    600
+   ]
+  ]
+ },
+ "hareket_tablosu": {
+  "1": {
+   "ad": "Kuzeybatı (Ak Kalkan çevresi)",
+   "kimlik_8k": 1,
+   "bugunku_agirlik_merkezi_enlem_boylam": [
+    46.343,
+    -25.844
+   ],
+   "gecmis_donusum": [
+    {
+     "yas_myo": 0,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 3,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 5,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 8,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 10,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 12,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 15,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 18,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 20,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 22,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 25,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 30,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 35,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 40,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 42,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 45,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 50,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 55,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 60,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 65,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 66,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 70,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 75,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 80,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 85,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 90,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 95,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 100,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 110,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 120,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 130,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 140,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 150,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 160,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 170,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 180,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 190,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 200,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 210,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 220,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 230,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 240,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 250,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 260,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 270,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 280,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 290,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 300,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 310,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 320,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 330,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 340,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 350,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 360,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 370,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 380,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 390,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    },
+    {
+     "yas_myo": 400,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      46.343,
+      -25.844
+     ]
+    }
+   ]
+  },
+  "2": {
+   "ad": "Kuzeydoğu (Boz Kalkan, Kır Çekirdeği)",
+   "kimlik_8k": 2,
+   "bugunku_agirlik_merkezi_enlem_boylam": [
+    52.832,
+    15.479
+   ],
+   "gecmis_donusum": [
+    {
+     "yas_myo": 0,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 3,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 5,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 8,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 10,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 12,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 15,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 18,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 20,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 22,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 25,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 30,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 35,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 40,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 42,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 45,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 50,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 55,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 60,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 65,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 66,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 70,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 75,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 80,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 85,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 90,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 95,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 100,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 110,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 120,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 130,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 140,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 150,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 160,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 170,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 180,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 190,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 200,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 210,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 220,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 230,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 240,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 250,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 260,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 270,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 280,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 290,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 300,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 310,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 320,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 330,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 340,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 350,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 360,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 370,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 380,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 390,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    },
+    {
+     "yas_myo": 400,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      52.832,
+      15.479
+     ]
+    }
+   ]
+  },
+  "serit": {
+   "ad": "İnce Şerit",
+   "kimlik_8k": 3,
+   "bugunku_agirlik_merkezi_enlem_boylam": [
+    40.587,
+    23.2
+   ],
+   "gecmis_donusum": [
+    {
+     "yas_myo": 0,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      40.587,
+      23.2
+     ]
+    },
+    {
+     "yas_myo": 3,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      40.587,
+      23.2
+     ]
+    },
+    {
+     "yas_myo": 5,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      40.587,
+      23.2
+     ]
+    },
+    {
+     "yas_myo": 8,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      40.587,
+      23.2
+     ]
+    },
+    {
+     "yas_myo": 10,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      40.587,
+      23.2
+     ]
+    },
+    {
+     "yas_myo": 12,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      40.587,
+      23.2
+     ]
+    },
+    {
+     "yas_myo": 15,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      40.587,
+      23.2
+     ]
+    },
+    {
+     "yas_myo": 18,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      40.587,
+      23.2
+     ]
+    },
+    {
+     "yas_myo": 20,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      40.587,
+      23.2
+     ]
+    },
+    {
+     "yas_myo": 22,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      40.587,
+      23.2
+     ]
+    },
+    {
+     "yas_myo": 25,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      40.587,
+      23.2
+     ]
+    },
+    {
+     "yas_myo": 30,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      40.587,
+      23.2
+     ]
+    },
+    {
+     "yas_myo": 35,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      40.587,
+      23.2
+     ]
+    },
+    {
+     "yas_myo": 40,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      40.587,
+      23.2
+     ]
+    },
+    {
+     "yas_myo": 42,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      40.587,
+      23.2
+     ]
+    },
+    {
+     "yas_myo": 45,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      40.587,
+      23.2
+     ]
+    },
+    {
+     "yas_myo": 50,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      40.587,
+      23.2
+     ]
+    },
+    {
+     "yas_myo": 55,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      40.587,
+      23.2
+     ]
+    },
+    {
+     "yas_myo": 60,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      40.587,
+      23.2
+     ]
+    },
+    {
+     "yas_myo": 65,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      40.587,
+      23.2
+     ]
+    },
+    {
+     "yas_myo": 66,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      40.587,
+      23.2
+     ]
+    },
+    {
+     "yas_myo": 70,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      40.587,
+      23.2
+     ]
+    },
+    {
+     "yas_myo": 75,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      40.587,
+      23.2
+     ]
+    },
+    {
+     "yas_myo": 80,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      40.587,
+      23.2
+     ]
+    },
+    {
+     "yas_myo": 85,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      40.587,
+      23.2
+     ]
+    },
+    {
+     "yas_myo": 90,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      40.587,
+      23.2
+     ]
+    },
+    {
+     "yas_myo": 95,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      40.587,
+      23.2
+     ]
+    },
+    {
+     "yas_myo": 100,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      40.587,
+      23.2
+     ]
+    },
+    {
+     "yas_myo": 110,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      40.587,
+      23.2
+     ]
+    },
+    {
+     "yas_myo": 120,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      40.587,
+      23.2
+     ]
+    },
+    {
+     "yas_myo": 130,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      40.587,
+      23.2
+     ]
+    },
+    {
+     "yas_myo": 140,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      40.587,
+      23.2
+     ]
+    },
+    {
+     "yas_myo": 150,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      40.587,
+      23.2
+     ]
+    },
+    {
+     "yas_myo": 160,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      40.587,
+      23.2
+     ]
+    },
+    {
+     "yas_myo": 170,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      40.587,
+      23.2
+     ]
+    },
+    {
+     "yas_myo": 180,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      40.587,
+      23.2
+     ]
+    },
+    {
+     "yas_myo": 190,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      40.587,
+      23.2
+     ]
+    },
+    {
+     "yas_myo": 200,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      40.587,
+      23.2
+     ]
+    },
+    {
+     "yas_myo": 210,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      40.587,
+      23.2
+     ]
+    },
+    {
+     "yas_myo": 220,
+     "aci_derece_saat_yonu": 1.33,
+     "oteleme_cerceve_px": [
+      0.0,
+      200.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      31.806,
+      23.2
+     ]
+    },
+    {
+     "yas_myo": 230,
+     "aci_derece_saat_yonu": 2.67,
+     "oteleme_cerceve_px": [
+      -3.3,
+      416.7
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      22.292,
+      23.054
+     ]
+    },
+    {
+     "yas_myo": 240,
+     "aci_derece_saat_yonu": 4.0,
+     "oteleme_cerceve_px": [
+      -10.0,
+      650.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      12.047,
+      22.762
+     ]
+    },
+    {
+     "yas_myo": 250,
+     "aci_derece_saat_yonu": 5.33,
+     "oteleme_cerceve_px": [
+      -16.7,
+      883.3
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      1.802,
+      22.469
+     ]
+    },
+    {
+     "yas_myo": 260,
+     "aci_derece_saat_yonu": 6.67,
+     "oteleme_cerceve_px": [
+      -23.3,
+      1110.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -8.151,
+      22.177
+     ]
+    },
+    {
+     "yas_myo": 270,
+     "aci_derece_saat_yonu": 8.0,
+     "oteleme_cerceve_px": [
+      -30.0,
+      1330.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -17.811,
+      21.884
+     ]
+    },
+    {
+     "yas_myo": 280,
+     "aci_derece_saat_yonu": 8.0,
+     "oteleme_cerceve_px": [
+      -30.0,
+      1330.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -17.811,
+      21.884
+     ]
+    },
+    {
+     "yas_myo": 290,
+     "aci_derece_saat_yonu": 8.0,
+     "oteleme_cerceve_px": [
+      -30.0,
+      1330.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -17.811,
+      21.884
+     ]
+    },
+    {
+     "yas_myo": 300,
+     "aci_derece_saat_yonu": 8.0,
+     "oteleme_cerceve_px": [
+      -30.0,
+      1330.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -17.811,
+      21.884
+     ]
+    },
+    {
+     "yas_myo": 310,
+     "aci_derece_saat_yonu": 8.0,
+     "oteleme_cerceve_px": [
+      -30.0,
+      1330.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -17.811,
+      21.884
+     ]
+    },
+    {
+     "yas_myo": 320,
+     "aci_derece_saat_yonu": 8.0,
+     "oteleme_cerceve_px": [
+      -30.0,
+      1330.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -17.811,
+      21.884
+     ]
+    },
+    {
+     "yas_myo": 330,
+     "aci_derece_saat_yonu": 8.0,
+     "oteleme_cerceve_px": [
+      -30.0,
+      1330.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -17.811,
+      21.884
+     ]
+    },
+    {
+     "yas_myo": 340,
+     "aci_derece_saat_yonu": 8.0,
+     "oteleme_cerceve_px": [
+      -30.0,
+      1330.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -17.811,
+      21.884
+     ]
+    },
+    {
+     "yas_myo": 350,
+     "aci_derece_saat_yonu": 8.0,
+     "oteleme_cerceve_px": [
+      -30.0,
+      1330.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -17.811,
+      21.884
+     ]
+    },
+    {
+     "yas_myo": 360,
+     "aci_derece_saat_yonu": 8.0,
+     "oteleme_cerceve_px": [
+      -30.0,
+      1330.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -17.811,
+      21.884
+     ]
+    },
+    {
+     "yas_myo": 370,
+     "aci_derece_saat_yonu": 8.0,
+     "oteleme_cerceve_px": [
+      -30.0,
+      1330.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -17.811,
+      21.884
+     ]
+    },
+    {
+     "yas_myo": 380,
+     "aci_derece_saat_yonu": 8.0,
+     "oteleme_cerceve_px": [
+      -30.0,
+      1330.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -17.811,
+      21.884
+     ]
+    },
+    {
+     "yas_myo": 390,
+     "aci_derece_saat_yonu": 8.0,
+     "oteleme_cerceve_px": [
+      -30.0,
+      1330.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -17.811,
+      21.884
+     ]
+    },
+    {
+     "yas_myo": 400,
+     "aci_derece_saat_yonu": 8.0,
+     "oteleme_cerceve_px": [
+      -30.0,
+      1330.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -17.811,
+      21.884
+     ]
+    }
+   ]
+  },
+  "3": {
+   "ad": "Doğu Dil (Kızıl Kalkan)",
+   "kimlik_8k": 4,
+   "bugunku_agirlik_merkezi_enlem_boylam": [
+    24.314,
+    13.819
+   ],
+   "gecmis_donusum": [
+    {
+     "yas_myo": 0,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      24.314,
+      13.819
+     ]
+    },
+    {
+     "yas_myo": 3,
+     "aci_derece_saat_yonu": 0.9,
+     "oteleme_cerceve_px": [
+      0.0,
+      11.4
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      23.813,
+      13.819
+     ]
+    },
+    {
+     "yas_myo": 5,
+     "aci_derece_saat_yonu": 1.5,
+     "oteleme_cerceve_px": [
+      0.0,
+      19.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      23.479,
+      13.819
+     ]
+    },
+    {
+     "yas_myo": 8,
+     "aci_derece_saat_yonu": 2.4,
+     "oteleme_cerceve_px": [
+      0.0,
+      30.4
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      22.979,
+      13.819
+     ]
+    },
+    {
+     "yas_myo": 10,
+     "aci_derece_saat_yonu": 3.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      38.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      22.645,
+      13.819
+     ]
+    },
+    {
+     "yas_myo": 12,
+     "aci_derece_saat_yonu": 3.6,
+     "oteleme_cerceve_px": [
+      0.0,
+      46.4
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      22.276,
+      13.819
+     ]
+    },
+    {
+     "yas_myo": 15,
+     "aci_derece_saat_yonu": 4.5,
+     "oteleme_cerceve_px": [
+      0.0,
+      59.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      21.723,
+      13.819
+     ]
+    },
+    {
+     "yas_myo": 18,
+     "aci_derece_saat_yonu": 5.4,
+     "oteleme_cerceve_px": [
+      0.0,
+      71.6
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      21.17,
+      13.819
+     ]
+    },
+    {
+     "yas_myo": 20,
+     "aci_derece_saat_yonu": 6.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      80.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      20.801,
+      13.819
+     ]
+    },
+    {
+     "yas_myo": 22,
+     "aci_derece_saat_yonu": 6.53,
+     "oteleme_cerceve_px": [
+      -0.7,
+      89.3
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      20.391,
+      13.79
+     ]
+    },
+    {
+     "yas_myo": 25,
+     "aci_derece_saat_yonu": 7.33,
+     "oteleme_cerceve_px": [
+      -1.7,
+      103.3
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      19.776,
+      13.746
+     ]
+    },
+    {
+     "yas_myo": 30,
+     "aci_derece_saat_yonu": 8.67,
+     "oteleme_cerceve_px": [
+      -3.3,
+      126.7
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      18.752,
+      13.673
+     ]
+    },
+    {
+     "yas_myo": 35,
+     "aci_derece_saat_yonu": 10.0,
+     "oteleme_cerceve_px": [
+      -5.0,
+      150.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      17.727,
+      13.6
+     ]
+    },
+    {
+     "yas_myo": 40,
+     "aci_derece_saat_yonu": 12.0,
+     "oteleme_cerceve_px": [
+      -10.0,
+      186.7
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      16.117,
+      13.381
+     ]
+    },
+    {
+     "yas_myo": 42,
+     "aci_derece_saat_yonu": 12.8,
+     "oteleme_cerceve_px": [
+      -12.0,
+      201.3
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      15.473,
+      13.293
+     ]
+    },
+    {
+     "yas_myo": 45,
+     "aci_derece_saat_yonu": 14.0,
+     "oteleme_cerceve_px": [
+      -15.0,
+      223.3
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      14.507,
+      13.161
+     ]
+    },
+    {
+     "yas_myo": 50,
+     "aci_derece_saat_yonu": 16.0,
+     "oteleme_cerceve_px": [
+      -20.0,
+      260.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      12.898,
+      12.942
+     ]
+    },
+    {
+     "yas_myo": 55,
+     "aci_derece_saat_yonu": 17.88,
+     "oteleme_cerceve_px": [
+      -26.2,
+      341.2
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      9.33,
+      12.668
+     ]
+    },
+    {
+     "yas_myo": 60,
+     "aci_derece_saat_yonu": 19.75,
+     "oteleme_cerceve_px": [
+      -32.5,
+      422.5
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      5.762,
+      12.394
+     ]
+    },
+    {
+     "yas_myo": 65,
+     "aci_derece_saat_yonu": 21.62,
+     "oteleme_cerceve_px": [
+      -38.8,
+      503.8
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      2.195,
+      12.12
+     ]
+    },
+    {
+     "yas_myo": 66,
+     "aci_derece_saat_yonu": 22.0,
+     "oteleme_cerceve_px": [
+      -40.0,
+      520.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      1.481,
+      12.065
+     ]
+    },
+    {
+     "yas_myo": 70,
+     "aci_derece_saat_yonu": 23.26,
+     "oteleme_cerceve_px": [
+      -44.2,
+      578.9
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -1.107,
+      11.88
+     ]
+    },
+    {
+     "yas_myo": 75,
+     "aci_derece_saat_yonu": 24.84,
+     "oteleme_cerceve_px": [
+      -49.5,
+      652.6
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -4.342,
+      11.649
+     ]
+    },
+    {
+     "yas_myo": 80,
+     "aci_derece_saat_yonu": 26.42,
+     "oteleme_cerceve_px": [
+      -54.7,
+      726.3
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -7.578,
+      11.418
+     ]
+    },
+    {
+     "yas_myo": 85,
+     "aci_derece_saat_yonu": 28.0,
+     "oteleme_cerceve_px": [
+      -60.0,
+      800.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -10.813,
+      11.188
+     ]
+    },
+    {
+     "yas_myo": 90,
+     "aci_derece_saat_yonu": 28.57,
+     "oteleme_cerceve_px": [
+      -62.9,
+      850.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -13.008,
+      11.062
+     ]
+    },
+    {
+     "yas_myo": 95,
+     "aci_derece_saat_yonu": 29.14,
+     "oteleme_cerceve_px": [
+      -65.7,
+      900.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -15.204,
+      10.937
+     ]
+    },
+    {
+     "yas_myo": 100,
+     "aci_derece_saat_yonu": 29.71,
+     "oteleme_cerceve_px": [
+      -68.6,
+      950.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -17.399,
+      10.812
+     ]
+    },
+    {
+     "yas_myo": 110,
+     "aci_derece_saat_yonu": 30.86,
+     "oteleme_cerceve_px": [
+      -74.3,
+      1050.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -21.79,
+      10.561
+     ]
+    },
+    {
+     "yas_myo": 120,
+     "aci_derece_saat_yonu": 32.0,
+     "oteleme_cerceve_px": [
+      -80.0,
+      1150.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -26.181,
+      10.31
+     ]
+    },
+    {
+     "yas_myo": 130,
+     "aci_derece_saat_yonu": 33.0,
+     "oteleme_cerceve_px": [
+      -83.3,
+      1233.3
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -29.84,
+      10.164
+     ]
+    },
+    {
+     "yas_myo": 140,
+     "aci_derece_saat_yonu": 34.0,
+     "oteleme_cerceve_px": [
+      -86.7,
+      1316.7
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -33.499,
+      10.018
+     ]
+    },
+    {
+     "yas_myo": 150,
+     "aci_derece_saat_yonu": 35.0,
+     "oteleme_cerceve_px": [
+      -90.0,
+      1400.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -37.158,
+      9.872
+     ]
+    },
+    {
+     "yas_myo": 160,
+     "aci_derece_saat_yonu": 35.0,
+     "oteleme_cerceve_px": [
+      -90.0,
+      1400.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -37.158,
+      9.872
+     ]
+    },
+    {
+     "yas_myo": 170,
+     "aci_derece_saat_yonu": 35.0,
+     "oteleme_cerceve_px": [
+      -90.0,
+      1400.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -37.158,
+      9.872
+     ]
+    },
+    {
+     "yas_myo": 180,
+     "aci_derece_saat_yonu": 35.0,
+     "oteleme_cerceve_px": [
+      -90.0,
+      1400.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -37.158,
+      9.872
+     ]
+    },
+    {
+     "yas_myo": 190,
+     "aci_derece_saat_yonu": 35.0,
+     "oteleme_cerceve_px": [
+      -90.0,
+      1400.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -37.158,
+      9.872
+     ]
+    },
+    {
+     "yas_myo": 200,
+     "aci_derece_saat_yonu": 35.0,
+     "oteleme_cerceve_px": [
+      -90.0,
+      1400.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -37.158,
+      9.872
+     ]
+    },
+    {
+     "yas_myo": 210,
+     "aci_derece_saat_yonu": 35.0,
+     "oteleme_cerceve_px": [
+      -90.0,
+      1400.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -37.158,
+      9.872
+     ]
+    },
+    {
+     "yas_myo": 220,
+     "aci_derece_saat_yonu": 35.0,
+     "oteleme_cerceve_px": [
+      -90.0,
+      1400.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -37.158,
+      9.872
+     ]
+    },
+    {
+     "yas_myo": 230,
+     "aci_derece_saat_yonu": 35.0,
+     "oteleme_cerceve_px": [
+      -90.0,
+      1400.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -37.158,
+      9.872
+     ]
+    },
+    {
+     "yas_myo": 240,
+     "aci_derece_saat_yonu": 35.0,
+     "oteleme_cerceve_px": [
+      -90.0,
+      1400.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -37.158,
+      9.872
+     ]
+    },
+    {
+     "yas_myo": 250,
+     "aci_derece_saat_yonu": 35.0,
+     "oteleme_cerceve_px": [
+      -90.0,
+      1400.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -37.158,
+      9.872
+     ]
+    },
+    {
+     "yas_myo": 260,
+     "aci_derece_saat_yonu": 35.0,
+     "oteleme_cerceve_px": [
+      -90.0,
+      1400.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -37.158,
+      9.872
+     ]
+    },
+    {
+     "yas_myo": 270,
+     "aci_derece_saat_yonu": 35.0,
+     "oteleme_cerceve_px": [
+      -90.0,
+      1400.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -37.158,
+      9.872
+     ]
+    },
+    {
+     "yas_myo": 280,
+     "aci_derece_saat_yonu": 35.0,
+     "oteleme_cerceve_px": [
+      -90.0,
+      1400.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -37.158,
+      9.872
+     ]
+    },
+    {
+     "yas_myo": 290,
+     "aci_derece_saat_yonu": 35.0,
+     "oteleme_cerceve_px": [
+      -90.0,
+      1400.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -37.158,
+      9.872
+     ]
+    },
+    {
+     "yas_myo": 300,
+     "aci_derece_saat_yonu": 35.0,
+     "oteleme_cerceve_px": [
+      -90.0,
+      1400.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -37.158,
+      9.872
+     ]
+    },
+    {
+     "yas_myo": 310,
+     "aci_derece_saat_yonu": 35.0,
+     "oteleme_cerceve_px": [
+      -90.0,
+      1400.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -37.158,
+      9.872
+     ]
+    },
+    {
+     "yas_myo": 320,
+     "aci_derece_saat_yonu": 35.0,
+     "oteleme_cerceve_px": [
+      -90.0,
+      1400.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -37.158,
+      9.872
+     ]
+    },
+    {
+     "yas_myo": 330,
+     "aci_derece_saat_yonu": 35.0,
+     "oteleme_cerceve_px": [
+      -90.0,
+      1400.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -37.158,
+      9.872
+     ]
+    },
+    {
+     "yas_myo": 340,
+     "aci_derece_saat_yonu": 35.0,
+     "oteleme_cerceve_px": [
+      -90.0,
+      1400.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -37.158,
+      9.872
+     ]
+    },
+    {
+     "yas_myo": 350,
+     "aci_derece_saat_yonu": 35.0,
+     "oteleme_cerceve_px": [
+      -90.0,
+      1400.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -37.158,
+      9.872
+     ]
+    },
+    {
+     "yas_myo": 360,
+     "aci_derece_saat_yonu": 35.0,
+     "oteleme_cerceve_px": [
+      -90.0,
+      1400.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -37.158,
+      9.872
+     ]
+    },
+    {
+     "yas_myo": 370,
+     "aci_derece_saat_yonu": 35.0,
+     "oteleme_cerceve_px": [
+      -90.0,
+      1400.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -37.158,
+      9.872
+     ]
+    },
+    {
+     "yas_myo": 380,
+     "aci_derece_saat_yonu": 35.0,
+     "oteleme_cerceve_px": [
+      -90.0,
+      1400.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -37.158,
+      9.872
+     ]
+    },
+    {
+     "yas_myo": 390,
+     "aci_derece_saat_yonu": 35.0,
+     "oteleme_cerceve_px": [
+      -90.0,
+      1400.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -37.158,
+      9.872
+     ]
+    },
+    {
+     "yas_myo": 400,
+     "aci_derece_saat_yonu": 35.0,
+     "oteleme_cerceve_px": [
+      -90.0,
+      1400.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -37.158,
+      9.872
+     ]
+    }
+   ]
+  },
+  "4": {
+   "ad": "Güneybatı",
+   "kimlik_8k": 5,
+   "bugunku_agirlik_merkezi_enlem_boylam": [
+    15.376,
+    -26.765
+   ],
+   "gecmis_donusum": [
+    {
+     "yas_myo": 0,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      15.376,
+      -26.765
+     ]
+    },
+    {
+     "yas_myo": 3,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      15.376,
+      -26.765
+     ]
+    },
+    {
+     "yas_myo": 5,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      15.376,
+      -26.765
+     ]
+    },
+    {
+     "yas_myo": 8,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      15.376,
+      -26.765
+     ]
+    },
+    {
+     "yas_myo": 10,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      15.376,
+      -26.765
+     ]
+    },
+    {
+     "yas_myo": 12,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      15.376,
+      -26.765
+     ]
+    },
+    {
+     "yas_myo": 15,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      15.376,
+      -26.765
+     ]
+    },
+    {
+     "yas_myo": 18,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      15.376,
+      -26.765
+     ]
+    },
+    {
+     "yas_myo": 20,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      15.376,
+      -26.765
+     ]
+    },
+    {
+     "yas_myo": 22,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      15.376,
+      -26.765
+     ]
+    },
+    {
+     "yas_myo": 25,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      15.376,
+      -26.765
+     ]
+    },
+    {
+     "yas_myo": 30,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      15.376,
+      -26.765
+     ]
+    },
+    {
+     "yas_myo": 35,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      15.376,
+      -26.765
+     ]
+    },
+    {
+     "yas_myo": 40,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      15.376,
+      -26.765
+     ]
+    },
+    {
+     "yas_myo": 42,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      15.376,
+      -26.765
+     ]
+    },
+    {
+     "yas_myo": 45,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      15.376,
+      -26.765
+     ]
+    },
+    {
+     "yas_myo": 50,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      15.376,
+      -26.765
+     ]
+    },
+    {
+     "yas_myo": 55,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      15.376,
+      -26.765
+     ]
+    },
+    {
+     "yas_myo": 60,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      15.376,
+      -26.765
+     ]
+    },
+    {
+     "yas_myo": 65,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      15.376,
+      -26.765
+     ]
+    },
+    {
+     "yas_myo": 66,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      15.376,
+      -26.765
+     ]
+    },
+    {
+     "yas_myo": 70,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      15.376,
+      -26.765
+     ]
+    },
+    {
+     "yas_myo": 75,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      15.376,
+      -26.765
+     ]
+    },
+    {
+     "yas_myo": 80,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      15.376,
+      -26.765
+     ]
+    },
+    {
+     "yas_myo": 85,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      15.376,
+      -26.765
+     ]
+    },
+    {
+     "yas_myo": 90,
+     "aci_derece_saat_yonu": -3.33,
+     "oteleme_cerceve_px": [
+      8.3,
+      -13.3
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      15.962,
+      -26.4
+     ]
+    },
+    {
+     "yas_myo": 95,
+     "aci_derece_saat_yonu": -6.67,
+     "oteleme_cerceve_px": [
+      16.7,
+      -26.7
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      16.547,
+      -26.034
+     ]
+    },
+    {
+     "yas_myo": 100,
+     "aci_derece_saat_yonu": -10.0,
+     "oteleme_cerceve_px": [
+      25.0,
+      -40.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      17.133,
+      -25.669
+     ]
+    },
+    {
+     "yas_myo": 110,
+     "aci_derece_saat_yonu": -16.67,
+     "oteleme_cerceve_px": [
+      41.7,
+      -66.7
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      18.304,
+      -24.937
+     ]
+    },
+    {
+     "yas_myo": 120,
+     "aci_derece_saat_yonu": -23.0,
+     "oteleme_cerceve_px": [
+      58.7,
+      -92.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      19.416,
+      -24.192
+     ]
+    },
+    {
+     "yas_myo": 130,
+     "aci_derece_saat_yonu": -29.0,
+     "oteleme_cerceve_px": [
+      76.0,
+      -116.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      20.47,
+      -23.432
+     ]
+    },
+    {
+     "yas_myo": 140,
+     "aci_derece_saat_yonu": -29.0,
+     "oteleme_cerceve_px": [
+      76.0,
+      -116.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      20.47,
+      -23.432
+     ]
+    },
+    {
+     "yas_myo": 150,
+     "aci_derece_saat_yonu": -29.0,
+     "oteleme_cerceve_px": [
+      76.0,
+      -116.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      20.47,
+      -23.432
+     ]
+    },
+    {
+     "yas_myo": 160,
+     "aci_derece_saat_yonu": -29.0,
+     "oteleme_cerceve_px": [
+      76.0,
+      -116.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      20.47,
+      -23.432
+     ]
+    },
+    {
+     "yas_myo": 170,
+     "aci_derece_saat_yonu": -29.0,
+     "oteleme_cerceve_px": [
+      76.0,
+      -116.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      20.47,
+      -23.432
+     ]
+    },
+    {
+     "yas_myo": 180,
+     "aci_derece_saat_yonu": -29.0,
+     "oteleme_cerceve_px": [
+      76.0,
+      -116.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      20.47,
+      -23.432
+     ]
+    },
+    {
+     "yas_myo": 190,
+     "aci_derece_saat_yonu": -29.0,
+     "oteleme_cerceve_px": [
+      76.0,
+      -116.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      20.47,
+      -23.432
+     ]
+    },
+    {
+     "yas_myo": 200,
+     "aci_derece_saat_yonu": -29.0,
+     "oteleme_cerceve_px": [
+      76.0,
+      -116.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      20.47,
+      -23.432
+     ]
+    },
+    {
+     "yas_myo": 210,
+     "aci_derece_saat_yonu": -29.0,
+     "oteleme_cerceve_px": [
+      76.0,
+      -116.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      20.47,
+      -23.432
+     ]
+    },
+    {
+     "yas_myo": 220,
+     "aci_derece_saat_yonu": -29.0,
+     "oteleme_cerceve_px": [
+      76.0,
+      -116.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      20.47,
+      -23.432
+     ]
+    },
+    {
+     "yas_myo": 230,
+     "aci_derece_saat_yonu": -29.0,
+     "oteleme_cerceve_px": [
+      76.0,
+      -116.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      20.47,
+      -23.432
+     ]
+    },
+    {
+     "yas_myo": 240,
+     "aci_derece_saat_yonu": -29.0,
+     "oteleme_cerceve_px": [
+      76.0,
+      -116.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      20.47,
+      -23.432
+     ]
+    },
+    {
+     "yas_myo": 250,
+     "aci_derece_saat_yonu": -29.0,
+     "oteleme_cerceve_px": [
+      76.0,
+      -116.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      20.47,
+      -23.432
+     ]
+    },
+    {
+     "yas_myo": 260,
+     "aci_derece_saat_yonu": -29.0,
+     "oteleme_cerceve_px": [
+      76.0,
+      -116.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      20.47,
+      -23.432
+     ]
+    },
+    {
+     "yas_myo": 270,
+     "aci_derece_saat_yonu": -29.0,
+     "oteleme_cerceve_px": [
+      76.0,
+      -116.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      20.47,
+      -23.432
+     ]
+    },
+    {
+     "yas_myo": 280,
+     "aci_derece_saat_yonu": -29.0,
+     "oteleme_cerceve_px": [
+      76.0,
+      -116.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      20.47,
+      -23.432
+     ]
+    },
+    {
+     "yas_myo": 290,
+     "aci_derece_saat_yonu": -29.0,
+     "oteleme_cerceve_px": [
+      76.0,
+      -116.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      20.47,
+      -23.432
+     ]
+    },
+    {
+     "yas_myo": 300,
+     "aci_derece_saat_yonu": -29.0,
+     "oteleme_cerceve_px": [
+      76.0,
+      -116.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      20.47,
+      -23.432
+     ]
+    },
+    {
+     "yas_myo": 310,
+     "aci_derece_saat_yonu": -29.0,
+     "oteleme_cerceve_px": [
+      76.0,
+      -116.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      20.47,
+      -23.432
+     ]
+    },
+    {
+     "yas_myo": 320,
+     "aci_derece_saat_yonu": -29.0,
+     "oteleme_cerceve_px": [
+      76.0,
+      -116.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      20.47,
+      -23.432
+     ]
+    },
+    {
+     "yas_myo": 330,
+     "aci_derece_saat_yonu": -29.0,
+     "oteleme_cerceve_px": [
+      76.0,
+      -116.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      20.47,
+      -23.432
+     ]
+    },
+    {
+     "yas_myo": 340,
+     "aci_derece_saat_yonu": -29.0,
+     "oteleme_cerceve_px": [
+      76.0,
+      -116.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      20.47,
+      -23.432
+     ]
+    },
+    {
+     "yas_myo": 350,
+     "aci_derece_saat_yonu": -29.0,
+     "oteleme_cerceve_px": [
+      76.0,
+      -116.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      20.47,
+      -23.432
+     ]
+    },
+    {
+     "yas_myo": 360,
+     "aci_derece_saat_yonu": -29.0,
+     "oteleme_cerceve_px": [
+      76.0,
+      -116.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      20.47,
+      -23.432
+     ]
+    },
+    {
+     "yas_myo": 370,
+     "aci_derece_saat_yonu": -29.0,
+     "oteleme_cerceve_px": [
+      76.0,
+      -116.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      20.47,
+      -23.432
+     ]
+    },
+    {
+     "yas_myo": 380,
+     "aci_derece_saat_yonu": -29.0,
+     "oteleme_cerceve_px": [
+      76.0,
+      -116.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      20.47,
+      -23.432
+     ]
+    },
+    {
+     "yas_myo": 390,
+     "aci_derece_saat_yonu": -29.0,
+     "oteleme_cerceve_px": [
+      76.0,
+      -116.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      20.47,
+      -23.432
+     ]
+    },
+    {
+     "yas_myo": 400,
+     "aci_derece_saat_yonu": -29.0,
+     "oteleme_cerceve_px": [
+      76.0,
+      -116.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      20.47,
+      -23.432
+     ]
+    }
+   ]
+  },
+  "5": {
+   "ad": "Güney Orta (Orta Blok)",
+   "kimlik_8k": 6,
+   "bugunku_agirlik_merkezi_enlem_boylam": [
+    13.373,
+    -8.492
+   ],
+   "gecmis_donusum": [
+    {
+     "yas_myo": 0,
+     "aci_derece_saat_yonu": -0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      13.373,
+      -8.492
+     ]
+    },
+    {
+     "yas_myo": 3,
+     "aci_derece_saat_yonu": -2.38,
+     "oteleme_cerceve_px": [
+      21.0,
+      0.8
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      13.336,
+      -7.57
+     ]
+    },
+    {
+     "yas_myo": 5,
+     "aci_derece_saat_yonu": -3.97,
+     "oteleme_cerceve_px": [
+      35.0,
+      1.4
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      13.312,
+      -6.955
+     ]
+    },
+    {
+     "yas_myo": 8,
+     "aci_derece_saat_yonu": -6.35,
+     "oteleme_cerceve_px": [
+      56.1,
+      2.2
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      13.275,
+      -6.033
+     ]
+    },
+    {
+     "yas_myo": 10,
+     "aci_derece_saat_yonu": -7.94,
+     "oteleme_cerceve_px": [
+      70.1,
+      2.8
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      13.25,
+      -5.419
+     ]
+    },
+    {
+     "yas_myo": 12,
+     "aci_derece_saat_yonu": -9.53,
+     "oteleme_cerceve_px": [
+      84.1,
+      3.4
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      13.226,
+      -4.804
+     ]
+    },
+    {
+     "yas_myo": 15,
+     "aci_derece_saat_yonu": -11.91,
+     "oteleme_cerceve_px": [
+      105.1,
+      4.2
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      13.189,
+      -3.882
+     ]
+    },
+    {
+     "yas_myo": 18,
+     "aci_derece_saat_yonu": -14.29,
+     "oteleme_cerceve_px": [
+      126.1,
+      5.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      13.152,
+      -2.96
+     ]
+    },
+    {
+     "yas_myo": 20,
+     "aci_derece_saat_yonu": -15.88,
+     "oteleme_cerceve_px": [
+      140.1,
+      5.6
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      13.127,
+      -2.345
+     ]
+    },
+    {
+     "yas_myo": 22,
+     "aci_derece_saat_yonu": -17.47,
+     "oteleme_cerceve_px": [
+      154.1,
+      6.2
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      13.103,
+      -1.73
+     ]
+    },
+    {
+     "yas_myo": 25,
+     "aci_derece_saat_yonu": -16.67,
+     "oteleme_cerceve_px": [
+      150.9,
+      15.2
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      12.706,
+      -1.874
+     ]
+    },
+    {
+     "yas_myo": 30,
+     "aci_derece_saat_yonu": -15.33,
+     "oteleme_cerceve_px": [
+      145.5,
+      30.2
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      12.047,
+      -2.108
+     ]
+    },
+    {
+     "yas_myo": 35,
+     "aci_derece_saat_yonu": -14.0,
+     "oteleme_cerceve_px": [
+      140.4,
+      45.1
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      11.392,
+      -2.332
+     ]
+    },
+    {
+     "yas_myo": 40,
+     "aci_derece_saat_yonu": -12.0,
+     "oteleme_cerceve_px": [
+      130.6,
+      69.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      10.342,
+      -2.763
+     ]
+    },
+    {
+     "yas_myo": 42,
+     "aci_derece_saat_yonu": -11.2,
+     "oteleme_cerceve_px": [
+      126.8,
+      78.5
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      9.925,
+      -2.93
+     ]
+    },
+    {
+     "yas_myo": 45,
+     "aci_derece_saat_yonu": -10.0,
+     "oteleme_cerceve_px": [
+      121.2,
+      92.8
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      9.3,
+      -3.174
+     ]
+    },
+    {
+     "yas_myo": 50,
+     "aci_derece_saat_yonu": -8.0,
+     "oteleme_cerceve_px": [
+      112.3,
+      116.4
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      8.264,
+      -3.565
+     ]
+    },
+    {
+     "yas_myo": 55,
+     "aci_derece_saat_yonu": -6.12,
+     "oteleme_cerceve_px": [
+      102.8,
+      185.2
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      5.239,
+      -3.981
+     ]
+    },
+    {
+     "yas_myo": 60,
+     "aci_derece_saat_yonu": -4.25,
+     "oteleme_cerceve_px": [
+      93.7,
+      254.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      2.219,
+      -4.38
+     ]
+    },
+    {
+     "yas_myo": 65,
+     "aci_derece_saat_yonu": -2.38,
+     "oteleme_cerceve_px": [
+      85.1,
+      322.7
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -0.797,
+      -4.761
+     ]
+    },
+    {
+     "yas_myo": 66,
+     "aci_derece_saat_yonu": -2.0,
+     "oteleme_cerceve_px": [
+      83.4,
+      336.4
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -1.4,
+      -4.835
+     ]
+    },
+    {
+     "yas_myo": 70,
+     "aci_derece_saat_yonu": -0.74,
+     "oteleme_cerceve_px": [
+      77.8,
+      386.9
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -3.614,
+      -5.079
+     ]
+    },
+    {
+     "yas_myo": 75,
+     "aci_derece_saat_yonu": 0.84,
+     "oteleme_cerceve_px": [
+      71.1,
+      449.9
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -6.381,
+      -5.373
+     ]
+    },
+    {
+     "yas_myo": 80,
+     "aci_derece_saat_yonu": 2.42,
+     "oteleme_cerceve_px": [
+      64.7,
+      512.9
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -9.146,
+      -5.653
+     ]
+    },
+    {
+     "yas_myo": 85,
+     "aci_derece_saat_yonu": 4.0,
+     "oteleme_cerceve_px": [
+      58.6,
+      575.8
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -11.91,
+      -5.921
+     ]
+    },
+    {
+     "yas_myo": 90,
+     "aci_derece_saat_yonu": 4.57,
+     "oteleme_cerceve_px": [
+      55.5,
+      621.9
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -13.935,
+      -6.056
+     ]
+    },
+    {
+     "yas_myo": 95,
+     "aci_derece_saat_yonu": 5.14,
+     "oteleme_cerceve_px": [
+      52.5,
+      668.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -15.959,
+      -6.19
+     ]
+    },
+    {
+     "yas_myo": 100,
+     "aci_derece_saat_yonu": 5.71,
+     "oteleme_cerceve_px": [
+      49.5,
+      714.1
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -17.983,
+      -6.322
+     ]
+    },
+    {
+     "yas_myo": 110,
+     "aci_derece_saat_yonu": 6.86,
+     "oteleme_cerceve_px": [
+      43.6,
+      806.3
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -22.032,
+      -6.581
+     ]
+    },
+    {
+     "yas_myo": 120,
+     "aci_derece_saat_yonu": 8.0,
+     "oteleme_cerceve_px": [
+      37.8,
+      898.5
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -26.081,
+      -6.833
+     ]
+    },
+    {
+     "yas_myo": 130,
+     "aci_derece_saat_yonu": 9.0,
+     "oteleme_cerceve_px": [
+      34.6,
+      975.1
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -29.44,
+      -6.975
+     ]
+    },
+    {
+     "yas_myo": 140,
+     "aci_derece_saat_yonu": 10.0,
+     "oteleme_cerceve_px": [
+      31.5,
+      1051.6
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -32.8,
+      -7.111
+     ]
+    },
+    {
+     "yas_myo": 150,
+     "aci_derece_saat_yonu": 11.0,
+     "oteleme_cerceve_px": [
+      28.5,
+      1128.1
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -36.16,
+      -7.243
+     ]
+    },
+    {
+     "yas_myo": 160,
+     "aci_derece_saat_yonu": 11.0,
+     "oteleme_cerceve_px": [
+      28.5,
+      1128.1
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -36.16,
+      -7.243
+     ]
+    },
+    {
+     "yas_myo": 170,
+     "aci_derece_saat_yonu": 11.0,
+     "oteleme_cerceve_px": [
+      28.5,
+      1128.1
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -36.16,
+      -7.243
+     ]
+    },
+    {
+     "yas_myo": 180,
+     "aci_derece_saat_yonu": 11.0,
+     "oteleme_cerceve_px": [
+      28.5,
+      1128.1
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -36.16,
+      -7.243
+     ]
+    },
+    {
+     "yas_myo": 190,
+     "aci_derece_saat_yonu": 11.0,
+     "oteleme_cerceve_px": [
+      28.5,
+      1128.1
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -36.16,
+      -7.243
+     ]
+    },
+    {
+     "yas_myo": 200,
+     "aci_derece_saat_yonu": 11.0,
+     "oteleme_cerceve_px": [
+      28.5,
+      1128.1
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -36.16,
+      -7.243
+     ]
+    },
+    {
+     "yas_myo": 210,
+     "aci_derece_saat_yonu": 11.0,
+     "oteleme_cerceve_px": [
+      28.5,
+      1128.1
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -36.16,
+      -7.243
+     ]
+    },
+    {
+     "yas_myo": 220,
+     "aci_derece_saat_yonu": 11.0,
+     "oteleme_cerceve_px": [
+      28.5,
+      1128.1
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -36.16,
+      -7.243
+     ]
+    },
+    {
+     "yas_myo": 230,
+     "aci_derece_saat_yonu": 11.0,
+     "oteleme_cerceve_px": [
+      28.5,
+      1128.1
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -36.16,
+      -7.243
+     ]
+    },
+    {
+     "yas_myo": 240,
+     "aci_derece_saat_yonu": 11.0,
+     "oteleme_cerceve_px": [
+      28.5,
+      1128.1
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -36.16,
+      -7.243
+     ]
+    },
+    {
+     "yas_myo": 250,
+     "aci_derece_saat_yonu": 11.0,
+     "oteleme_cerceve_px": [
+      28.5,
+      1128.1
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -36.16,
+      -7.243
+     ]
+    },
+    {
+     "yas_myo": 260,
+     "aci_derece_saat_yonu": 11.0,
+     "oteleme_cerceve_px": [
+      28.5,
+      1128.1
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -36.16,
+      -7.243
+     ]
+    },
+    {
+     "yas_myo": 270,
+     "aci_derece_saat_yonu": 11.0,
+     "oteleme_cerceve_px": [
+      28.5,
+      1128.1
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -36.16,
+      -7.243
+     ]
+    },
+    {
+     "yas_myo": 280,
+     "aci_derece_saat_yonu": 11.0,
+     "oteleme_cerceve_px": [
+      28.5,
+      1128.1
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -36.16,
+      -7.243
+     ]
+    },
+    {
+     "yas_myo": 290,
+     "aci_derece_saat_yonu": 11.0,
+     "oteleme_cerceve_px": [
+      28.5,
+      1128.1
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -36.16,
+      -7.243
+     ]
+    },
+    {
+     "yas_myo": 300,
+     "aci_derece_saat_yonu": 11.0,
+     "oteleme_cerceve_px": [
+      28.5,
+      1128.1
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -36.16,
+      -7.243
+     ]
+    },
+    {
+     "yas_myo": 310,
+     "aci_derece_saat_yonu": 11.0,
+     "oteleme_cerceve_px": [
+      28.5,
+      1128.1
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -36.16,
+      -7.243
+     ]
+    },
+    {
+     "yas_myo": 320,
+     "aci_derece_saat_yonu": 11.0,
+     "oteleme_cerceve_px": [
+      28.5,
+      1128.1
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -36.16,
+      -7.243
+     ]
+    },
+    {
+     "yas_myo": 330,
+     "aci_derece_saat_yonu": 11.0,
+     "oteleme_cerceve_px": [
+      28.5,
+      1128.1
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -36.16,
+      -7.243
+     ]
+    },
+    {
+     "yas_myo": 340,
+     "aci_derece_saat_yonu": 11.0,
+     "oteleme_cerceve_px": [
+      28.5,
+      1128.1
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -36.16,
+      -7.243
+     ]
+    },
+    {
+     "yas_myo": 350,
+     "aci_derece_saat_yonu": 11.0,
+     "oteleme_cerceve_px": [
+      28.5,
+      1128.1
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -36.16,
+      -7.243
+     ]
+    },
+    {
+     "yas_myo": 360,
+     "aci_derece_saat_yonu": 11.0,
+     "oteleme_cerceve_px": [
+      28.5,
+      1128.1
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -36.16,
+      -7.243
+     ]
+    },
+    {
+     "yas_myo": 370,
+     "aci_derece_saat_yonu": 11.0,
+     "oteleme_cerceve_px": [
+      28.5,
+      1128.1
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -36.16,
+      -7.243
+     ]
+    },
+    {
+     "yas_myo": 380,
+     "aci_derece_saat_yonu": 11.0,
+     "oteleme_cerceve_px": [
+      28.5,
+      1128.1
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -36.16,
+      -7.243
+     ]
+    },
+    {
+     "yas_myo": 390,
+     "aci_derece_saat_yonu": 11.0,
+     "oteleme_cerceve_px": [
+      28.5,
+      1128.1
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -36.16,
+      -7.243
+     ]
+    },
+    {
+     "yas_myo": 400,
+     "aci_derece_saat_yonu": 11.0,
+     "oteleme_cerceve_px": [
+      28.5,
+      1128.1
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -36.16,
+      -7.243
+     ]
+    }
+   ]
+  },
+  "6": {
+   "ad": "İç deniz adası (Ada Bloğu)",
+   "kimlik_8k": 7,
+   "bugunku_agirlik_merkezi_enlem_boylam": [
+    30.557,
+    -11.382
+   ],
+   "gecmis_donusum": [
+    {
+     "yas_myo": 0,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      30.557,
+      -11.382
+     ]
+    },
+    {
+     "yas_myo": 3,
+     "aci_derece_saat_yonu": -0.25,
+     "oteleme_cerceve_px": [
+      -2.5,
+      -5.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      30.777,
+      -11.492
+     ]
+    },
+    {
+     "yas_myo": 5,
+     "aci_derece_saat_yonu": -0.42,
+     "oteleme_cerceve_px": [
+      -4.2,
+      -8.3
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      30.923,
+      -11.565
+     ]
+    },
+    {
+     "yas_myo": 8,
+     "aci_derece_saat_yonu": -0.67,
+     "oteleme_cerceve_px": [
+      -6.7,
+      -13.3
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      31.143,
+      -11.675
+     ]
+    },
+    {
+     "yas_myo": 10,
+     "aci_derece_saat_yonu": -0.83,
+     "oteleme_cerceve_px": [
+      -8.3,
+      -16.7
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      31.289,
+      -11.748
+     ]
+    },
+    {
+     "yas_myo": 12,
+     "aci_derece_saat_yonu": -1.0,
+     "oteleme_cerceve_px": [
+      -10.0,
+      -20.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      31.435,
+      -11.821
+     ]
+    },
+    {
+     "yas_myo": 15,
+     "aci_derece_saat_yonu": -1.69,
+     "oteleme_cerceve_px": [
+      -14.6,
+      -28.1
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      31.79,
+      -12.023
+     ]
+    },
+    {
+     "yas_myo": 18,
+     "aci_derece_saat_yonu": -2.38,
+     "oteleme_cerceve_px": [
+      -19.2,
+      -36.2
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      32.145,
+      -12.226
+     ]
+    },
+    {
+     "yas_myo": 20,
+     "aci_derece_saat_yonu": -2.85,
+     "oteleme_cerceve_px": [
+      -22.3,
+      -41.5
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      32.381,
+      -12.361
+     ]
+    },
+    {
+     "yas_myo": 22,
+     "aci_derece_saat_yonu": -3.31,
+     "oteleme_cerceve_px": [
+      -25.4,
+      -46.9
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      32.617,
+      -12.496
+     ]
+    },
+    {
+     "yas_myo": 25,
+     "aci_derece_saat_yonu": -4.0,
+     "oteleme_cerceve_px": [
+      -30.0,
+      -55.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      32.972,
+      -12.698
+     ]
+    },
+    {
+     "yas_myo": 30,
+     "aci_derece_saat_yonu": -4.17,
+     "oteleme_cerceve_px": [
+      -30.8,
+      -56.2
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      33.027,
+      -12.735
+     ]
+    },
+    {
+     "yas_myo": 35,
+     "aci_derece_saat_yonu": -4.33,
+     "oteleme_cerceve_px": [
+      -31.7,
+      -57.5
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      33.082,
+      -12.771
+     ]
+    },
+    {
+     "yas_myo": 40,
+     "aci_derece_saat_yonu": -4.5,
+     "oteleme_cerceve_px": [
+      -32.5,
+      -58.8
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      33.137,
+      -12.808
+     ]
+    },
+    {
+     "yas_myo": 42,
+     "aci_derece_saat_yonu": -4.57,
+     "oteleme_cerceve_px": [
+      -32.8,
+      -59.2
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      33.159,
+      -12.822
+     ]
+    },
+    {
+     "yas_myo": 45,
+     "aci_derece_saat_yonu": -4.67,
+     "oteleme_cerceve_px": [
+      -33.3,
+      -60.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      33.192,
+      -12.844
+     ]
+    },
+    {
+     "yas_myo": 50,
+     "aci_derece_saat_yonu": -4.83,
+     "oteleme_cerceve_px": [
+      -34.2,
+      -61.2
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      33.246,
+      -12.881
+     ]
+    },
+    {
+     "yas_myo": 55,
+     "aci_derece_saat_yonu": -5.0,
+     "oteleme_cerceve_px": [
+      -35.0,
+      -62.5
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      33.301,
+      -12.917
+     ]
+    },
+    {
+     "yas_myo": 60,
+     "aci_derece_saat_yonu": -5.17,
+     "oteleme_cerceve_px": [
+      -35.8,
+      -63.8
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      33.356,
+      -12.954
+     ]
+    },
+    {
+     "yas_myo": 65,
+     "aci_derece_saat_yonu": -5.33,
+     "oteleme_cerceve_px": [
+      -36.7,
+      -65.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      33.411,
+      -12.99
+     ]
+    },
+    {
+     "yas_myo": 66,
+     "aci_derece_saat_yonu": -5.37,
+     "oteleme_cerceve_px": [
+      -36.8,
+      -65.2
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      33.422,
+      -12.998
+     ]
+    },
+    {
+     "yas_myo": 70,
+     "aci_derece_saat_yonu": -5.5,
+     "oteleme_cerceve_px": [
+      -37.5,
+      -66.2
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      33.466,
+      -13.027
+     ]
+    },
+    {
+     "yas_myo": 75,
+     "aci_derece_saat_yonu": -5.67,
+     "oteleme_cerceve_px": [
+      -38.3,
+      -67.5
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      33.521,
+      -13.064
+     ]
+    },
+    {
+     "yas_myo": 80,
+     "aci_derece_saat_yonu": -5.83,
+     "oteleme_cerceve_px": [
+      -39.2,
+      -68.8
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      33.576,
+      -13.1
+     ]
+    },
+    {
+     "yas_myo": 85,
+     "aci_derece_saat_yonu": -6.0,
+     "oteleme_cerceve_px": [
+      -40.0,
+      -70.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      33.631,
+      -13.137
+     ]
+    },
+    {
+     "yas_myo": 90,
+     "aci_derece_saat_yonu": -7.67,
+     "oteleme_cerceve_px": [
+      -44.0,
+      -80.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      34.07,
+      -13.312
+     ]
+    },
+    {
+     "yas_myo": 95,
+     "aci_derece_saat_yonu": -9.33,
+     "oteleme_cerceve_px": [
+      -48.0,
+      -90.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      34.509,
+      -13.488
+     ]
+    },
+    {
+     "yas_myo": 100,
+     "aci_derece_saat_yonu": -11.0,
+     "oteleme_cerceve_px": [
+      -52.0,
+      -100.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      34.948,
+      -13.663
+     ]
+    },
+    {
+     "yas_myo": 110,
+     "aci_derece_saat_yonu": -15.0,
+     "oteleme_cerceve_px": [
+      -60.0,
+      -121.3
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      35.885,
+      -14.014
+     ]
+    },
+    {
+     "yas_myo": 120,
+     "aci_derece_saat_yonu": -18.67,
+     "oteleme_cerceve_px": [
+      -68.0,
+      -142.7
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      36.821,
+      -14.365
+     ]
+    },
+    {
+     "yas_myo": 130,
+     "aci_derece_saat_yonu": -22.0,
+     "oteleme_cerceve_px": [
+      -76.0,
+      -164.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      37.758,
+      -14.716
+     ]
+    },
+    {
+     "yas_myo": 140,
+     "aci_derece_saat_yonu": -22.0,
+     "oteleme_cerceve_px": [
+      -76.0,
+      -164.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      37.758,
+      -14.716
+     ]
+    },
+    {
+     "yas_myo": 150,
+     "aci_derece_saat_yonu": -22.0,
+     "oteleme_cerceve_px": [
+      -76.0,
+      -164.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      37.758,
+      -14.716
+     ]
+    },
+    {
+     "yas_myo": 160,
+     "aci_derece_saat_yonu": -22.0,
+     "oteleme_cerceve_px": [
+      -76.0,
+      -164.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      37.758,
+      -14.716
+     ]
+    },
+    {
+     "yas_myo": 170,
+     "aci_derece_saat_yonu": -22.0,
+     "oteleme_cerceve_px": [
+      -76.0,
+      -164.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      37.758,
+      -14.716
+     ]
+    },
+    {
+     "yas_myo": 180,
+     "aci_derece_saat_yonu": -22.0,
+     "oteleme_cerceve_px": [
+      -76.0,
+      -164.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      37.758,
+      -14.716
+     ]
+    },
+    {
+     "yas_myo": 190,
+     "aci_derece_saat_yonu": -22.0,
+     "oteleme_cerceve_px": [
+      -76.0,
+      -164.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      37.758,
+      -14.716
+     ]
+    },
+    {
+     "yas_myo": 200,
+     "aci_derece_saat_yonu": -22.0,
+     "oteleme_cerceve_px": [
+      -76.0,
+      -164.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      37.758,
+      -14.716
+     ]
+    },
+    {
+     "yas_myo": 210,
+     "aci_derece_saat_yonu": -22.0,
+     "oteleme_cerceve_px": [
+      -76.0,
+      -164.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      37.758,
+      -14.716
+     ]
+    },
+    {
+     "yas_myo": 220,
+     "aci_derece_saat_yonu": -22.0,
+     "oteleme_cerceve_px": [
+      -76.0,
+      -164.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      37.758,
+      -14.716
+     ]
+    },
+    {
+     "yas_myo": 230,
+     "aci_derece_saat_yonu": -22.0,
+     "oteleme_cerceve_px": [
+      -76.0,
+      -164.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      37.758,
+      -14.716
+     ]
+    },
+    {
+     "yas_myo": 240,
+     "aci_derece_saat_yonu": -22.0,
+     "oteleme_cerceve_px": [
+      -76.0,
+      -164.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      37.758,
+      -14.716
+     ]
+    },
+    {
+     "yas_myo": 250,
+     "aci_derece_saat_yonu": -22.0,
+     "oteleme_cerceve_px": [
+      -76.0,
+      -164.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      37.758,
+      -14.716
+     ]
+    },
+    {
+     "yas_myo": 260,
+     "aci_derece_saat_yonu": -22.0,
+     "oteleme_cerceve_px": [
+      -76.0,
+      -164.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      37.758,
+      -14.716
+     ]
+    },
+    {
+     "yas_myo": 270,
+     "aci_derece_saat_yonu": -22.0,
+     "oteleme_cerceve_px": [
+      -76.0,
+      -164.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      37.758,
+      -14.716
+     ]
+    },
+    {
+     "yas_myo": 280,
+     "aci_derece_saat_yonu": -22.0,
+     "oteleme_cerceve_px": [
+      -76.0,
+      -164.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      37.758,
+      -14.716
+     ]
+    },
+    {
+     "yas_myo": 290,
+     "aci_derece_saat_yonu": -22.0,
+     "oteleme_cerceve_px": [
+      -76.0,
+      -164.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      37.758,
+      -14.716
+     ]
+    },
+    {
+     "yas_myo": 300,
+     "aci_derece_saat_yonu": -22.0,
+     "oteleme_cerceve_px": [
+      -76.0,
+      -164.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      37.758,
+      -14.716
+     ]
+    },
+    {
+     "yas_myo": 310,
+     "aci_derece_saat_yonu": -22.0,
+     "oteleme_cerceve_px": [
+      -76.0,
+      -164.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      37.758,
+      -14.716
+     ]
+    },
+    {
+     "yas_myo": 320,
+     "aci_derece_saat_yonu": -22.0,
+     "oteleme_cerceve_px": [
+      -76.0,
+      -164.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      37.758,
+      -14.716
+     ]
+    },
+    {
+     "yas_myo": 330,
+     "aci_derece_saat_yonu": -22.0,
+     "oteleme_cerceve_px": [
+      -76.0,
+      -164.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      37.758,
+      -14.716
+     ]
+    },
+    {
+     "yas_myo": 340,
+     "aci_derece_saat_yonu": -22.0,
+     "oteleme_cerceve_px": [
+      -76.0,
+      -164.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      37.758,
+      -14.716
+     ]
+    },
+    {
+     "yas_myo": 350,
+     "aci_derece_saat_yonu": -22.0,
+     "oteleme_cerceve_px": [
+      -76.0,
+      -164.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      37.758,
+      -14.716
+     ]
+    },
+    {
+     "yas_myo": 360,
+     "aci_derece_saat_yonu": -22.0,
+     "oteleme_cerceve_px": [
+      -76.0,
+      -164.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      37.758,
+      -14.716
+     ]
+    },
+    {
+     "yas_myo": 370,
+     "aci_derece_saat_yonu": -22.0,
+     "oteleme_cerceve_px": [
+      -76.0,
+      -164.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      37.758,
+      -14.716
+     ]
+    },
+    {
+     "yas_myo": 380,
+     "aci_derece_saat_yonu": -22.0,
+     "oteleme_cerceve_px": [
+      -76.0,
+      -164.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      37.758,
+      -14.716
+     ]
+    },
+    {
+     "yas_myo": 390,
+     "aci_derece_saat_yonu": -22.0,
+     "oteleme_cerceve_px": [
+      -76.0,
+      -164.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      37.758,
+      -14.716
+     ]
+    },
+    {
+     "yas_myo": 400,
+     "aci_derece_saat_yonu": -22.0,
+     "oteleme_cerceve_px": [
+      -76.0,
+      -164.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      37.758,
+      -14.716
+     ]
+    }
+   ]
+  },
+  "7": {
+   "ad": "Uzun Yarımada Bloğu",
+   "kimlik_8k": 8,
+   "bugunku_agirlik_merkezi_enlem_boylam": [
+    11.594,
+    -1.114
+   ],
+   "gecmis_donusum": [
+    {
+     "yas_myo": 0,
+     "aci_derece_saat_yonu": 0.0,
+     "oteleme_cerceve_px": [
+      0.0,
+      0.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      11.594,
+      -1.114
+     ]
+    },
+    {
+     "yas_myo": 3,
+     "aci_derece_saat_yonu": 0.89,
+     "oteleme_cerceve_px": [
+      23.8,
+      24.7
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      10.51,
+      -0.068
+     ]
+    },
+    {
+     "yas_myo": 5,
+     "aci_derece_saat_yonu": 1.48,
+     "oteleme_cerceve_px": [
+      39.7,
+      41.1
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      9.788,
+      0.629
+     ]
+    },
+    {
+     "yas_myo": 8,
+     "aci_derece_saat_yonu": 2.38,
+     "oteleme_cerceve_px": [
+      63.6,
+      65.8
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      8.704,
+      1.675
+     ]
+    },
+    {
+     "yas_myo": 10,
+     "aci_derece_saat_yonu": 2.97,
+     "oteleme_cerceve_px": [
+      79.5,
+      82.3
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      7.981,
+      2.372
+     ]
+    },
+    {
+     "yas_myo": 12,
+     "aci_derece_saat_yonu": 3.56,
+     "oteleme_cerceve_px": [
+      95.4,
+      98.8
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      7.258,
+      3.07
+     ]
+    },
+    {
+     "yas_myo": 15,
+     "aci_derece_saat_yonu": 4.45,
+     "oteleme_cerceve_px": [
+      119.2,
+      123.4
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      6.174,
+      4.116
+     ]
+    },
+    {
+     "yas_myo": 18,
+     "aci_derece_saat_yonu": 5.35,
+     "oteleme_cerceve_px": [
+      143.1,
+      148.1
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      5.09,
+      5.162
+     ]
+    },
+    {
+     "yas_myo": 20,
+     "aci_derece_saat_yonu": 5.94,
+     "oteleme_cerceve_px": [
+      159.0,
+      164.6
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      4.368,
+      5.859
+     ]
+    },
+    {
+     "yas_myo": 22,
+     "aci_derece_saat_yonu": 6.53,
+     "oteleme_cerceve_px": [
+      174.9,
+      181.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      3.645,
+      6.556
+     ]
+    },
+    {
+     "yas_myo": 25,
+     "aci_derece_saat_yonu": 7.33,
+     "oteleme_cerceve_px": [
+      168.6,
+      192.7
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      3.133,
+      6.279
+     ]
+    },
+    {
+     "yas_myo": 30,
+     "aci_derece_saat_yonu": 8.67,
+     "oteleme_cerceve_px": [
+      158.1,
+      212.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      2.287,
+      5.821
+     ]
+    },
+    {
+     "yas_myo": 35,
+     "aci_derece_saat_yonu": 10.0,
+     "oteleme_cerceve_px": [
+      147.8,
+      231.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      1.45,
+      5.368
+     ]
+    },
+    {
+     "yas_myo": 40,
+     "aci_derece_saat_yonu": 12.0,
+     "oteleme_cerceve_px": [
+      129.9,
+      260.9
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      0.137,
+      4.586
+     ]
+    },
+    {
+     "yas_myo": 42,
+     "aci_derece_saat_yonu": 12.8,
+     "oteleme_cerceve_px": [
+      122.9,
+      272.8
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -0.382,
+      4.276
+     ]
+    },
+    {
+     "yas_myo": 45,
+     "aci_derece_saat_yonu": 14.0,
+     "oteleme_cerceve_px": [
+      112.4,
+      290.4
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -1.156,
+      3.815
+     ]
+    },
+    {
+     "yas_myo": 50,
+     "aci_derece_saat_yonu": 16.0,
+     "oteleme_cerceve_px": [
+      95.1,
+      319.4
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -2.43,
+      3.055
+     ]
+    },
+    {
+     "yas_myo": 55,
+     "aci_derece_saat_yonu": 17.88,
+     "oteleme_cerceve_px": [
+      77.5,
+      393.1
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -5.665,
+      2.285
+     ]
+    },
+    {
+     "yas_myo": 60,
+     "aci_derece_saat_yonu": 19.75,
+     "oteleme_cerceve_px": [
+      60.2,
+      466.4
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -8.885,
+      1.527
+     ]
+    },
+    {
+     "yas_myo": 65,
+     "aci_derece_saat_yonu": 21.62,
+     "oteleme_cerceve_px": [
+      43.2,
+      539.4
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -12.088,
+      0.78
+     ]
+    },
+    {
+     "yas_myo": 66,
+     "aci_derece_saat_yonu": 22.0,
+     "oteleme_cerceve_px": [
+      39.8,
+      553.9
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -12.727,
+      0.632
+     ]
+    },
+    {
+     "yas_myo": 70,
+     "aci_derece_saat_yonu": 23.26,
+     "oteleme_cerceve_px": [
+      28.5,
+      607.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -15.06,
+      0.137
+     ]
+    },
+    {
+     "yas_myo": 75,
+     "aci_derece_saat_yonu": 24.84,
+     "oteleme_cerceve_px": [
+      14.6,
+      673.2
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -17.966,
+      -0.474
+     ]
+    },
+    {
+     "yas_myo": 80,
+     "aci_derece_saat_yonu": 26.42,
+     "oteleme_cerceve_px": [
+      0.9,
+      739.2
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -20.862,
+      -1.075
+     ]
+    },
+    {
+     "yas_myo": 85,
+     "aci_derece_saat_yonu": 28.0,
+     "oteleme_cerceve_px": [
+      -12.6,
+      804.9
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -23.748,
+      -1.667
+     ]
+    },
+    {
+     "yas_myo": 90,
+     "aci_derece_saat_yonu": 28.57,
+     "oteleme_cerceve_px": [
+      -18.4,
+      852.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -25.814,
+      -1.92
+     ]
+    },
+    {
+     "yas_myo": 95,
+     "aci_derece_saat_yonu": 29.14,
+     "oteleme_cerceve_px": [
+      -24.1,
+      899.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -27.879,
+      -2.173
+     ]
+    },
+    {
+     "yas_myo": 100,
+     "aci_derece_saat_yonu": 29.71,
+     "oteleme_cerceve_px": [
+      -29.9,
+      946.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -29.943,
+      -2.424
+     ]
+    },
+    {
+     "yas_myo": 110,
+     "aci_derece_saat_yonu": 30.86,
+     "oteleme_cerceve_px": [
+      -41.2,
+      1039.9
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -34.067,
+      -2.921
+     ]
+    },
+    {
+     "yas_myo": 120,
+     "aci_derece_saat_yonu": 32.0,
+     "oteleme_cerceve_px": [
+      -52.4,
+      1133.7
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -38.186,
+      -3.414
+     ]
+    },
+    {
+     "yas_myo": 130,
+     "aci_derece_saat_yonu": 33.0,
+     "oteleme_cerceve_px": [
+      -60.5,
+      1211.6
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -41.604,
+      -3.767
+     ]
+    },
+    {
+     "yas_myo": 140,
+     "aci_derece_saat_yonu": 34.0,
+     "oteleme_cerceve_px": [
+      -68.5,
+      1289.3
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -45.018,
+      -4.117
+     ]
+    },
+    {
+     "yas_myo": 150,
+     "aci_derece_saat_yonu": 35.0,
+     "oteleme_cerceve_px": [
+      -76.3,
+      1367.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -48.428,
+      -4.462
+     ]
+    },
+    {
+     "yas_myo": 160,
+     "aci_derece_saat_yonu": 35.0,
+     "oteleme_cerceve_px": [
+      -76.3,
+      1367.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -48.428,
+      -4.462
+     ]
+    },
+    {
+     "yas_myo": 170,
+     "aci_derece_saat_yonu": 35.0,
+     "oteleme_cerceve_px": [
+      -76.3,
+      1367.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -48.428,
+      -4.462
+     ]
+    },
+    {
+     "yas_myo": 180,
+     "aci_derece_saat_yonu": 35.0,
+     "oteleme_cerceve_px": [
+      -76.3,
+      1367.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -48.428,
+      -4.462
+     ]
+    },
+    {
+     "yas_myo": 190,
+     "aci_derece_saat_yonu": 35.0,
+     "oteleme_cerceve_px": [
+      -76.3,
+      1367.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -48.428,
+      -4.462
+     ]
+    },
+    {
+     "yas_myo": 200,
+     "aci_derece_saat_yonu": 35.0,
+     "oteleme_cerceve_px": [
+      -76.3,
+      1367.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -48.428,
+      -4.462
+     ]
+    },
+    {
+     "yas_myo": 210,
+     "aci_derece_saat_yonu": 35.0,
+     "oteleme_cerceve_px": [
+      -76.3,
+      1367.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -48.428,
+      -4.462
+     ]
+    },
+    {
+     "yas_myo": 220,
+     "aci_derece_saat_yonu": 35.0,
+     "oteleme_cerceve_px": [
+      -76.3,
+      1367.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -48.428,
+      -4.462
+     ]
+    },
+    {
+     "yas_myo": 230,
+     "aci_derece_saat_yonu": 35.0,
+     "oteleme_cerceve_px": [
+      -76.3,
+      1367.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -48.428,
+      -4.462
+     ]
+    },
+    {
+     "yas_myo": 240,
+     "aci_derece_saat_yonu": 35.0,
+     "oteleme_cerceve_px": [
+      -76.3,
+      1367.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -48.428,
+      -4.462
+     ]
+    },
+    {
+     "yas_myo": 250,
+     "aci_derece_saat_yonu": 35.0,
+     "oteleme_cerceve_px": [
+      -76.3,
+      1367.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -48.428,
+      -4.462
+     ]
+    },
+    {
+     "yas_myo": 260,
+     "aci_derece_saat_yonu": 35.0,
+     "oteleme_cerceve_px": [
+      -76.3,
+      1367.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -48.428,
+      -4.462
+     ]
+    },
+    {
+     "yas_myo": 270,
+     "aci_derece_saat_yonu": 35.0,
+     "oteleme_cerceve_px": [
+      -76.3,
+      1367.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -48.428,
+      -4.462
+     ]
+    },
+    {
+     "yas_myo": 280,
+     "aci_derece_saat_yonu": 35.0,
+     "oteleme_cerceve_px": [
+      -76.3,
+      1367.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -48.428,
+      -4.462
+     ]
+    },
+    {
+     "yas_myo": 290,
+     "aci_derece_saat_yonu": 35.0,
+     "oteleme_cerceve_px": [
+      -76.3,
+      1367.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -48.428,
+      -4.462
+     ]
+    },
+    {
+     "yas_myo": 300,
+     "aci_derece_saat_yonu": 35.0,
+     "oteleme_cerceve_px": [
+      -76.3,
+      1367.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -48.428,
+      -4.462
+     ]
+    },
+    {
+     "yas_myo": 310,
+     "aci_derece_saat_yonu": 35.0,
+     "oteleme_cerceve_px": [
+      -76.3,
+      1367.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -48.428,
+      -4.462
+     ]
+    },
+    {
+     "yas_myo": 320,
+     "aci_derece_saat_yonu": 35.0,
+     "oteleme_cerceve_px": [
+      -76.3,
+      1367.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -48.428,
+      -4.462
+     ]
+    },
+    {
+     "yas_myo": 330,
+     "aci_derece_saat_yonu": 35.0,
+     "oteleme_cerceve_px": [
+      -76.3,
+      1367.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -48.428,
+      -4.462
+     ]
+    },
+    {
+     "yas_myo": 340,
+     "aci_derece_saat_yonu": 35.0,
+     "oteleme_cerceve_px": [
+      -76.3,
+      1367.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -48.428,
+      -4.462
+     ]
+    },
+    {
+     "yas_myo": 350,
+     "aci_derece_saat_yonu": 35.0,
+     "oteleme_cerceve_px": [
+      -76.3,
+      1367.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -48.428,
+      -4.462
+     ]
+    },
+    {
+     "yas_myo": 360,
+     "aci_derece_saat_yonu": 35.0,
+     "oteleme_cerceve_px": [
+      -76.3,
+      1367.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -48.428,
+      -4.462
+     ]
+    },
+    {
+     "yas_myo": 370,
+     "aci_derece_saat_yonu": 35.0,
+     "oteleme_cerceve_px": [
+      -76.3,
+      1367.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -48.428,
+      -4.462
+     ]
+    },
+    {
+     "yas_myo": 380,
+     "aci_derece_saat_yonu": 35.0,
+     "oteleme_cerceve_px": [
+      -76.3,
+      1367.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -48.428,
+      -4.462
+     ]
+    },
+    {
+     "yas_myo": 390,
+     "aci_derece_saat_yonu": 35.0,
+     "oteleme_cerceve_px": [
+      -76.3,
+      1367.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -48.428,
+      -4.462
+     ]
+    },
+    {
+     "yas_myo": 400,
+     "aci_derece_saat_yonu": 35.0,
+     "oteleme_cerceve_px": [
+      -76.3,
+      1367.0
+     ],
+     "agirlik_merkezi_enlem_boylam": [
+      -48.428,
+      -4.462
+     ]
+    }
+   ]
+  }
+ },
+ "bugunku_levhalar": [
+  {
+   "ad": "Kuzey Levhası",
+   "boyut": "büyük",
+   "kapsam": "1, 2 ve 4 ile batı iç deniz tabanı, kuzey ve batı kıta sahanlıkları",
+   "hareket": "sabit çerçeve"
+  },
+  {
+   "ad": "Doğu Dil Levhası",
+   "boyut": "küçük",
+   "kapsam": "3 ve doğu kıyısının önündeki kabuk",
+   "hareket": "kuzeye, doğu ucunda yaklaşık 2,4 cm/yıl, batı ucunda 1,2 cm/yıl; saat yönünün tersine milyon yılda 0,3° dönüş"
+  },
+  {
+   "ad": "Orta Blok",
+   "boyut": "mikro",
+   "kapsam": "5",
+   "hareket": "batıya yaklaşık 2,8 cm/yıl, saat yönünde dönüş; 4'ün altına dalıyor"
+  },
+  {
+   "ad": "Uzun Yarımada Bloğu",
+   "boyut": "mikro",
+   "kapsam": "7",
+   "hareket": "kuzeybatıya yaklaşık 4,6 cm/yıl; 3'e göre kanal fayı boyunca yanal kayma"
+  },
+  {
+   "ad": "Ada Bloğu",
+   "boyut": "mikro",
+   "kapsam": "6",
+   "hareket": "güneye yaklaşık 0,7 cm/yıl; yay ardı gerilmesi"
+  },
+  {
+   "ad": "Doğu Havza Levhası",
+   "boyut": "mikro (okyanusal)",
+   "kapsam": "doğu iç denizin tabanı, eski Mor Okyanusu kalıntısı",
+   "hareket": "batıya 0,5 cm/yıl; 6'nın altına dalıyor; kuzey kıyısında yanal ağırlıklı, güneyde Güneydoğu Kanalı'nın ucunda ayrılma"
+  },
+  {
+   "ad": "Kaçış Bloğu",
+   "boyut": "mikro",
+   "kapsam": "2'nin güneydoğu köşesi",
+   "hareket": "doğuya yaklaşık 1,2 cm/yıl; Büyük Kaçış Fayı boyunca sol yanal"
+  },
+  {
+   "ad": "Doğu Okyanusu Levhası",
+   "boyut": "büyük (okyanusal)",
+   "kapsam": "doğudaki açık okyanus",
+   "hareket": "batıya yaklaşık 6,5 cm/yıl; 3'ün doğu kıyısının altına dalıyor (açık hendek yalnız kuzeydoğu açığında)"
+  },
+  {
+   "ad": "Batı Okyanusu Levhası",
+   "boyut": "büyük (okyanusal)",
+   "kapsam": "batıdaki okyanus",
+   "hareket": "sırt çerçeve dışında, yılda 2,4 cm açılma; kıyılar edilgen kenar"
+  },
+  {
+   "ad": "Güney Okyanusu Levhası",
+   "boyut": "büyük (okyanusal)",
+   "kapsam": "güneydeki okyanus",
+   "hareket": "sırt çerçeve dışında; 4 ve 5 kıyıları edilgen kenar"
+  },
+  {
+   "ad": "Kutup Levhası",
+   "boyut": "küçük (okyanusal)",
+   "kapsam": "kuzey okyanusu",
+   "hareket": "Kuzey Levhası'ndan yılda 0,6 cm ayrılıyor; sırt çerçeve dışında"
+  }
+ ],
+ "donemler": [
+  {
+   "ad": "Kalkanların doğuşu",
+   "aralik_myo": [
+    3400,
+    2500
+   ],
+   "ozet": "Kıtanın en eski kabuğu dört ayrı çekirdekte oluştu. Bugün 1'in kuzeyinde Ak Kalkan, 2'nin doğu yarısında Boz Kalkan, 2'nin batısında Kır Çekirdeği ve 3'ün ortasında Kızıl Kalkan bu dönemin kayalarını taşır. Bu çekirdekler o zaman birbirinden binlerce kilometre uzaktı. Hepsi kalın, soğuk ve yüzer bir kök geliştirdi; sonraki üç milyar yıl boyunca hemen hiç deforme olmamalarının nedeni bu köktür. Bugün düz, alçak ve buzulların kazıdığı göllerle dolu ovalar olarak görünürler.",
+   "olaylar": [
+    {
+     "yas_myo": 3400,
+     "baslik": "Ak Kalkan çekirdeği",
+     "aciklama": "1'in kuzeyindeki granit ve gnays çekirdeği; kıtanın bilinen en yaşlı kayaları."
+    },
+    {
+     "yas_myo": 3100,
+     "baslik": "Boz Kalkan",
+     "aciklama": "2'nin doğu yarısının çekirdeği; sonradan en geniş kalkan."
+    },
+    {
+     "yas_myo": 3000,
+     "baslik": "Yeşiltaş kuşakları",
+     "aciklama": "Kalkanların içinde volkanik ve tortul kuşaklar; altın ve demir yatakları."
+    },
+    {
+     "yas_myo": 2900,
+     "baslik": "Kızıl Kalkan",
+     "aciklama": "3'ün ortasındaki çekirdek; bugün bazalt örtünün altında."
+    },
+    {
+     "yas_myo": 2700,
+     "baslik": "Kır Çekirdeği",
+     "aciklama": "2'nin batısında kalın ve sert bir çekirdek; sonraki çarpışmalarda kıvrılmadan bütün olarak itilir."
+    }
+   ]
+  },
+  {
+   "ad": "Kaynak orojenleri",
+   "aralik_myo": [
+    2100,
+    1700
+   ],
+   "ozet": "Kır Çekirdeği ile Boz Kalkan arasındaki dar okyanus kapandı ve 2'nin bugünkü iç kısmı tek parça oldu. Ak Kalkan'ın güney kenarına da yaylar ve küçük kıta parçaları eklendi. Bu dönemin sıradağları çoktan aşındı; izleri yalnız 2'nin ortasında kuzey güney uzanan hafif sırtlar, göl dizileri ve nehirlerin aniden yön değiştirdiği yerlerde görülür.",
+   "olaylar": [
+    {
+     "yas_myo": 2000,
+     "baslik": "Kaynak dikişi",
+     "aciklama": "Kır Çekirdeği ile Boz Kalkan birleşir; 2'nin ortasında kuzey güney uzanan eski dikiş."
+    },
+    {
+     "yas_myo": 1950,
+     "baslik": "Boz okyanus içi yayı",
+     "aciklama": "Boz Kalkan ile Kır Çekirdeği arasındaki okyanusta yay; bugün 2'nin ortasında gömülü."
+    },
+    {
+     "yas_myo": 1850,
+     "baslik": "Ak Kalkan güney eklentisi",
+     "aciklama": "Ak Kalkan'ın güneyine yay kabuğu eklenir; 1'in bugünkü orta kesimi."
+    },
+    {
+     "yas_myo": 1800,
+     "baslik": "Kızıl kenar orojeni",
+     "aciklama": "Kızıl Kalkan'ın çevresine kuşak eklenir."
+    },
+    {
+     "yas_myo": 1750,
+     "baslik": "Kaynak sıradağlarının çöküşü",
+     "aciklama": "Kalınlaşmış kabuk yayılarak incelir; geniş granit sokulumları."
+    }
+   ]
+  },
+  {
+   "ad": "İlk Birlik",
+   "aralik_myo": [
+    1150,
+    750
+   ],
+   "ozet": "Bütün çekirdekler ve dünyanın başka kıtaları İlk Birlik adını verdiğim bir süper kıtada toplandı. 1'in batı kenarında, bugünkü batı kıyısına paralel uzun bir çarpışma kuşağı yükseldi: Ulu Dağlar. Süper kıta 800 ile 750 milyon yıl önce parçalandığında 1 ile 2 arasında Ata Okyanusu açıldı. Ulu Dağlar bugün 1'in batısında yuvarlak sırtlı, 1300 metreyi pek aşmayan eski dağlardır.",
+   "olaylar": [
+    {
+     "yas_myo": 1100,
+     "baslik": "Ulu Dağlar orojeni",
+     "aciklama": "1'in batı kenarında kıta çarpışması; bugünkü batı kıyısına paralel kuşak."
+    },
+    {
+     "yas_myo": 1080,
+     "baslik": "Ulu granitleri",
+     "aciklama": "Çarpışma sonrası granit sokulumları; bugün Ulu Dağlar'ın dorukları."
+    },
+    {
+     "yas_myo": 1000,
+     "baslik": "İlk Birlik tamamlanır",
+     "aciklama": "Bütün çekirdekler tek kıtada."
+    },
+    {
+     "yas_myo": 900,
+     "baslik": "Uzun sakinlik",
+     "aciklama": "Süper kıtanın içinde aşınma; geniş düzlükler."
+    },
+    {
+     "yas_myo": 800,
+     "baslik": "Ata yarığı",
+     "aciklama": "1 ile 2 arasında yarılma; bugünkü mavi çizginin yerinde."
+    },
+    {
+     "yas_myo": 750,
+     "baslik": "Ata Okyanusu",
+     "aciklama": "Yarık okyanusa dönüşür; 1 ile 2 ayrı kıtalar olarak uzaklaşır."
+    }
+   ]
+  },
+  {
+   "ad": "Buz ve Ata Okyanusu",
+   "aralik_myo": [
+    750,
+    520
+   ],
+   "ozet": "Ata Okyanusu genişlerken iki büyük buzullaşma oldu ve buzullar tropik enlemlere kadar indi. 1 ve 2'nin edilgen kenarlarında kalın kıyı çökelleri birikti. Bu çökeller sonraki çarpışmada Mavi Dağlar'ın kıvrımlı kayalarını oluşturacaktı.",
+   "olaylar": [
+    {
+     "yas_myo": 720,
+     "baslik": "Ata yarık bazaltları",
+     "aciklama": "Yarık kenarlarında bazalt akıntıları."
+    },
+    {
+     "yas_myo": 700,
+     "baslik": "Birinci büyük buzullaşma",
+     "aciklama": "Buzul çökelleri 1'in ve 2'nin kenarlarında."
+    },
+    {
+     "yas_myo": 640,
+     "baslik": "İkinci büyük buzullaşma",
+     "aciklama": "Daha kısa; sonrasında ılık ve sığ denizler."
+    },
+    {
+     "yas_myo": 600,
+     "baslik": "Edilgen kenar çökelleri",
+     "aciklama": "Ata Okyanusu kıyılarında kireçtaşı ve kumtaşı yığılır."
+    },
+    {
+     "yas_myo": 580,
+     "baslik": "Canlılığın çeşitlenmesi",
+     "aciklama": "Sığ denizlerde ilk karmaşık canlılar."
+    },
+    {
+     "yas_myo": 540,
+     "baslik": "Ata Okyanusu en geniş",
+     "aciklama": "Yaklaşık 3000 km; okyanus sırtı 1 ile 2'nin ortasında."
+    }
+   ]
+  },
+  {
+   "ad": "Mavi orojeni",
+   "aralik_myo": [
+    520,
+    400
+   ],
+   "ozet": "Ata Okyanusu 2'nin batı kenarının altına dalarak kapanmaya başladı. Önce okyanus içi yaylar, sonra küçük kıta parçaları 2'ye eklendi. 430 milyon yıl önce 1 ile 2 çarpıştı ve mavi çizgi boyunca Kaledonya benzeri bir sıradağ yükseldi. Bu dikiş bugün de kabuğun en zayıf yerlerinden biri: kuzey kıyıdaki dar ve uzun girinti, buzulların bu eski zayıflık hattını oyarak açtığı bir fiyorttur. Mavi Dağlar sonraki dönemlerde birkaç kez hafifçe yeniden yükseldi ve bugün 1500 ile 1800 metrelik yaylalar halinde duruyor.",
+   "olaylar": [
+    {
+     "yas_myo": 500,
+     "baslik": "Ata dalması başlar",
+     "aciklama": "Okyanus 2'nin batısının altına doğuya doğru dalar; yay volkanları."
+    },
+    {
+     "yas_myo": 490,
+     "baslik": "Ata ofiyoliti",
+     "aciklama": "Okyanus kabuğundan bir dilim 1'in kenarına itilir; bugün Mavi Dağlar'ın batı yamacında."
+    },
+    {
+     "yas_myo": 470,
+     "baslik": "Yay eklenmesi",
+     "aciklama": "Okyanus içi yay 2'ye yapışır."
+    },
+    {
+     "yas_myo": 445,
+     "baslik": "Mikro kıta eklenmesi",
+     "aciklama": "Küçük bir kıta parçası 2'nin batı kenarına çarpar."
+    },
+    {
+     "yas_myo": 430,
+     "baslik": "1 ile 2 çarpışır",
+     "aciklama": "Mavi çizgi boyunca Mavi Dağlar; 1 ve 2 Kuzey Kıtası olur."
+    },
+    {
+     "yas_myo": 420,
+     "baslik": "Mavi granitleri",
+     "aciklama": "Çarpışma sonrası granitler; Mavi Dağlar'ın en dayanıklı kayaları."
+    },
+    {
+     "yas_myo": 410,
+     "baslik": "Çöküş ve yanal faylar",
+     "aciklama": "Kalınlaşmış kuşak yanal faylarla parçalanır; dağ arası havzalar."
+    }
+   ]
+  },
+  {
+   "ad": "Köz orojeni ve Büyük Birlik",
+   "aralik_myo": [
+    400,
+    290
+   ],
+   "ozet": "Kuzey Kıtası'nın güneyindeki Orta Okyanus, güneyden gelen Güney Kıtası'nın önünde kapandı. Okyanus kapanırken araya sıkışan yaylar ve kıta parçaları 1'in güney kenarına eklendi; bugünkü 4'ün temeli bu parçalardan oluşur. 320 milyon yıl önce Güney Kıtası çarptı ve Köz orojeni yükseldi. Böylece Büyük Birlik süper kıtası oluştu. Çarpışma batıdan başladığı için doğuda kapanmayan kama biçimli bir okyanus kaldı: Mor Okyanusu. 4'ün içindeki granit masifleri ve yuvarlak tepeler bu dağların aşınmış kökleridir. Ön ülke havzalarında, o zaman ekvatorda olan bataklıklarda kalın kömür katmanları birikti.",
+   "olaylar": [
+    {
+     "yas_myo": 390,
+     "baslik": "Orta Okyanus dalması",
+     "aciklama": "Okyanus 1'in güney kenarının altına kuzeye dalar."
+    },
+    {
+     "yas_myo": 380,
+     "baslik": "Orta yay volkanları",
+     "aciklama": "1'in güney kenarında volkan yayı."
+    },
+    {
+     "yas_myo": 370,
+     "baslik": "Güney yayı eklenir",
+     "aciklama": "Bugünkü 4'ün kuzey kesiminin temeli."
+    },
+    {
+     "yas_myo": 345,
+     "baslik": "Köz mikro kıtası",
+     "aciklama": "4'ün güneyindeki kıta parçası; bugünkü güney kıyısının temeli."
+    },
+    {
+     "yas_myo": 335,
+     "baslik": "Köz ofiyolitleri",
+     "aciklama": "Orta Okyanus tabanından dilimler 4'e bindirilir."
+    },
+    {
+     "yas_myo": 320,
+     "baslik": "Güney Kıtası çarpışması",
+     "aciklama": "Köz orojeni; 4'ün tamamı kıvrılır."
+    },
+    {
+     "yas_myo": 305,
+     "baslik": "Kömür bataklıkları",
+     "aciklama": "Ekvator ormanları; ön ülke havzalarında kömür."
+    },
+    {
+     "yas_myo": 300,
+     "baslik": "Köz granitleri",
+     "aciklama": "Çarpışma sonrası granitler; bugünkü Köz Masifleri."
+    },
+    {
+     "yas_myo": 295,
+     "baslik": "Büyük Birlik",
+     "aciklama": "Süper kıta tamamlanır; doğuda Mor Okyanusu kaması açık."
+    }
+   ]
+  },
+  {
+   "ad": "Mor kaması ve İnce Şerit",
+   "aralik_myo": [
+    290,
+    200
+   ],
+   "ozet": "Büyük Birlik'in içi kurak ve sıcaktı; kızıl kumtaşları ve tuz gölleri yaygındı. Mor Okyanusu'nun güney kıyısında, Güney Kıtası'nın kenarından uzun ve ince bir kıta şeridi koptu. Arkasında Yeni Mor Okyanusu açılırken önündeki Eski Mor Okyanusu 2'nin altına daldı. İnce Şerit 210 milyon yıl önce 2'nin güney kenarına yapıştı. Bugünkü Şerit Yaylası'nın kabuğu çoğunlukla bu şerittir; yaylanın içindeki doğu batı uzanan sırtlar bu eski dikişlerin yeniden sıkışmasıdır. 252 milyon yıl önce 2'nin kuzeyinde büyük bir bazalt püskürmesi oldu; o dönemde canlıların büyük kısmı yok oldu. Kuzey Tuzakları bugün Kır Çekirdeği'nin üzerinde, Tuzak Çanağı'nın düz tabanını örten basamaklı bir bazalt yaylası olarak duruyor.",
+   "olaylar": [
+    {
+     "yas_myo": 280,
+     "baslik": "Kurak iç kıta",
+     "aciklama": "Kızıl kumtaşı, kum tepeleri, tuz gölleri."
+    },
+    {
+     "yas_myo": 270,
+     "baslik": "İnce Şerit kopar",
+     "aciklama": "Güney Kıtası'nın kuzeyinden şerit ayrılır; Yeni Mor Okyanusu açılmaya başlar."
+    },
+    {
+     "yas_myo": 252,
+     "baslik": "Kuzey Tuzakları",
+     "aciklama": "Kır Çekirdeği'nin üzerine yayılan taşkın bazaltları; büyük yok oluş."
+    },
+    {
+     "yas_myo": 240,
+     "baslik": "Eski Mor dalması",
+     "aciklama": "Eski Mor Okyanusu 2'nin güney kenarının altına dalar; yay volkanları."
+    },
+    {
+     "yas_myo": 230,
+     "baslik": "Yeni Mor sırtı hızlanır",
+     "aciklama": "Şerit kuzeye yılda 9 cm'ye varan hızla ilerler."
+    },
+    {
+     "yas_myo": 220,
+     "baslik": "Şerit önü yayı",
+     "aciklama": "Şerit'in önündeki okyanus içi yay, Şerit'le birlikte 2'ye eklenir."
+    },
+    {
+     "yas_myo": 210,
+     "baslik": "Şerit çarpışması",
+     "aciklama": "İnce Şerit 2'ye yapışır; Şerit dağları (bugün Şerit Yaylası'nın içindeki sırtlar)."
+    },
+    {
+     "yas_myo": 205,
+     "baslik": "Çarpışma sonrası tuz havzaları",
+     "aciklama": "2'nin güneyinde kapalı havzalarda kalın tuz."
+    }
+   ]
+  },
+  {
+   "ad": "Büyük Birlik'in parçalanması",
+   "aralik_myo": [
+    200,
+    130
+   ],
+   "ozet": "Süper kıta batıdan ve güneyden yarıldı. 190 milyon yıl önce 1 ile 4'ün batısında Batı Okyanusu açılmaya başladı; batı kıyıları o zamandan beri sakin, geniş sahanlıklı edilgen kenarlardır. 160 milyon yıl önce Güney Kıtası 4'ten ayrıldı ve Güney Okyanusu açıldı. 150 milyon yıl önce Güney Kıtası'nın kuzeydoğusundan 3, 5 ve 7'yi taşıyan bir parça koptu ve kuzeye, Yeni Mor Okyanusu'na doğru yola çıktı. Yeni Mor Okyanusu'nun kuzey kenarı İnce Şerit'in altına dalmaya başladı ve 2'nin güney kenarında And tipi bir volkan sırası yükseldi.",
+   "olaylar": [
+    {
+     "yas_myo": 195,
+     "baslik": "Batı yarığı",
+     "aciklama": "1 ile 4'ün batısında kıta yarılır; kısa bir bazalt evresi."
+    },
+    {
+     "yas_myo": 185,
+     "baslik": "Batı Okyanusu",
+     "aciklama": "Okyanus kabuğu oluşur; batı kıyıları edilgen kenar."
+    },
+    {
+     "yas_myo": 180,
+     "baslik": "Batı kıyı havzaları",
+     "aciklama": "Batı Okyanusu kıyısında tuz ve organik çamur birikir."
+    },
+    {
+     "yas_myo": 170,
+     "baslik": "Yeni Mor dalması",
+     "aciklama": "Yeni Mor Okyanusu İnce Şerit'in altına dalar; 2'nin güneyinde volkan yayı."
+    },
+    {
+     "yas_myo": 160,
+     "baslik": "Güney Okyanusu açılır",
+     "aciklama": "Güney Kıtası 4'ten ayrılır."
+    },
+    {
+     "yas_myo": 155,
+     "baslik": "Kireçtaşı platformları",
+     "aciklama": "Yeni Mor Okyanusu kıyılarında sığ deniz platformları."
+    },
+    {
+     "yas_myo": 150,
+     "baslik": "Doğu Parça kopar",
+     "aciklama": "3, 5 ve 7 Güney Kıtası'ndan ayrılır, kuzeye yönelir."
+    },
+    {
+     "yas_myo": 140,
+     "baslik": "Güney sırt atlaması",
+     "aciklama": "Güney Okyanusu sırtı yön değiştirir; küçük bir kıta parçası batıya sürüklenir (çerçeve dışında)."
+    }
+   ]
+  },
+  {
+   "ad": "Makas açılması",
+   "aralik_myo": [
+    130,
+    85
+   ],
+   "ozet": "4, 6 ile birlikte 1'den ayrıldı. Açılma bir makas gibiydi: dönme merkezi batı körfezinin batı ucundaydı ve 4, 45 milyon yılda yaklaşık 29° saat yönünde döndü. İç denizin batısı ile batı körfezi doğuya doğru genişleyen bir kama olarak açıldı; doğuda okyanus kabuğu oluştu, batıda kabuk yalnız inceldi. Bu dönüş batıdaki kara köprüsünü sıkıştırdı: dönme merkezinin öbür yanında kalan köprüde 95 milyon yıl önce Köprü Dağları yükselmeye başladı. 1'in iç denize bakan kıyıları yarık omzu olarak yükseldi.",
+   "olaylar": [
+    {
+     "yas_myo": 130,
+     "baslik": "Makas yarığı",
+     "aciklama": "4 ve 6, 1'den ayrılmaya başlar."
+    },
+    {
+     "yas_myo": 125,
+     "baslik": "Batı körfezi tuzları",
+     "aciklama": "Dar açılan körfezde tuz birikir."
+    },
+    {
+     "yas_myo": 115,
+     "baslik": "Batı iç deniz tabanı",
+     "aciklama": "İç denizin batısında ince okyanus kabuğu; batı körfezinde aşırı incelmiş kıta kabuğu."
+    },
+    {
+     "yas_myo": 105,
+     "baslik": "Aşırı incelme",
+     "aciklama": "Batı iç denizin batısında manto yüzeye yaklaşır; kıta kabuğu 10 km'nin altına iner."
+    },
+    {
+     "yas_myo": 100,
+     "baslik": "Hızlı dönüş",
+     "aciklama": "4 ve 6 yılda yaklaşık 3,5 cm hızla güneydoğuya döner."
+    },
+    {
+     "yas_myo": 95,
+     "baslik": "Köprü sıkışması",
+     "aciklama": "Kara köprüsünde bindirmeler; Köprü Dağları başlar."
+    },
+    {
+     "yas_myo": 85,
+     "baslik": "Dönüş durur",
+     "aciklama": "4 bugünkü yönüne ulaşır; makas açılması sona erer."
+    }
+   ]
+  },
+  {
+   "ad": "Kuzeye koşu",
+   "aralik_myo": [
+    85,
+    50
+   ],
+   "ozet": "3, 5 ve 7'yi taşıyan Doğu Parça Yeni Mor Okyanusu'nu hızla geçti. En hızlı olduğu 66 ile 50 milyon yıl arasında yılda yaklaşık 6,5 cm ilerledi. 66 milyon yıl önce bir sıcak noktanın üzerinden geçti: 3'ün ortası taşkın bazaltlarıyla örtüldü ve bugünkü Kızıl Basamaklar oluştu. Bu sırada Doğu Okyanusu 3'ün doğu kenarının altına dalmaya başladı. Köprü Dağları bu dönemde en yüksek haline ulaştı.",
+   "olaylar": [
+    {
+     "yas_myo": 80,
+     "baslik": "Hızlanma",
+     "aciklama": "Doğu Parça'nın hızı yılda 5 cm'yi aşar."
+    },
+    {
+     "yas_myo": 70,
+     "baslik": "Yeni Mor ofiyolitleri",
+     "aciklama": "Okyanus kabuğu dilimleri 3'ün kuzey kenarına bindirilir; bugün Mor Sıradağları'nın güney yamacında."
+    },
+    {
+     "yas_myo": 66,
+     "baslik": "Kızıl Basamaklar",
+     "aciklama": "Sıcak nokta üzerinde taşkın bazaltları; 3'ün ortası."
+    },
+    {
+     "yas_myo": 62,
+     "baslik": "Sıcak nokta izi",
+     "aciklama": "3 ayrıldıktan sonra sıcak nokta okyanus tabanında deniz altı dağları dizer."
+    },
+    {
+     "yas_myo": 60,
+     "baslik": "Doğu dalması",
+     "aciklama": "Doğu Okyanusu 3'ün doğu kenarının altına dalar; Doğu Yay Dağları başlar."
+    },
+    {
+     "yas_myo": 55,
+     "baslik": "Köprü Dağları zirvede",
+     "aciklama": "Kara köprüsünde sıkışma en yüksek düzeyde."
+    }
+   ]
+  },
+  {
+   "ad": "Mor çarpışması",
+   "aralik_myo": [
+    50,
+    25
+   ],
+   "ozet": "3, 2'ye (İnce Şerit'in güney kenarına) önce doğu ucundan, yaklaşık 50 milyon yıl önce çarptı. Çarpışma batıya doğru ilerledi ve 35 milyon yıl önce batı ucuna ulaştı. 3 saat yönünün tersine yavaşça dönerek geldiği için doğu ucu hep daha hızlı sıkıştı. 3'ün kuzey kenarı 2'nin altına daldı ve yaklaşık 1000 km genişliğinde ince ve sıcak bir kıta kenarı bu dalmada kayboldu. İnce olduğu için dalmaya direnmedi ve kabuk az kalınlaştı: çarpışma dar bir Mor Sıradağları kuşağı (bugün en yüksek doruk 6,4 km, sırt boyunca çoğunlukla 4 ile 5 km; atlasın yaklaşık 10 km'lik hücrelerinde doruk 5,5 km) ve arkasında 1 km dolayında alçak bir yayla (Şerit Yaylası) yükseltti; Kafkas ölçeğinde, Himalaya ölçeğinde değil. Sıkışmanın küçük bir kısmı kuzeye iletildi ve Uzak Sıra eski dikişler boyunca yeniden yükseldi. Batı ucu yavaş kapandığı için orada kapanmamış bir deniz kolu kaldı: bugünkü üçgen koy. Yeni Mor Okyanusu'nun 3'ün batısında kalan parçası kuşatıldı; doğu iç denizin tabanı bu eski okyanusun kalıntısıdır: bugünkü Doğu Havzası (en derin yaklaşık 3,4 km).",
+   "olaylar": [
+    {
+     "yas_myo": 50,
+     "baslik": "Doğu ucunda ilk temas",
+     "aciklama": "3'ün kuzeydoğu köşesi İnce Şerit'e değer."
+    },
+    {
+     "yas_myo": 45,
+     "baslik": "Doğu kıvrımı",
+     "aciklama": "3'ün doğu köşesi 2'yi iterken Mor kuşağının doğu ucu kuzeydoğuya bükülür; sıra orada daralarak söner, arkasında geniş yayla oluşmaz."
+    },
+    {
+     "yas_myo": 45,
+     "baslik": "Mor Sıradağları yükselir",
+     "aciklama": "Doğu kesimde hızlı kalınlaşma."
+    },
+    {
+     "yas_myo": 42,
+     "baslik": "Ön ova çöker",
+     "aciklama": "3'ün kuzeyi sıradağın yükü altında esner; Mor Ön Ovası oluşur."
+    },
+    {
+     "yas_myo": 40,
+     "baslik": "Şerit Yaylası yükselir",
+     "aciklama": "Sıradağların arkasında kabuk biraz kalınlaşır; Şerit dikişleri yeniden sıkışır."
+    },
+    {
+     "yas_myo": 40,
+     "baslik": "Uzun Yarımada çarpışması",
+     "aciklama": "7'yi oluşturacak kıta parçası 5'in doğu kenarına çarpar; ikisinin arasında platonun doğu ucu boyunca kuzey güney bir sıra yükselir (Ural benzeri çarpışma kuşağı)."
+    },
+    {
+     "yas_myo": 38,
+     "baslik": "Doğu Düğümü",
+     "aciklama": "Doğu köşede sıkışma düğümü; nehirler keskin dirsekler yapar."
+    },
+    {
+     "yas_myo": 35,
+     "baslik": "Batı ucu kapanır",
+     "aciklama": "Çarpışma üçgen koya ulaşır; koy kapanmamış ön ülke denizi olarak kalır."
+    },
+    {
+     "yas_myo": 32,
+     "baslik": "Doğu iç deniz kuşatılır",
+     "aciklama": "Yeni Mor Okyanusu'nun kalıntısı iç denizde kapana kısılır."
+    },
+    {
+     "yas_myo": 30,
+     "baslik": "Tuzak Çanağı kalkar",
+     "aciklama": "Sıkışma kuzeye iletilir; sert Kır Çekirdeği kıvrılmadan bütün olarak yaklaşık 1 km yükselir, kenarındaki eski dikişler Çanak Sıraları olur, batısında 2 milyar yıllık Kaynak dikişi yeniden sıkışıp Kaynak Sırası'nı yükseltir; ortası düz kalır, dört yanı kapalı bir bozkır çanağı (Tarım benzeri)."
+    },
+    {
+     "yas_myo": 30,
+     "baslik": "Derin Göl Yarığı",
+     "aciklama": "2'nin içinde çarpışmanın uzak etkisiyle kuzeydoğu güneybatı uzanan yarık açılır."
+    },
+    {
+     "yas_myo": 30,
+     "baslik": "Eski sıra aşınır",
+     "aciklama": "Çarpışma durur; sıra uzun aşınmayla bugünkü alçak ve geniş haline iner (plato yüksekliğinin en çok 250 ile 300 m üstü). 22 MYÖ'de 5 kopar, 20 MYÖ'de kanal fayı 5'in güney ucunu keser ve 7 olarak kuzeybatıya kayar; sıra 7 ile 5 arasındaki eski dikiş olarak kalır."
+    },
+    {
+     "yas_myo": 28,
+     "baslik": "Uzak Sıra ve Kum Havzası",
+     "aciklama": "Eski dikişler boyunca yeniden yükselme; arada çöküntü havzası."
+    },
+    {
+     "yas_myo": 26,
+     "baslik": "Kaçış Bloğu",
+     "aciklama": "2'nin güneydoğu köşesi Büyük Kaçış Fayı boyunca doğuya kaymaya başlar."
+    }
+   ]
+  },
+  {
+   "ad": "İç deniz evresi",
+   "aralik_myo": [
+    25,
+    2.6
+   ],
+   "ozet": "Doğu iç denizin okyanus tabanı 6'nın altına dalmaya başladı ve dalan levha güneye doğru geri çekildi. Üstteki 6 gerildi; parmak biçimli yarımadaları ve aralarındaki körfezler bu gerilmenin yükselmiş bloklar ile çöküntüler halindeki izidir. 6, 4'ten koparak güneye kaydı ve güney açığında küçük volkan adaları yükseldi. Aynı dönemde 4'ün doğu kenarının altına dalan levhanın çekişi 5'i batıya sürükledi: 5, 22 milyon yıl önce 3'ten koptu ve arkasında güneydoğu kanalı yarık olarak açıldı. Kanalın kuzeyinde 8 milyon yıldan beri okyanus kabuğu oluşuyor. 5 dönerek ilerlediği için güney ucu önce, yaklaşık 8 milyon yıl önce 4'e çarptı; Sarı Sıradağları en yüksek güney orta kesimdedir ve kuzeye doğru alçalır. 5'in güney ucu kanal fayı boyunca kesildi ve kuzeybatıya sürüklenen 7 oldu. 7, 5'e sıkışarak bastırdığı için dar ve dik bir dağ sırtı taşır; kuzeyindeki dar girinti ilerlemeden kalmış bir yarık koludur.",
+   "olaylar": [
+    {
+     "yas_myo": 25,
+     "baslik": "Ada Hendeği",
+     "aciklama": "Doğu iç deniz tabanı 6'nın altına kuzeye dalar; geri çekilme başlar. Hendek bugün 6'nın güneydoğusunda, 5'in kuzey kıyısı açığında yaklaşık 6,5 km derinlikte."
+    },
+    {
+     "yas_myo": 22,
+     "baslik": "5 kopar",
+     "aciklama": "5, 3'ten ayrılır; güneydoğu kanalı yarığı açılır."
+    },
+    {
+     "yas_myo": 20,
+     "baslik": "Kanal Fayı ve 7",
+     "aciklama": "5'in güney ucu kesilir, 7 kuzeybatıya kaymaya başlar."
+    },
+    {
+     "yas_myo": 18,
+     "baslik": "6, 4'ten kopar",
+     "aciklama": "Ada bloğu güneye çekilirken 4'ten ayrılır; parmak biçimli horst ve graben dizisi."
+    },
+    {
+     "yas_myo": 15,
+     "baslik": "Güney kubbesi",
+     "aciklama": "Ekvator kuşağındaki kara (4'ün ve 3'ün güneyi, 5, 7) geniş bir manto kabarmasının üstünde yaklaşık 500 m yükselir; kıyılar basamaklı kalır, içeri yayla olur (Afrika ve Brezilya yaylaları benzeri)."
+    },
+    {
+     "yas_myo": 14,
+     "baslik": "Sarı yayı",
+     "aciklama": "4'ün doğu kenarında volkanlar (5'in önündeki okyanus kabuğu dalar)."
+    },
+    {
+     "yas_myo": 12,
+     "baslik": "Kaynak eşiği",
+     "aciklama": "Mor çarpışmasının batıya iletilen sıkışması Kaynak Sırası'nın güney ucunu iç deniz kıyısı boyunca yaklaşık 1 km'lik bir eşik olarak kaldırır; eşik üçgen koyun başında Mor'un batı ucuna kaynaşır. Çanaktan iç denize en alçak geçit yaklaşık 1000 m. Eşik Tuzak Çanağı'nı iç denizden fiziksel olarak ayırır ve çanağın batı lobunu kapalı tutar. Çanağın batısındaki bozkırın asıl sebebi eşik değil, denizden uzaklık ve baskın rüzgâr düzenidir (atlas modelinde eşik bozkır payını değiştirmedi)."
+    },
+    {
+     "yas_myo": 12,
+     "baslik": "Ada Bloğu bağımsızlaşır",
+     "aciklama": "6 kendi hareketi olan bir mikro levha olur."
+    },
+    {
+     "yas_myo": 10,
+     "baslik": "Ada yayı volkanları",
+     "aciklama": "6'nın güney açığında volkan adaları; en büyüğü (güneydoğudaki ada) yaklaşık 4,3 km yükselen (1815 öncesi Tambora gibi) dev bir yığın volkandır, patlaması bölgesel felakete yol açabilir."
+    },
+    {
+     "yas_myo": 9,
+     "baslik": "Güney omzu kalkar",
+     "aciklama": "Güneydoğu Kanalı açılırken 3'ün güney yarımadasının batı kenarı yükselir: kanala bakan dik basamak, kuzeydoğuya eğik yayla (Kızıldeniz kıyısındaki Asir ve Yemen dağları benzeri)."
+    },
+    {
+     "yas_myo": 8,
+     "baslik": "Sarı çarpışması",
+     "aciklama": "5'in güney ucu 4'e çarpar; çarpışma kuzeye ilerler."
+    },
+    {
+     "yas_myo": 8,
+     "baslik": "Kanalda okyanus kabuğu",
+     "aciklama": "Güneydoğu kanalının kuzeyinde deniz tabanı yayılması."
+    },
+    {
+     "yas_myo": 6,
+     "baslik": "Doğu Hendeği dolar",
+     "aciklama": "Doğu Yay Dağları'ndan inen tortu, 3'ün doğu kıyısı önündeki hendeği güneyde doldurur; dalma sürer ama açık oluk yalnız 3'ün kuzeydoğu açığında kalır (bugün en derin yaklaşık 6,5 km). Barbados ve Makran gibi tortuyla örtülü dalma."
+    },
+    {
+     "yas_myo": 5,
+     "baslik": "Sarı Sıradağları hızla yükselir",
+     "aciklama": "Genç, dik, hızla aşınan dağlar; Tayvan benzeri."
+    },
+    {
+     "yas_myo": 4,
+     "baslik": "Mor Sıradağları bugünkü yüksekliğinde",
+     "aciklama": "En yüksek doruk 6,4 km (atlas çözünürlüğünde 5,5 km), sırt çoğunlukla 4 ile 5 km; arkadaki yayla ortalama 1 km."
+    },
+    {
+     "yas_myo": 3,
+     "baslik": "Köprü Kıstağı kapanır",
+     "aciklama": "1 ile 4 arasındaki boğaz, Köprü Dağları'nın doğusunda, Batı Körfezi'nin doğu ağzında 1'in güney kıyısını 4'ün kuzey kıyısına bağlayan dar bir kara şeridiyle kapanır (Panama benzeri): Sarı çarpışmasının 4'ü kuzeye sıkıştırması ve makas yarığının en dar yerinde biriken tortu. İç denizin batı okyanusuna bağlantısı kesilir; Batı Körfezi okyanusun bir körfezi olarak kalır, iç deniz yalnız güneydoğu kanalıyla açık denize bağlanır. 1 ile 4 arasında kara canlıları geçişi başlar."
+    },
+    {
+     "yas_myo": 3,
+     "baslik": "Kanal çekme havzaları",
+     "aciklama": "Kanal fayı boyunca derin, dik kenarlı havzalar."
+    }
+   ]
+  },
+  {
+   "ad": "Buzul çağları ve bugün",
+   "aralik_myo": [
+    2.6,
+    0
+   ],
+   "ozet": "Kuzeyde, 40. enlemin üstünde büyük buz örtüleri defalarca ilerleyip çekildi. 1 ve 2'nin kuzeyi buzla kazındı: sayısız küçük göl, fiyortlar, sürüklenmiş kaya örtüsü. Mor Sıradağları, Uzak Sıra ve Sarı Sıradağları'nda dağ buzulları vadileri derinleştirdi. Deniz seviyesi buzul dönemlerinde 120 metreye kadar düştü; son buzul çağından sonra yükselen deniz 4'ün güney kıyısındaki dallı nehir vadilerini boğarak bugünkü girintili kıyıyı yarattı. Bugün iki çarpışma etkin: 3, 2'nin altına; 5, 4'ün altına giriyor. 3 milyon yıl önce kapanan Köprü Kıstağı 1 ile 4'ü karadan bağlar ve iç denizin batı çıkışını kapatır.",
+   "olaylar": [
+    {
+     "yas_myo": 2.6,
+     "baslik": "Buzullaşma başlar",
+     "aciklama": "Kuzey kıyılarında buz örtüsü."
+    },
+    {
+     "yas_myo": 1.5,
+     "baslik": "Dağ buzulları",
+     "aciklama": "Mor Sıradağları'nda vadi buzulları ve moren setleri."
+    },
+    {
+     "yas_myo": 0.9,
+     "baslik": "Büyük buz örtüleri",
+     "aciklama": "Kuzeyde 100 bin yıllık döngüler; Mavi fiyordu derinleşir."
+    },
+    {
+     "yas_myo": 0.13,
+     "baslik": "Son buzul arası",
+     "aciklama": "Deniz bugünden yaklaşık 6 m yüksek."
+    },
+    {
+     "yas_myo": 0.02,
+     "baslik": "Son buzul maksimumu",
+     "aciklama": "Deniz seviyesi 120 m aşağıda; sahanlıklar kara."
+    },
+    {
+     "yas_myo": 0.0115,
+     "baslik": "Buz örtüsü çekilir",
+     "aciklama": "Kuzeyde binlerce göl açığa çıkar."
+    },
+    {
+     "yas_myo": 0.007,
+     "baslik": "Boğulmuş vadiler",
+     "aciklama": "Deniz yükselir; 4'ün güney kıyısında dallı girintiler."
+    },
+    {
+     "yas_myo": 0,
+     "baslik": "Bugün",
+     "aciklama": "İki etkin çarpışma, bir yanal fay, bir yay ardı gerilmesi, bir yarık."
+    }
+   ]
+  }
+ ],
+ "kusaklar": [
+  {
+   "ad": "Mor Sıradağları",
+   "enlem_boylam": [
+    [
+     38.67,
+     3.495
+    ],
+    [
+     40.953,
+     5.908
+    ],
+    [
+     40.733,
+     12.487
+    ],
+    [
+     38.362,
+     21.26
+    ],
+    [
+     35.684,
+     30.559
+    ]
+   ],
+   "piksel_16k": [
+    [
+     8149,
+     2642
+    ],
+    [
+     8234,
+     2561
+    ],
+    [
+     8466,
+     2569
+    ],
+    [
+     8775,
+     2652
+    ],
+    [
+     9103,
+     2747
+    ]
+   ],
+   "yukseklikler_m": [
+    2600,
+    4800,
+    6400,
+    7300,
+    6600
+   ],
+   "yari_genislik_km": 120,
+   "yas_myo": 0,
+   "dik_yan": 1
+  },
+  {
+   "ad": "Kuzey Kenar Sırası",
+   "enlem_boylam": [
+    [
+     44.378,
+     7.224
+    ],
+    [
+     45.783,
+     16.874
+    ],
+    [
+     44.905,
+     25.646
+    ],
+    [
+     42.182,
+     33.103
+    ]
+   ],
+   "piksel_16k": [
+    [
+     8280,
+     2441
+    ],
+    [
+     8621,
+     2391
+    ],
+    [
+     8930,
+     2422
+    ],
+    [
+     9193,
+     2518
+    ]
+   ],
+   "yukseklikler_m": [
+    4800,
+    5600,
+    5800,
+    5200
+   ],
+   "yari_genislik_km": 55,
+   "yas_myo": 5,
+   "dik_yan": -1
+  },
+  {
+   "ad": "Şerit Sırtları",
+   "enlem_boylam": [
+    [
+     42.841,
+     8.978
+    ],
+    [
+     43.719,
+     19.067
+    ],
+    [
+     42.621,
+     27.839
+    ],
+    [
+     40.426,
+     32.664
+    ]
+   ],
+   "piksel_16k": [
+    [
+     8342,
+     2495
+    ],
+    [
+     8698,
+     2464
+    ],
+    [
+     9007,
+     2503
+    ],
+    [
+     9177,
+     2580
+    ]
+   ],
+   "yukseklikler_m": [
+    5200,
+    5600,
+    5900,
+    5500
+   ],
+   "yari_genislik_km": 35,
+   "yas_myo": 10,
+   "dik_yan": 0
+  },
+  {
+   "ad": "Uzak Sıra",
+   "enlem_boylam": [
+    [
+     50.086,
+     -1.11
+    ],
+    [
+     51.623,
+     2.837
+    ],
+    [
+     51.842,
+     7.224
+    ],
+    [
+     53.159,
+     11.61
+    ],
+    [
+     52.501,
+     15.996
+    ],
+    [
+     51.403,
+     20.383
+    ],
+    [
+     52.501,
+     23.892
+    ],
+    [
+     54.477,
+     27.401
+    ]
+   ],
+   "piksel_16k": [
+    [
+     7986,
+     2240
+    ],
+    [
+     8126,
+     2186
+    ],
+    [
+     8280,
+     2178
+    ],
+    [
+     8435,
+     2132
+    ],
+    [
+     8590,
+     2155
+    ],
+    [
+     8744,
+     2193
+    ],
+    [
+     8868,
+     2155
+    ],
+    [
+     8992,
+     2085
+    ]
+   ],
+   "yukseklikler_m": [
+    2000,
+    2900,
+    3600,
+    4300,
+    4500,
+    4100,
+    3700,
+    2800
+   ],
+   "yari_genislik_km": 105,
+   "yas_myo": 15,
+   "dik_yan": 0
+  },
+  {
+   "ad": "Mavi Dağlar",
+   "enlem_boylam": [
+    [
+     63.258,
+     -9.883
+    ],
+    [
+     58.428,
+     -8.129
+    ],
+    [
+     53.598,
+     -9.444
+    ],
+    [
+     48.329,
+     -10.322
+    ],
+    [
+     44.378,
+     -8.567
+    ],
+    [
+     40.426,
+     -8.129
+    ]
+   ],
+   "piksel_16k": [
+    [
+     7677,
+     1776
+    ],
+    [
+     7739,
+     1946
+    ],
+    [
+     7692,
+     2116
+    ],
+    [
+     7662,
+     2302
+    ],
+    [
+     7723,
+     2441
+    ],
+    [
+     7739,
+     2580
+    ]
+   ],
+   "yukseklikler_m": [
+    1100,
+    1400,
+    1500,
+    1300,
+    1200,
+    1000
+   ],
+   "yari_genislik_km": 150,
+   "yas_myo": 430,
+   "dik_yan": 0
+  },
+  {
+   "ad": "Ulu Dağlar",
+   "enlem_boylam": [
+    [
+     56.233,
+     -37.517
+    ],
+    [
+     51.842,
+     -39.272
+    ],
+    [
+     47.451,
+     -37.956
+    ],
+    [
+     43.06,
+     -39.491
+    ],
+    [
+     38.67,
+     -38.394
+    ],
+    [
+     36.035,
+     -37.078
+    ]
+   ],
+   "piksel_16k": [
+    [
+     6702,
+     2023
+    ],
+    [
+     6641,
+     2178
+    ],
+    [
+     6687,
+     2333
+    ],
+    [
+     6633,
+     2487
+    ],
+    [
+     6672,
+     2642
+    ],
+    [
+     6718,
+     2734
+    ]
+   ],
+   "yukseklikler_m": [
+    900,
+    1150,
+    1250,
+    1100,
+    1000,
+    800
+   ],
+   "yari_genislik_km": 100,
+   "yas_myo": 1000,
+   "dik_yan": 0
+  },
+  {
+   "ad": "Köprü Dağları",
+   "enlem_boylam": [
+    [
+     31.644,
+     -44.535
+    ],
+    [
+     30.327,
+     -40.588
+    ],
+    [
+     28.571,
+     -37.078
+    ],
+    [
+     26.156,
+     -34.008
+    ]
+   ],
+   "piksel_16k": [
+    [
+     6455,
+     2889
+    ],
+    [
+     6594,
+     2935
+    ],
+    [
+     6718,
+     2997
+    ],
+    [
+     6826,
+     3082
+    ]
+   ],
+   "yukseklikler_m": [
+    2400,
+    3100,
+    2900,
+    1800
+   ],
+   "yari_genislik_km": 60,
+   "yas_myo": 50,
+   "dik_yan": 0
+  },
+  {
+   "ad": "Köz Masifleri",
+   "enlem_boylam": [
+    [
+     22.863,
+     -41.026
+    ],
+    [
+     20.667,
+     -35.763
+    ],
+    [
+     17.594,
+     -31.376
+    ],
+    [
+     15.837,
+     -26.113
+    ],
+    [
+     12.764,
+     -22.604
+    ],
+    [
+     9.69,
+     -17.34
+    ]
+   ],
+   "piksel_16k": [
+    [
+     6579,
+     3198
+    ],
+    [
+     6764,
+     3275
+    ],
+    [
+     6919,
+     3383
+    ],
+    [
+     7105,
+     3445
+    ],
+    [
+     7228,
+     3553
+    ],
+    [
+     7414,
+     3662
+    ]
+   ],
+   "yukseklikler_m": [
+    700,
+    950,
+    800,
+    900,
+    850,
+    650
+   ],
+   "yari_genislik_km": 160,
+   "yas_myo": 310,
+   "dik_yan": 0
+  },
+  {
+   "ad": "Sarı Sıradağları",
+   "enlem_boylam": [
+    [
+     22.204,
+     -10.673
+    ],
+    [
+     19.789,
+     -11.725
+    ],
+    [
+     16.715,
+     -12.383
+    ],
+    [
+     13.203,
+     -12.603
+    ],
+    [
+     10.129,
+     -12.383
+    ],
+    [
+     7.495,
+     -11.813
+    ]
+   ],
+   "piksel_16k": [
+    [
+     7649,
+     3221
+    ],
+    [
+     7612,
+     3306
+    ],
+    [
+     7589,
+     3414
+    ],
+    [
+     7581,
+     3538
+    ],
+    [
+     7589,
+     3646
+    ],
+    [
+     7609,
+     3739
+    ]
+   ],
+   "yukseklikler_m": [
+    1700,
+    2500,
+    3200,
+    3900,
+    3700,
+    2300
+   ],
+   "yari_genislik_km": 70,
+   "yas_myo": 0,
+   "dik_yan": 1
+  },
+  {
+   "ad": "Kanal Omzu (3)",
+   "enlem_boylam": [
+    [
+     22.643,
+     0.863
+    ],
+    [
+     19.789,
+     1.741
+    ],
+    [
+     16.276,
+     2.837
+    ],
+    [
+     13.203,
+     4.592
+    ]
+   ],
+   "piksel_16k": [
+    [
+     8056,
+     3206
+    ],
+    [
+     8087,
+     3306
+    ],
+    [
+     8126,
+     3430
+    ],
+    [
+     8187,
+     3538
+    ]
+   ],
+   "yukseklikler_m": [
+    1500,
+    2000,
+    1900,
+    1400
+   ],
+   "yari_genislik_km": 45,
+   "yas_myo": 15,
+   "dik_yan": -1
+  },
+  {
+   "ad": "Kanal Omzu (5)",
+   "enlem_boylam": [
+    [
+     21.106,
+     -4.839
+    ],
+    [
+     18.911,
+     -3.962
+    ],
+    [
+     16.935,
+     -3.523
+    ]
+   ],
+   "piksel_16k": [
+    [
+     7855,
+     3260
+    ],
+    [
+     7886,
+     3337
+    ],
+    [
+     7901,
+     3407
+    ]
+   ],
+   "yukseklikler_m": [
+    1100,
+    1300,
+    900
+   ],
+   "yari_genislik_km": 30,
+   "yas_myo": 15,
+   "dik_yan": 1
+  },
+  {
+   "ad": "Uzun Yarımada Sırtı",
+   "enlem_boylam": [
+    [
+     14.52,
+     -4.839
+    ],
+    [
+     12.852,
+     -1.549
+    ],
+    [
+     11.095,
+     1.96
+    ],
+    [
+     9.339,
+     5.908
+    ]
+   ],
+   "piksel_16k": [
+    [
+     7855,
+     3492
+    ],
+    [
+     7971,
+     3550
+    ],
+    [
+     8095,
+     3612
+    ],
+    [
+     8234,
+     3674
+    ]
+   ],
+   "yukseklikler_m": [
+    2200,
+    2700,
+    2400,
+    1600
+   ],
+   "yari_genislik_km": 28,
+   "yas_myo": 3,
+   "dik_yan": 0
+  },
+  {
+   "ad": "Doğu Yay Dağları",
+   "enlem_boylam": [
+    [
+     30.327,
+     24.769
+    ],
+    [
+     26.814,
+     22.576
+    ],
+    [
+     22.863,
+     21.041
+    ],
+    [
+     18.911,
+     21.128
+    ],
+    [
+     17.155,
+     20.821
+    ]
+   ],
+   "piksel_16k": [
+    [
+     8899,
+     2935
+    ],
+    [
+     8822,
+     3059
+    ],
+    [
+     8768,
+     3198
+    ],
+    [
+     8771,
+     3337
+    ],
+    [
+     8760,
+     3399
+    ]
+   ],
+   "yukseklikler_m": [
+    3000,
+    3900,
+    4200,
+    3600,
+    2800
+   ],
+   "yari_genislik_km": 70,
+   "yas_myo": 2,
+   "dik_yan": -1
+  },
+  {
+   "ad": "Kanca Yayı",
+   "enlem_boylam": [
+    [
+     26.595,
+     18.628
+    ],
+    [
+     25.278,
+     19.593
+    ],
+    [
+     24.707,
+     20.909
+    ]
+   ],
+   "piksel_16k": [
+    [
+     8682,
+     3067
+    ],
+    [
+     8716,
+     3113
+    ],
+    [
+     8763,
+     3133
+    ]
+   ],
+   "yukseklikler_m": [
+    1600,
+    2100,
+    1500
+   ],
+   "yari_genislik_km": 18,
+   "yas_myo": 1,
+   "dik_yan": 0
+  },
+  {
+   "ad": "Güneydoğu Yay Dağları",
+   "enlem_boylam": [
+    [
+     14.959,
+     22.576
+    ],
+    [
+     11.007,
+     21.26
+    ],
+    [
+     7.056,
+     19.593
+    ],
+    [
+     3.762,
+     18.628
+    ]
+   ],
+   "piksel_16k": [
+    [
+     8822,
+     3476
+    ],
+    [
+     8775,
+     3615
+    ],
+    [
+     8716,
+     3754
+    ],
+    [
+     8682,
+     3870
+    ]
+   ],
+   "yukseklikler_m": [
+    2800,
+    3300,
+    2600,
+    1600
+   ],
+   "yari_genislik_km": 35,
+   "yas_myo": 1,
+   "dik_yan": 0
+  },
+  {
+   "ad": "Ada Omurgası",
+   "enlem_boylam": [
+    [
+     31.644,
+     -17.998
+    ],
+    [
+     33.313,
+     -13.831
+    ],
+    [
+     32.742,
+     -8.567
+    ],
+    [
+     29.668,
+     -5.409
+    ]
+   ],
+   "piksel_16k": [
+    [
+     7391,
+     2889
+    ],
+    [
+     7538,
+     2830
+    ],
+    [
+     7723,
+     2850
+    ],
+    [
+     7835,
+     2958
+    ]
+   ],
+   "yukseklikler_m": [
+    1600,
+    2300,
+    2100,
+    1500
+   ],
+   "yari_genislik_km": 35,
+   "yas_myo": 8,
+   "dik_yan": 0
+  },
+  {
+   "ad": "1 İç Deniz Omzu",
+   "enlem_boylam": [
+    [
+     41.085,
+     -19.314
+    ],
+    [
+     37.352,
+     -20.323
+    ],
+    [
+     33.401,
+     -21.288
+    ]
+   ],
+   "piksel_16k": [
+    [
+     7344,
+     2557
+    ],
+    [
+     7309,
+     2688
+    ],
+    [
+     7275,
+     2827
+    ]
+   ],
+   "yukseklikler_m": [
+    1200,
+    1500,
+    1100
+   ],
+   "yari_genislik_km": 50,
+   "yas_myo": 110,
+   "dik_yan": 1
+  },
+  {
+   "ad": "Doğu Düğümü",
+   "enlem_boylam": [
+    [
+     36.474,
+     30.033
+    ],
+    [
+     34.718,
+     33.542
+    ],
+    [
+     34.279,
+     37.051
+    ]
+   ],
+   "piksel_16k": [
+    [
+     9085,
+     2719
+    ],
+    [
+     9208,
+     2781
+    ],
+    [
+     9332,
+     2796
+    ]
+   ],
+   "yukseklikler_m": [
+    5200,
+    5800,
+    4200
+   ],
+   "yari_genislik_km": 50,
+   "yas_myo": 0,
+   "dik_yan": 0
+  }
+ ],
+ "platolar": [
+  {
+   "ad": "Mor Yaylası",
+   "enlem_boylam": [
+    [
+     40.953,
+     6.346
+    ],
+    [
+     44.026,
+     7.662
+    ],
+    [
+     45.431,
+     16.874
+    ],
+    [
+     44.553,
+     25.646
+    ],
+    [
+     41.743,
+     33.103
+    ],
+    [
+     38.67,
+     33.98
+    ],
+    [
+     36.913,
+     31.787
+    ],
+    [
+     38.889,
+     21.26
+    ],
+    [
+     41.085,
+     12.487
+    ]
+   ],
+   "piksel_16k": [
+    [
+     8249,
+     2561
+    ],
+    [
+     8296,
+     2453
+    ],
+    [
+     8621,
+     2404
+    ],
+    [
+     8930,
+     2435
+    ],
+    [
+     9193,
+     2533
+    ],
+    [
+     9224,
+     2642
+    ],
+    [
+     9146,
+     2703
+    ],
+    [
+     8775,
+     2634
+    ],
+    [
+     8466,
+     2557
+    ]
+   ],
+   "yukseklik_bati_dogu_m": [
+    3900,
+    4700
+   ]
+  },
+  {
+   "ad": "Kum Havzası",
+   "enlem_boylam": [
+    [
+     46.134,
+     3.715
+    ],
+    [
+     49.208,
+     5.03
+    ],
+    [
+     50.525,
+     8.978
+    ],
+    [
+     51.183,
+     14.68
+    ],
+    [
+     50.525,
+     20.383
+    ],
+    [
+     49.866,
+     24.33
+    ],
+    [
+     47.012,
+     26.304
+    ],
+    [
+     46.354,
+     22.137
+    ],
+    [
+     46.793,
+     16.874
+    ],
+    [
+     45.695,
+     11.61
+    ],
+    [
+     45.036,
+     7.224
+    ]
+   ],
+   "piksel_16k": [
+    [
+     8157,
+     2379
+    ],
+    [
+     8203,
+     2271
+    ],
+    [
+     8342,
+     2224
+    ],
+    [
+     8543,
+     2201
+    ],
+    [
+     8744,
+     2224
+    ],
+    [
+     8884,
+     2248
+    ],
+    [
+     8953,
+     2348
+    ],
+    [
+     8806,
+     2371
+    ],
+    [
+     8621,
+     2356
+    ],
+    [
+     8435,
+     2394
+    ],
+    [
+     8280,
+     2418
+    ]
+   ],
+   "yukseklik_bati_dogu_m": [
+    1150,
+    1250
+   ]
+  },
+  {
+   "ad": "Kızıl Basamaklar",
+   "enlem_boylam": [
+    [
+     27.253,
+     5.908
+    ],
+    [
+     29.01,
+     9.417
+    ],
+    [
+     28.571,
+     14.68
+    ],
+    [
+     25.497,
+     17.751
+    ],
+    [
+     21.106,
+     17.751
+    ],
+    [
+     15.837,
+     16.435
+    ],
+    [
+     11.446,
+     12.487
+    ],
+    [
+     10.568,
+     8.978
+    ],
+    [
+     13.642,
+     5.908
+    ],
+    [
+     18.911,
+     4.592
+    ],
+    [
+     23.741,
+     5.03
+    ]
+   ],
+   "piksel_16k": [
+    [
+     8234,
+     3043
+    ],
+    [
+     8358,
+     2982
+    ],
+    [
+     8543,
+     2997
+    ],
+    [
+     8651,
+     3105
+    ],
+    [
+     8651,
+     3260
+    ],
+    [
+     8605,
+     3445
+    ],
+    [
+     8466,
+     3600
+    ],
+    [
+     8342,
+     3631
+    ],
+    [
+     8234,
+     3522
+    ],
+    [
+     8187,
+     3337
+    ],
+    [
+     8203,
+     3167
+    ]
+   ],
+   "yukseklik_bati_dogu_m": [
+    900,
+    1100
+   ]
+  },
+  {
+   "ad": "Kuzey Tuzakları",
+   "enlem_boylam": [
+    [
+     61.063,
+     5.908
+    ],
+    [
+     62.6,
+     10.294
+    ],
+    [
+     61.941,
+     15.996
+    ],
+    [
+     62.38,
+     19.505
+    ],
+    [
+     59.307,
+     21.26
+    ],
+    [
+     55.794,
+     20.383
+    ],
+    [
+     54.038,
+     16.874
+    ],
+    [
+     54.477,
+     12.487
+    ],
+    [
+     53.598,
+     8.978
+    ],
+    [
+     56.233,
+     6.346
+    ]
+   ],
+   "piksel_16k": [
+    [
+     8234,
+     1853
+    ],
+    [
+     8389,
+     1799
+    ],
+    [
+     8590,
+     1823
+    ],
+    [
+     8713,
+     1807
+    ],
+    [
+     8775,
+     1915
+    ],
+    [
+     8744,
+     2039
+    ],
+    [
+     8621,
+     2101
+    ],
+    [
+     8466,
+     2085
+    ],
+    [
+     8342,
+     2116
+    ],
+    [
+     8249,
+     2023
+    ]
+   ],
+   "yukseklik_bati_dogu_m": [
+    1100,
+    1300
+   ]
+  },
+  {
+   "ad": "Köz Yaylası",
+   "enlem_boylam": [
+    [
+     23.302,
+     -37.956
+    ],
+    [
+     25.497,
+     -22.604
+    ],
+    [
+     21.106,
+     -16.024
+    ],
+    [
+     10.129,
+     -16.024
+    ],
+    [
+     7.934,
+     -29.183
+    ],
+    [
+     14.52,
+     -37.956
+    ]
+   ],
+   "piksel_16k": [
+    [
+     6687,
+     3182
+    ],
+    [
+     7228,
+     3105
+    ],
+    [
+     7460,
+     3260
+    ],
+    [
+     7460,
+     3646
+    ],
+    [
+     6996,
+     3723
+    ],
+    [
+     6687,
+     3492
+    ]
+   ],
+   "yukseklik_bati_dogu_m": [
+    650,
+    750
+   ]
+  }
+ ],
+ "ovalar": [
+  {
+   "ad": "Mor Ön Ovası",
+   "enlem_boylam": [
+    [
+     36.913,
+     3.057
+    ],
+    [
+     38.757,
+     12.487
+    ],
+    [
+     36.474,
+     21.26
+    ],
+    [
+     33.752,
+     30.033
+    ],
+    [
+     30.766,
+     26.524
+    ],
+    [
+     31.425,
+     16.874
+    ],
+    [
+     33.181,
+     8.101
+    ],
+    [
+     34.279,
+     3.276
+    ]
+   ],
+   "piksel_16k": [
+    [
+     8133,
+     2703
+    ],
+    [
+     8466,
+     2639
+    ],
+    [
+     8775,
+     2719
+    ],
+    [
+     9085,
+     2815
+    ],
+    [
+     8961,
+     2920
+    ],
+    [
+     8621,
+     2897
+    ],
+    [
+     8311,
+     2835
+    ],
+    [
+     8141,
+     2796
+    ]
+   ],
+   "hedef_yukseklik_m": 90
+  },
+  {
+   "ad": "Sarı Ön Havzası",
+   "enlem_boylam": [
+    [
+     21.106,
+     -9.883
+    ],
+    [
+     20.667,
+     -7.471
+    ],
+    [
+     14.52,
+     -6.593
+    ],
+    [
+     7.934,
+     -7.471
+    ],
+    [
+     7.407,
+     -11.111
+    ],
+    [
+     16.715,
+     -11.287
+    ]
+   ],
+   "piksel_16k": [
+    [
+     7677,
+     3260
+    ],
+    [
+     7762,
+     3275
+    ],
+    [
+     7793,
+     3492
+    ],
+    [
+     7762,
+     3723
+    ],
+    [
+     7634,
+     3742
+    ],
+    [
+     7627,
+     3414
+    ]
+   ],
+   "hedef_yukseklik_m": 140
+  },
+  {
+   "ad": "Batı Kıyı Ovası (1)",
+   "enlem_boylam": [
+    [
+     45.256,
+     -41.903
+    ],
+    [
+     51.842,
+     -39.71
+    ],
+    [
+     54.916,
+     -38.833
+    ],
+    [
+     42.182,
+     -40.149
+    ],
+    [
+     42.182,
+     -41.903
+    ]
+   ],
+   "piksel_16k": [
+    [
+     6548,
+     2410
+    ],
+    [
+     6625,
+     2178
+    ],
+    [
+     6656,
+     2070
+    ],
+    [
+     6610,
+     2518
+    ],
+    [
+     6548,
+     2518
+    ]
+   ],
+   "hedef_yukseklik_m": 60
+  }
+ ],
+ "goller": [
+  {
+   "ad": "Derin Göl",
+   "enlem_boylam": [
+    [
+     50.305,
+     25.866
+    ],
+    [
+     53.818,
+     27.839
+    ],
+    [
+     57.331,
+     30.033
+    ],
+    [
+     59.965,
+     32.445
+    ]
+   ],
+   "piksel_16k": [
+    [
+     8938,
+     2232
+    ],
+    [
+     9007,
+     2108
+    ],
+    [
+     9085,
+     1985
+    ],
+    [
+     9170,
+     1892
+    ]
+   ],
+   "yari_genislik_px": 7,
+   "su_seviyesi_m": 450
+  },
+  {
+   "ad": "Kum Gölü",
+   "enlem_boylam": [
+    [
+     47.671,
+     23.892
+    ],
+    [
+     47.232,
+     25.208
+    ]
+   ],
+   "piksel_16k": [
+    [
+     8868,
+     2325
+    ],
+    [
+     8914,
+     2340
+    ]
+   ],
+   "yari_genislik_px": 9,
+   "su_seviyesi_m": 1080
+  },
+  {
+   "ad": "Yayla Gölü",
+   "enlem_boylam": [
+    [
+     44.378,
+     17.751
+    ],
+    [
+     44.465,
+     19.944
+    ]
+   ],
+   "piksel_16k": [
+    [
+     8651,
+     2441
+    ],
+    [
+     8729,
+     2438
+    ]
+   ],
+   "yari_genislik_px": 7,
+   "su_seviyesi_m": 4550
+  },
+  {
+   "ad": "Kuzey Yayla Gölü",
+   "enlem_boylam": [
+    [
+     43.412,
+     12.487
+    ],
+    [
+     43.587,
+     14.022
+    ]
+   ],
+   "piksel_16k": [
+    [
+     8466,
+     2475
+    ],
+    [
+     8520,
+     2469
+    ]
+   ],
+   "yari_genislik_px": 5,
+   "su_seviyesi_m": 4600
+  }
+ ],
+ "volkanlar": {
+  "enlem_boylam": [
+   [
+    28.571,
+    23.672
+   ],
+   [
+    25.497,
+    22.137
+   ],
+   [
+    21.765,
+    21.26
+   ],
+   [
+    18.472,
+    21.26
+   ],
+   [
+    25.278,
+    19.725
+   ],
+   [
+    13.642,
+    21.918
+   ],
+   [
+    9.69,
+    20.821
+   ],
+   [
+    5.958,
+    19.286
+   ],
+   [
+    24.619,
+    -10.76
+   ],
+   [
+    16.276,
+    0.425
+   ],
+   [
+    19.35,
+    -11.199
+   ],
+   [
+    14.52,
+    -11.989
+   ]
+  ],
+  "piksel_16k": [
+   [
+    8860,
+    2997
+   ],
+   [
+    8806,
+    3105
+   ],
+   [
+    8775,
+    3237
+   ],
+   [
+    8775,
+    3352
+   ],
+   [
+    8721,
+    3113
+   ],
+   [
+    8798,
+    3522
+   ],
+   [
+    8760,
+    3662
+   ],
+   [
+    8706,
+    3793
+   ],
+   [
+    7646,
+    3136
+   ],
+   [
+    8040,
+    3430
+   ],
+   [
+    7631,
+    3322
+   ],
+   [
+    7603,
+    3492
+   ]
+  ]
+ },
+ "hendekler": [
+  {
+   "ad": "Doğu Hendeği",
+   "enlem_boylam": [
+    [
+     31.644,
+     26.524
+    ],
+    [
+     25.497,
+     24.769
+    ],
+    [
+     18.911,
+     23.892
+    ],
+    [
+     12.325,
+     24.769
+    ],
+    [
+     4.421,
+     26.524
+    ]
+   ],
+   "piksel_16k": [
+    [
+     8961,
+     2889
+    ],
+    [
+     8899,
+     3105
+    ],
+    [
+     8868,
+     3337
+    ],
+    [
+     8899,
+     3569
+    ],
+    [
+     8961,
+     3847
+    ]
+   ],
+   "derinlik_m": -7200,
+   "yari_genislik_km": 60
+  },
+  {
+   "ad": "Ada Hendeği",
+   "enlem_boylam": [
+    [
+     22.204,
+     -17.779
+    ],
+    [
+     21.765,
+     -12.954
+    ],
+    [
+     23.302,
+     -6.813
+    ],
+    [
+     26.375,
+     -2.426
+    ]
+   ],
+   "piksel_16k": [
+    [
+     7399,
+     3221
+    ],
+    [
+     7569,
+     3237
+    ],
+    [
+     7785,
+     3182
+    ],
+    [
+     7940,
+     3074
+    ]
+   ],
+   "derinlik_m": -3600,
+   "yari_genislik_km": 40
+  }
+ ],
+ "havzalar": [
+  {
+   "ad": "Doğu İç Deniz",
+   "enlem_boylam": [
+    [
+     38.67,
+     -5.935
+    ],
+    [
+     36.474,
+     1.521
+    ],
+    [
+     30.766,
+     4.592
+    ],
+    [
+     25.497,
+     2.837
+    ],
+    [
+     24.18,
+     -2.865
+    ],
+    [
+     29.888,
+     -5.058
+    ]
+   ],
+   "piksel_16k": [
+    [
+     7816,
+     2642
+    ],
+    [
+     8079,
+     2719
+    ],
+    [
+     8187,
+     2920
+    ],
+    [
+     8126,
+     3105
+    ],
+    [
+     7924,
+     3152
+    ],
+    [
+     7847,
+     2951
+    ]
+   ],
+   "derinlik_m": -3000
+  },
+  {
+   "ad": "Batı İç Deniz",
+   "enlem_boylam": [
+    [
+     29.01,
+     -31.376
+    ],
+    [
+     27.253,
+     -21.726
+    ],
+    [
+     23.741,
+     -18.217
+    ],
+    [
+     25.497,
+     -24.797
+    ]
+   ],
+   "piksel_16k": [
+    [
+     6919,
+     2982
+    ],
+    [
+     7259,
+     3043
+    ],
+    [
+     7383,
+     3167
+    ],
+    [
+     7151,
+     3105
+    ]
+   ],
+   "derinlik_m": -2200
+  },
+  {
+   "ad": "Kanal Kuzey",
+   "enlem_boylam": [
+    [
+     23.302,
+     -3.742
+    ],
+    [
+     22.863,
+     1.083
+    ],
+    [
+     17.594,
+     1.96
+    ],
+    [
+     17.155,
+     -1.549
+    ]
+   ],
+   "piksel_16k": [
+    [
+     7894,
+     3182
+    ],
+    [
+     8064,
+     3198
+    ],
+    [
+     8095,
+     3383
+    ],
+    [
+     7971,
+     3399
+    ]
+   ],
+   "derinlik_m": -2600
+  }
+ ]
+}
