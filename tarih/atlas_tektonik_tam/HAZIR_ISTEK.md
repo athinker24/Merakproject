@@ -10,7 +10,7 @@ Tektonik hikâyenin makine okunur tam hâli bu pakette. Atlas tektonik katmanı 
   - `hareket_anahtar_kareleri`, `hareket_tablosu`: her parça için geçmişe dönüşüm (açı, öteleme, ağırlık merkezi) 0 ile 400 MYÖ arası 5 ile 10 MYÖ adımlarla ve olay yaşlarında; 5 ve 7'nin 22 MYÖ'ye kadar 3'e bağlılığı; Güney Kıtası'nın şematik yolu.
   - `bugunku_levhalar`: 11 levha (boyut, kapsam, hız).
   - `kusaklar` (18 dağ kuşağı: yükseklikler, yarı genişlik, yaş), `platolar`, `ovalar`, `goller`, `volkanlar`, `hendekler`, `havzalar`.
-- `parcalar_8k.png`: 8000 × 3859, parça kimliği (1 kuzeybatı, 2 kuzeydoğu, 3 ince şerit, 4 doğu dil, 5 güneybatı, 6 güney orta, 7 ada, 8 uzun yarımada).
+- `parcalar_8k.png`: 8000 × 3859, parça kimliği (1 kuzeybatı, 2 kuzeydoğu, 3 ince şerit, 4 doğu dil, 5 güneybatı, 6 güney orta, 7 ada, 8 uzun yarımada, 9 Köprü Kıstağı). 18 Aralık düzeltmesi: batıdaki eski köprü artığı (eski maskeden gelen, ana gövdeden kopuk 1 parçası) 5'e (güneybatı, 4) verildi; yeni Köprü Kıstağı (16k x 6900 ile 7150, y 2800 ile 3050, Batı Körfezi'nin doğu ağzı) ayrı kimlik 9, 3 MYÖ'de kapanır, 1 ile sabit; parça ana hatları artık 16k kıyısından türetiliyor.
 - `parca_gecmis.geojson`: her parçanın ana hattı, 58 yaş için (boylam, enlem), katı dönüşümle geri kurgu; 1 ve 2 sabit çerçeve.
 
 ## Koordinat ve zaman
