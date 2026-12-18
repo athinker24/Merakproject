@@ -13,12 +13,12 @@
    ],
    "donme_derece_my_saat_tersi": 0.0,
    "tohum_enlem_boylam": [
-    45.57,
+    45.75,
     -43.02
    ],
    "tohum_16k_px": [
     6507,
-    2397
+    2391
    ],
    "euler_rad_my": [
     0.0,
@@ -30,8 +30,8 @@
     170,
     110
    ],
-   "alan_milyon_km2": 63.17,
-   "kara_payi": 0.385
+   "alan_milyon_km2": 62.93,
+   "kara_payi": 0.389
   },
   "Doğu Dil Levhası": {
    "kimlik": 2,
@@ -44,25 +44,25 @@
    ],
    "donme_derece_my_saat_tersi": 0.3,
    "tohum_enlem_boylam": [
-    19.38,
-    13.67
+    19.56,
+    11.38
    ],
    "tohum_16k_px": [
-    8506,
-    3319
+    8425,
+    3313
    ],
    "euler_rad_my": [
-    0.005467,
-    -0.001578,
-    0.001737
+    0.005394,
+    -0.001796,
+    0.001753
    ],
    "renk": [
     120,
     190,
     110
    ],
-   "alan_milyon_km2": 15.43,
-   "kara_payi": 0.453
+   "alan_milyon_km2": 13.59,
+   "kara_payi": 0.513
   },
   "Orta Blok": {
    "kimlik": 3,
@@ -92,8 +92,8 @@
     120,
     200
    ],
-   "alan_milyon_km2": 3.29,
-   "kara_payi": 0.434
+   "alan_milyon_km2": 3.46,
+   "kara_payi": 0.412
   },
   "Uzun Yarımada Bloğu": {
    "kimlik": 4,
@@ -123,8 +123,8 @@
     230,
     120
    ],
-   "alan_milyon_km2": 1.48,
-   "kara_payi": 0.316
+   "alan_milyon_km2": 1.49,
+   "kara_payi": 0.314
   },
   "Ada Bloğu": {
    "kimlik": 5,
@@ -137,16 +137,16 @@
    ],
    "donme_derece_my_saat_tersi": 0.0,
    "tohum_enlem_boylam": [
-    30.1,
-    -10.42
+    30.37,
+    -10.59
    ],
    "tohum_16k_px": [
-    7657,
-    2942
+    7650,
+    2932
    ],
    "euler_rad_my": [
-    0.000199,
-    0.001081,
+    0.000202,
+    0.00108,
     0.0
    ],
    "renk": [
@@ -154,8 +154,8 @@
     150,
     70
    ],
-   "alan_milyon_km2": 1.97,
-   "kara_payi": 0.449
+   "alan_milyon_km2": 1.91,
+   "kara_payi": 0.464
   },
   "Doğu Havza Levhası": {
    "kimlik": 6,
@@ -169,10 +169,10 @@
    "donme_derece_my_saat_tersi": 0.0,
    "tohum_enlem_boylam": [
     30.19,
-    0.75
+    0.66
    ],
    "tohum_16k_px": [
-    8050,
+    8047,
     2938
    ],
    "euler_rad_my": [
@@ -185,38 +185,38 @@
     160,
     210
    ],
-   "alan_milyon_km2": 1.56,
+   "alan_milyon_km2": 1.38,
    "kara_payi": 0.0
   },
   "Doğu Okyanusu Levhası": {
    "kimlik": 7,
    "kabuk": "okyanus",
-   "yon_pusula_derece": 270,
+   "yon_pusula_derece": 261,
    "hiz_cm_yil": 6.5,
    "hiz_dogu_kuzey_cm_yil": [
-    -6.5,
-    -0.0
+    -6.42,
+    -1.02
    ],
    "donme_derece_my_saat_tersi": 0.0,
    "tohum_enlem_boylam": [
-    25.0,
-    62.0
+    20.0,
+    40.0
    ],
    "tohum_16k_px": [
-    10210,
-    3121
+    9435,
+    3297
    ],
    "euler_rad_my": [
-    0.002024,
-    0.003807,
-    -0.009247
+    0.001614,
+    0.003438,
+    -0.009469
    ],
    "renk": [
     70,
     90,
     190
    ],
-   "alan_milyon_km2": 27.18,
+   "alan_milyon_km2": 27.9,
    "kara_payi": 0.0
   },
   "Batı Okyanusu Levhası": {
@@ -247,7 +247,7 @@
     120,
     150
    ],
-   "alan_milyon_km2": 30.45,
+   "alan_milyon_km2": 30.47,
    "kara_payi": 0.0
   },
   "Kutup Levhası": {
@@ -278,7 +278,7 @@
     120,
     190
    ],
-   "alan_milyon_km2": 24.74,
+   "alan_milyon_km2": 24.7,
    "kara_payi": 0.0
   },
   "Güney Okyanusu Levhası": {
@@ -309,7 +309,7 @@
     140,
     120
    ],
-   "alan_milyon_km2": 144.69,
+   "alan_milyon_km2": 144.81,
    "kara_payi": 0.0
   },
   "Büyük Okyanus Levhası": {
@@ -340,7 +340,7 @@
     110,
     170
    ],
-   "alan_milyon_km2": 195.36,
+   "alan_milyon_km2": 196.47,
    "kara_payi": 0.0
   },
   "Kaçış Bloğu": {
@@ -354,25 +354,25 @@
    ],
    "donme_derece_my_saat_tersi": 0.0,
    "tohum_enlem_boylam": [
-    43.81,
-    39.59
+    44.08,
+    40.74
    ],
    "tohum_16k_px": [
-    9420,
-    2459
+    9461,
+    2450
    ],
    "euler_rad_my": [
-    -0.001005,
-    -0.000831,
-    0.001359
+    -0.000993,
+    -0.000855,
+    0.001353
    ],
    "renk": [
     230,
     90,
     140
    ],
-   "alan_milyon_km2": 0.4,
-   "kara_payi": 0.981
+   "alan_milyon_km2": 0.59,
+   "kara_payi": 0.656
   },
   "Eşik Bloğu": {
    "kimlik": 13,

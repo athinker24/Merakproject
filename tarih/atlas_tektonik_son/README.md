@@ -10,7 +10,7 @@ Yeniden üretmek için: `python3 tektonik_son.py <16k yükseklik PNG> && python3
 - 13 bugünkü levha: 6 kıta levhası (Kuzey, Doğu Dil, Orta, Uzun Yarımada, Ada, Kaçış), 1 ince kıta (Eşik), 6 okyanus levhası
   (Doğu Havza, Doğu Okyanusu, Batı Okyanusu, Kutup, Güney Okyanusu, Büyük Okyanus). Bütün küre kaplı; levhasız piksel yok.
 - 29 bugünkü sınır, her biri hikâyedeki adı, amaçlanan türü ve hızlardan ölçülen Bird (2003) payıyla.
-- 10 eski okyanus (açılış, dalma, kapanış, yakaları) ve 34 satırlık sınır zaman çizelgesi.
+- 10 eski okyanus (açılış, dalma, kapanış, yakaları) ve 34 satırlık sınır zaman çizelgesi (`tur` kısa, ayrıntı `tur_notu`'nda).
 - 91 yaş için geri kurgu (bloklar, okyanus etiketleri, sırtlar, hendekler).
 - Okyanus tabanı yaşı (küresel), batık kıtalar dahil.
 
@@ -23,10 +23,11 @@ Yeniden üretmek için: `python3 tektonik_son.py <16k yükseklik PNG> && python3
 | `bugun/levha_kimlik_tuval.png` | 4096 × 2048 eşit dikdörtgen küre (atlas tuvali), levha kimliği 1 ile 13 |
 | `bugun/levha_kimlik_8k.png` | 8000 × 3859 Merak çerçevesi, levha kimliği; kara 8k bloklardan, deniz küresel haritadan |
 | `bugun/levhalar.json` | levha başına: kabuk türü, yön (pusula, derece), hız (cm/yıl), doğu ve kuzey bileşen, dönme, tohum (enlem boylam ve 16k px), Euler vektörü, alan, kara payı, renk |
-| `bugun/sinirlar.json` | sınır başına: iki levha, uzunluk, kara / deniz / hepsi kesimlerinde yanal, yaklaşma, ayrılma payı, amaçlanan tür, açıklama, uyum |
+| `bugun/sinirlar.json` | sınır başına: kısa `ad`, ayrı `aciklama`, ana `tur` (kıta çarpışması, dalma, ayrılma, yanal), `ust` ve `alt` levha, `kesimler` (300 km'den uzun aynı türden kesimler, enlem ve boylam aralığıyla), uzunluk, kara / deniz / hepsi kesimlerinde yanal, yaklaşma, ayrılma payı, amaçlanan türler, uyum |
+| `bugun/hendek_olcum.json` | hendek sınırlarının üst levha karasına uzaklığı (km; %10, ortanca, %90) |
 | `bugun/okyanus_tabani_yasi_tuval.png` | 4096 × 2048, okyanus tabanı yaşı My (0 ile 230); 255 kıta kabuğu ve sahanlık, 254 batık kıta; 253 ayrılmış, kullanılmıyor |
 | `gecmis/gecmis.geojson` | (boylam, enlem). `tur`: `blok` (çokgen), `okyanus` (etiket noktası), `sirt`, `hendek` (çizgi); her öğede `yas_myo` |
-| `tarih.json` | dönemler ve olaylar, sınır çizelgesi, okyanuslar, bugünkü levhaların metni, hareket anahtar kareleri, okyanus geometrisi, yer şekilleri (18 kuşak, platolar, ovalar, göller, volkanlar, hendekler, havzalar, parça çizgileri) |
+| `tarih.json` | dönemler ve olaylar, sınır çizelgesi, okyanuslar, bugünkü levhaların metni, hareket anahtar kareleri, okyanus geometrisi, yer şekilleri (18 kuşak, platolar, ovalar, göller, volkanlar, hendekler, havzalar, parça çizgileri), `yer_adlari` (54 ad, enlem boylam; eski HIKAYE.md tablosunun yerine), `hikaye_numaralari` (olay metnindeki parça numarası → bugünkü levha) |
 | `soy_agaci.json` | blok, okyanus ve kıta topluluğu düğümleri: doğum, katıldığı, bugünkü yeri |
 | `denetim.json` | otomatik denetimin bütün sonuçları |
 | `*/onizleme*.png` | gözle denetim için |
@@ -44,7 +45,7 @@ enlem = 90 − (satır + 0,5)·180/2048. 8k piksel = 16k / 2. Zaman MYÖ (milyon
 | 21 | Kır Çekirdeği | 2 | 2700 | 2000 | Kuzey |
 | 22 | Boz Kalkan | 2 | 3100 | | Kuzey |
 | 23 | Batı eklentileri (Mavi yayı ve mikro kıtası) | 2 | 500 | 445 | Kuzey |
-| 24 | Kaçış Bloğu | 2 | | | Kaçış |
+| 24 | Kaçış Bloğu | 2 | 3100 (Boz Kalkan kabuğu) | baştan 2'nin içinde; 26 MYÖ'de koptu | Kaçış |
 | 41 | Kızıl Kalkan | 3 | 2900 | | Doğu Dil |
 | 42 | Kızıl kenar | 3 | 1800 | | Doğu Dil |
 | 43 | Yeni Mor ofiyoliti | 3 | 70 | | Doğu Dil |
@@ -52,9 +53,11 @@ enlem = 90 − (satır + 0,5)·180/2048. 8k piksel = 16k / 2. Zaman MYÖ (milyon
 | 52 | Köz mikro kıtası | 4 | 400 | 345 | Kuzey |
 | 53 | Köz ofiyolit kuşağı | 4 | 335 | | Kuzey |
 | 3, 6, 7, 8, 9 | İnce Şerit, Orta Blok, Ada, Uzun Yarımada, Köprü Kıstağı | | 400 | | Kuzey, Orta, Ada, Uzun, Kuzey |
-| 61, 62, 64 | Batı Kıtası, Güney Kıtası, Eşik Bloğu (şematik) | | 1300, 2900, 25 | | Batı Okyanusu, Güney Okyanusu, Eşik |
+| 61, 62, 64 | Batı Kıtası, Güney Kıtası, Eşik Bloğu (şematik) | | 1300, 2900, 25 | birleşmedi (190, 160, 25 MYÖ'de koptu) | Batı Okyanusu, Güney Okyanusu, Eşik |
 
-Doğum yaşı o bloğun geri kurguda ilk göründüğü yaştır. 400 MYÖ'den eski konumların hepsi şematiktir.
+Doğum yaşı o bloğun geri kurguda ilk göründüğü yaştır. 400 MYÖ'den eski konumların hepsi şematiktir. `bloklar.json`'da `birlesme_myo` boşsa `birlesme_aciklama` nedenini söyler (eksik veri yok); kopan bloklarda `kopma_myo` var.
+
+**Numaralar:** olay metinlerindeki "1", "3", "5" gibi numaralar sahibin çizdiği kıta parçalarıdır, levha kimliği değildir: 3 = Doğu Dil Levhası (2), 5 = Orta Blok (3), 6 = Ada Bloğu (5), 7 = Uzun Yarımada Bloğu (4); 1, 2, 4 ve İnce Şerit Kuzey Levhası'ndadır. Tablo `tarih.json` → `hikaye_numaralari`.
 
 ## Atlas'ın yapacağı iş
 1. Bugünkü levha katmanı: `levha_kimlik_tuval.png` hem `levha_kimlik_8k.png`'nin hem de atlasın kendi `uzak_okyanus.png` (8 ile 11) uzak okyanus
@@ -68,13 +71,27 @@ Doğum yaşı o bloğun geri kurguda ilk göründüğü yaştır. 400 MYÖ'den e
 5. Okyanus tabanı yaşı katmanı isteğe bağlı (derinlik ya da renk için).
 
 ## Bird (2003) sınıflandırması (20° eşik, hızlardan)
-Uzunluğa göre ağırlıklı uyum 0,91 (29 sınırın hepsinin amaçlanan türü var). 0,7'nin altında kalanlar:
+Uzunluğa göre ağırlıklı uyum 0,914 (29 sınırın hepsinin amaçlanan türü var). 0,7'nin altında kalanlar:
 | Sınır | Amaçlanan | Uyum | Yorum |
 |---|---|---|---|
-| Doğu Havza / Eşik | dalma, batı ucunda ayrılma | 0,52 | Eşik ile Havza hızları çok yakın (0,3 ve 0,5 cm/yıl); payı küçük farklar belirliyor |
-| Kuzey / Doğu Havza | yanal | 0,61 | kuzey kıyısında yanal ağırlıklı, uçlarda dalma |
-| Batı Okyanusu / Güney | yanal, ayrılma | 0,69 | üçlü kavşaklar arası, seçimim |
+| Kuzey / Doğu Havza (İç deniz kuzey fayı) | yanal | 0,61 | kıyıyı izleyen kesimler hareket yönüne dik kalıyor, dalma sayılıyor |
+| Doğu Havza / Eşik (Eşik doğu kenarı) | yanal, ayrılma | 0,64 | iki levhanın hızı çok yakın (0,5 ve 0,3 cm/yıl) |
+| Batı / Güney Okyanusu | yanal, ayrılma | 0,69 | üçlü kavşaklar arası, seçimim |
 Tam tablo `denetim.json` → `sinir_uyum`.
+
+## Üst levha, kesimler ve hendekler
+- Her sınırda `ust` ve `alt`: yaklaşan kesimlerde hangi levhanın üstte kaldığı. Sıra hikâyeden: Kuzey > Kaçış > Ada > Doğu Dil > Orta > Uzun, Eşik >
+  Doğu Havza > Doğu Okyanusu, Batı, Kutup, Güney > Büyük. İstisnalar: Güney / Büyük'te Büyük üstte (uzak yarıkürede Güney dalar), Doğu / Kutup'ta
+  Kutup üstte (seçimim), Doğu Havza / Eşik'te Eşik üstte, Orta / Uzun'da Orta üstte (seçimim).
+- `tur` yalnız ana türdür. Karışık sınırların dalma kesimleri `kesimler`de yerleriyle: örneğin Güney / Büyük (`tur` ayrılma) sınırının dalma kesimi
+  uzak yarıkürede, yaklaşık 36 ile 16°G, 180 ile 83°B arasında (9045 km); yay kuşağı gerekiyorsa buraya çizilmeli.
+- Doğu Hendeği tuvalde kıyının en doğu karasının 130 km açığında (`okyanus_geometri.dogu_hendek_km`). Üst levha karasından sınıra uzaklık,
+  aynı satırda karası olan kesimlerde: Doğu Dil %10 133, ortanca 186, %90 244 km; Kuzey 136, 177, 277 km; Kaçış 127, 139, 161 km.
+  Doğu Dil'in güney ucundan sonra hendek dümdüz güneye iner; o kuyrukta uzaklık kıyıdan büyür (karşısında kara yok).
+- Ada Hendeği: Ada Bloğu'nun Doğu Havza yönündeki deniz payı en çok 130 km; ortanca 125 km.
+- Güneydoğu Kanalı: iki omuz arasındaki deniz Doğu Havza değil, kanal. Kuzey kesimi Doğu Dil / Orta Blok (yaklaşık 19 ile 24°K), güney kesimi Doğu Dil /
+  Uzun Yarımada (yaklaşık 2°G ile 19°K). Doğu Dil / Orta Blok sınırının ikinci, kısa kesimi (10 ile 2°G) kıtanın güneyinde denizdedir ve Güney Sırtı'na uzanır; kanal değildir. Omuz Doğu Dil Levhası'nın güney yarımadasının batı kıyısında, yaklaşık 13 ile 23°K, 1 ile 5°D (olay 9 MYÖ).
+- Doğu Okyanusu Levhası'nın tohumu levhanın içine alındı (20°K 40°D); hız o noktada 261°, 6,5 cm/yıl. Euler vektörü önceki paketle aynı.
 
 ## Bu sürümde düzeltilen çelişkiler
 1. **Alt blok bölmesindeki 5° kayma:** önceki pakette 1 ve 2'nin alt blokları HIKAYE.md'deki enlem boylamla konmuştu; o değerler başka bir
@@ -93,7 +110,11 @@ Tam tablo `denetim.json` → `sinir_uyum`.
 10. **Kaçış Bloğu** levhalarda yoktu: 26 MYÖ'den beri Büyük Kaçış Fayı (sol yanal, yaklaşık 300 km) ile doğuya kaçıyor.
 11. **6'nın kabuğu, Yarımada parçası, Doğu Okyanusu, kuzey kenarın tarihi:** kökenleri yoktu; olaylar eklendi (370, 40, 90, 215, 160).
 12. **Atlasın yer tutucu Büyük Okyanus'u** hikâyeye alındı.
-13. **Olay ve blok yaşları:** her blok doğumunun ve her okyanus açılışının bir olayı var (1300 Batı Kıtası yaklaşır, 780 Orta Okyanus açılır,
+13. **Atlas kurulumunda bulunanlar (18 Aralık, ikinci tur):** Doğu Hendeği tuvalde kıyıdan çok açıktaydı (ortanca 579 km), artık 186 km;
+    Doğu Okyanusu tohumu Büyük Okyanus'a düşüyordu; üst levha verilmiyordu; sınır adı ile açıklaması aynı alandaydı; Güneydoğu Kanalı'nın kuzeyi Doğu Havza'ya
+    verilmişti; okyanus tabanı yaşında Kutup Sırtı yakınında basamaklar ve Batı Platosu'nun güneyinde kare yama vardı (kural sınırları sert geçişliydi);
+    HIKAYE.md'nin yerine `yer_adlari` geldi (eski HIKAYE.md'nin enlemleri yaklaşık 5° güneye kaymıştı, kullanılmamalı).
+14. **Olay ve blok yaşları:** her blok doğumunun ve her okyanus açılışının bir olayı var (1300 Batı Kıtası yaklaşır, 780 Orta Okyanus açılır,
     400 Güney kenar blokları eklendi; Batı eklentileri 500'de doğar; Doğu Sırtı olayı doğru döneme taşındı).
 
 ## Seçimlerim (hikâyede sayı yok, tutarlılık için ben koydum)

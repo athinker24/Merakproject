@@ -42,6 +42,17 @@ def main():
     D["tuvalde_olup_belgede_olmayan_levha"] = sorted(set(int(x) for x in np.unique(L)) - set(lk))
     D["belgede_olup_tuvalde_olmayan_levha"] = sorted(set(lk) - set(int(x) for x in np.unique(L)))
     if D["tuval_sifir_px"]: sorun.append("tuvalde levhasız piksel")
+    # tohumlar kendi levhalarında mı
+    yanlis_t = []
+    for ad, v in lev.items():
+        la, lo = v["tohum_enlem_boylam"]; r = min(L.shape[0] - 1, int((90 - la) / 180 * L.shape[0])); c = int((lo + 180) / 360 * L.shape[1]) % L.shape[1]
+        if L[r, c] != v["kimlik"]: yanlis_t.append((ad, int(L[r, c])))
+    D["tohumu_baska_levhada"] = yanlis_t
+    if yanlis_t: sorun.append(f"tohumu başka levhaya düşen: {yanlis_t}")
+    # hendekler: üst levhanın karasından sınıra uzaklık (km), tektonik_son.py'nin ölçümü
+    D["hendek_kiyi_uzakligi_km"] = json.load(open(f"{CIK}/bugun/hendek_olcum.json"))
+    for k, v in D["hendek_kiyi_uzakligi_km"].items():
+        if v["kiyi_karsisi"]["p50"] > 250: sorun.append(f"{k}: kıyı karşısı hendek ortanca {v['kiyi_karsisi']['p50']} km")
     if D["tuvalde_olup_belgede_olmayan_levha"] or D["belgede_olup_tuvalde_olmayan_levha"]: sorun.append("tuval ile levhalar.json uyuşmuyor")
     # 8k levha kimliği: kara parçaları kıta levhalarında
     L8 = np.array(Image.open(f"{CIK}/bugun/levha_kimlik_8k.png"))

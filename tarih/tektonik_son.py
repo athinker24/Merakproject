@@ -228,22 +228,23 @@ def kuresel_levhalar(S, kara8):
     bk = ndimage.gaussian_filter1d(zarf(batik, lat, 12, "min"), 25)
     lon_B = merdiven(lat, bk - G["bati_sirt_km"] / (111.2 * cos), 101, 3.0, 7.0, 1.2)
     lon_T = ndimage.gaussian_filter1d(bk - G["bati_hendek_km"] / (111.2 * cos), 30) + ndimage.gaussian_filter1d(np.random.RandomState(102).randn(TH), 40) * 1.5
-    # Doğu Hendeği: ML.HENDEK (8k y, x) + kuzeye 2'nin ve Kaçış'ın doğu kıyısının ~150 km açığı
-    hy = np.array([h[0] for h in ML.HENDEK], float); hx = np.array([h[1] for h in ML.HENDEK], float)
-    hla, hlo = CF.p8_ll(hx, hy)
-    dk = ndimage.gaussian_filter1d(zarf(dogk, lat, 6, "max"), 15) + 150 / (111.2 * cos)
-    o = np.argsort(hla); tr = np.interp(lat, hla[o], hlo[o], left=np.nan, right=np.nan)
-    kuz = lat > hla.max(); tr[kuz] = dk[kuz] + (hlo[np.argmax(hla)] - np.interp(hla.max(), lat[::-1], dk[::-1]))
-    gun = lat < hla.min(); tr[gun] = hlo[np.argmin(hla)] + (hla.min() - lat[gun]) * 0.25
-    lon_tr = ndimage.gaussian_filter1d(tr, 8)
+    # Doğu Hendeği: her satırda kıtanın en doğu karasının zarfı + dogu_hendek_km (tarih.json'daki Doğu Hendeği çizgisi kıyıdan 0 ile 200 km);
+    # karası olmayan satırlarda son değer korunur (güneyde kuzey güney uzanır)
+    # yalnız kıtanın doğu yarısı (boylam > 0): karası batıda biten güney satırlarında hendek Doğu Dil'in güney ucundan dümdüz güneye iner
+    kd = kara & (LO > 0); var_d = kd.any(1)
+    dogk = np.where(var_d, lon[TW - 1 - np.argmax(kd[:, ::-1], 1)], np.nan)
+    dk_ham = zarf(dogk, lat, 0.3, "max")
+    tr = ndimage.gaussian_filter1d(zarf(dogk, lat, 2.0, "max"), 4) + G["dogu_hendek_km"] / (111.2 * cos)
+    tr = np.maximum(tr, dk_ham + 0.5 * G["dogu_hendek_km"] / (111.2 * cos))
+    lon_tr = ndimage.gaussian_filter1d(tr, 3)
     lon_D = merdiven(lat, ndimage.gaussian_filter1d(lon_tr, 20) + G["dogu_sirt_km"] / (111.2 * cos), 103, 3.0, 7.0, 1.2)
     # Kutup ve Güney sırtları (boylama göre enlem): kıtanın üstünde/altında; kıta dışında uzak enlemlere geçiş
     w = np.clip(1 - np.minimum(np.abs(lon - np.clip(lon, -45, 44)) / 35.0, 1), 0, 1); w = w * w * (3 - 2 * w)
     kz = ndimage.gaussian_filter1d(zarf(kuzk, lon, 30, "max"), 30) + G["kutup_sirt_km"] / 111.2
-    lat_K = merdiven(lon, w * kz + (1 - w) * G["uzak_kutup_enlem"], 104, 4.0, 9.0, 0.5)
+    lat_K = merdiven(lon, w * kz + (1 - w) * G["uzak_kutup_enlem"], 104, 4.0, 9.0, 0.2)
     gz = ndimage.gaussian_filter1d(zarf(guzk, lon, 30, "min"), 30) - G["guney_sirt_km"] / 111.2
     w2 = np.clip(1 - np.minimum(np.abs(lon - np.clip(lon, -45, 44)) / 70.0, 1), 0, 1); w2 = w2 * w2 * (3 - 2 * w2)
-    lat_G = merdiven(lon, w2 * gz + (1 - w2) * G["uzak_guney_enlem"], 105, 4.0, 8.0, 0.8)
+    lat_G = merdiven(lon, w2 * gz + (1 - w2) * G["uzak_guney_enlem"], 105, 4.0, 8.0, 0.4)
     # bölgeler
     LB = lon_B[:, None]; LT = lon_T[:, None]; LTR = lon_tr[:, None]; LD = lon_D[:, None]
     kut = LA >= lat_K[None, :]; gny = LA <= lat_G[None, :]
@@ -264,7 +265,22 @@ def kuresel_levhalar(S, kara8):
     L = np.where(deniz, P_, L)
     # Doğu Okyanusu yalnız hendeğin doğusunda ve sırtın batısında; Güney/Kutup önceliği kıyıya yakın yerde kıtayı ezmesin
     L[kara] = np.array([0] + [lev_of.get(b, 0) for b in range(1, 256)], np.uint8)[blok[kara]]
-    ciz = dict(lat=lat, lon=lon, lon_B=lon_B, lon_T=lon_T, lon_tr=lon_tr, lon_D=lon_D, lat_K=lat_K, lat_G=lat_G)
+    # Güneydoğu Kanalı: iki omuz (Kanal Omzu 3 ve 5) arasındaki deniz Doğu Havza değil, Doğu Dil / Orta / Uzun'un en yakınına (sırt ortada)
+    kp = np.array([(23.6, -5.4), (21.6, -4.9), (19.4, -4.0), (17.2, -3.5), (16.0, -2.0), (14.0, 1.0), (11.5, 5.5), (10.0, 8.6),
+                   (13.2, 4.6), (16.3, 2.8), (19.8, 1.7), (22.6, 0.9), (23.6, 0.6)])
+    kanal = Path(np.stack([kp[:, 1], kp[:, 0]], 1)).contains_points(np.stack([LO.ravel(), LA.ravel()], 1)).reshape(TH, TW) & deniz
+    m234 = np.isin(L, [2, 3, 4]) & kara
+    _, (i2, j2) = ndimage.distance_transform_edt(~m234, sampling=(1.0, 0.95), return_indices=True)
+    L[kanal] = L[i2, j2][kanal]
+    # Ada Hendeği: Ada Bloğu'nun deniz payı kıyısından en çok ada_hendek_km; ötesi (Doğu Havza'ya bağlıysa) Doğu Havza
+    ak_ = (L == 5) & kara; ay, ax = np.nonzero(ak_ & ~ndimage.binary_erosion(ak_))
+    ad_ = (L == 5) & deniz; ry, rx = np.nonzero(ad_)
+    dd, _ = cKDTree(birim(lat[ay], lon[ax])).query(birim(lat[ry], lon[rx]), workers=-1)
+    uz = np.zeros(L.shape, bool); uz[ry, rx] = 2 * np.arcsin(np.clip(dd / 2, 0, 1)) * RKM > G["ada_hendek_km"]
+    lb, n = ndimage.label(uz); dok = ndimage.binary_dilation(L == 6)
+    tas = np.unique(lb[dok & uz]); tas = tas[tas > 0]
+    L[np.isin(lb, tas)] = 6
+    ciz = dict(lat=lat, lon=lon, lon_B=lon_B, lon_T=lon_T, lon_tr=lon_tr, lon_D=lon_D, lat_K=lat_K, lat_G=lat_G, kanal=kanal)
     return L, blok, d, ciz
 
 
@@ -288,7 +304,7 @@ def euler(lev, L, lat, lon):
 
 def bird(L, om, lat, lon, kara):
     """Sınır hücrelerinde göreli hız sınıfı (Bird 2003, 20°): çift → (yanal, yaklaşma, ayrılma, km)."""
-    out = {}
+    out = {}; hucre = {}
     Lw = np.pad(L, ((0, 0), (1, 1)), mode="wrap").astype(np.int32)
     kara_k = ndimage.binary_dilation(kara, iterations=2)          # kıyıdan ~20 km içindeki sınır hücresi "kara kesimi" sayılır
     dy_km = 180 / TH * 111.2
@@ -310,11 +326,34 @@ def bird(L, om, lat, lon, kara):
             tr = (np.abs(comp) < sp * np.sin(np.radians(20))) | (sp < 0.5)
             key = (min(x, y), max(x, y)); uz = uzun[s] * 0.79                       # raster merdiveninden gerçek uzunluğa (ortalama π/4)
             kk = kara_k[rr[s], cc[s]] | kara_k[rr[s] + dr, (cc[s] + dc) % TW]
+            sn = np.where(tr, 0, np.where(comp > 0, 1, 2))
+            hucre.setdefault(key, []).append((rr[s], cc[s], sn, uz))
             for kes, m in (("kara", kk), ("deniz", ~kk), ("hepsi", np.ones_like(kk))):
                 q = out.setdefault(key, {}).setdefault(kes, np.zeros(4))
                 q += [uz[tr & m].sum(), uz[~tr & (comp > 0) & m].sum(), uz[~tr & (comp < 0) & m].sum(), uz[m].sum()]
-    return {k: {kes: dict(yanal=round(v[0] / v[3], 2), yaklasma=round(v[1] / v[3], 2), ayrilma=round(v[2] / v[3], 2), uzunluk_km=int(v[3])) for kes, v in d_.items() if v[3] > 0}
-            for k, d_ in out.items()}
+    res = {k: {kes: dict(yanal=round(v[0] / v[3], 2), yaklasma=round(v[1] / v[3], 2), ayrilma=round(v[2] / v[3], 2), uzunluk_km=int(v[3])) for kes, v in d_.items() if v[3] > 0}
+           for k, d_ in out.items()}
+    # kesimler: aynı sınıftaki bitişik sınır hücreleri (300 km'den uzun), yerleriyle
+    ad3 = ("yanal", "yaklasma", "ayrilma")
+    for k, lst in hucre.items():
+        r_ = np.concatenate([q[0] for q in lst]); c_ = np.concatenate([q[1] for q in lst]); s_ = np.concatenate([q[2] for q in lst]); u_ = np.concatenate([q[3] for q in lst])
+        r0, r1 = r_.min(), r_.max() + 1; kes = []
+        for sn in range(3):
+            m = s_ == sn
+            if u_[m].sum() < 300: continue
+            M = np.zeros((r1 - r0, TW), bool); M[r_[m] - r0, c_[m]] = True
+            M = ndimage.binary_dilation(M, iterations=4)
+            lb, n = ndimage.label(M)
+            ids = lb[r_[m] - r0, c_[m]]
+            for i in range(1, n + 1):
+                q = ids == i; km = float(u_[m][q].sum())
+                if km < 300: continue
+                la_ = lat[r_[m][q]]; lo_ = lon[c_[m][q]]
+                if lo_.max() - lo_.min() > 180: lo_ = np.where(lo_ < 0, lo_ + 360, lo_)
+                kes.append(dict(tur=ad3[sn], uzunluk_km=int(km), enlem=[round(float(la_.min()), 1), round(float(la_.max()), 1)],
+                                boylam=[round(float(((lo_.min() + 180) % 360) - 180), 1), round(float(((lo_.max() + 180) % 360) - 180), 1)]))
+        res[k]["kesimler"] = sorted(kes, key=lambda z: -z["uzunluk_km"])
+    return res
 
 
 Y_, A_, Yk = "yanal", "ayrilma", "yaklasma"
@@ -348,6 +387,27 @@ NIYET = {  # bugünkü sınırların amaçlanan türü: (izinli sınıflar, öl�
     (7, 10): ((Y_, A_), "hepsi", "yanal ve ayrılma (seçimim): Doğu ile Güney arası"),
 }
 TUR_AD = {Y_: "yanal", A_: "ayrılma", Yk: "yaklaşma (dalma ya da çarpışma)"}
+# kısa ad ve ana tür (atlas yay kuşağını yalnız tur "dalma" ile başlayan sınırlara çizer; karışık sınırların dalma kesimleri "kesimler"de)
+SINIR = {
+    (1, 2): ("Mor çarpışması", "kıta çarpışması"), (1, 3): ("Sarı çarpışması", "kıta çarpışması"),
+    (2, 3): ("Güneydoğu Kanalı", "ayrılma"), (2, 4): ("Güneydoğu Kanalı güney kolu", "ayrılma"), (3, 4): ("Kanal Fayı", "yanal"),
+    (1, 5): ("Ada yay ardı ayrılması", "ayrılma"), (5, 6): ("Ada Hendeği", "dalma"), (1, 6): ("İç deniz kuzey fayı", "yanal"),
+    (2, 6): ("Havza doğu kenarı", "yanal"), (3, 6): ("Orta Blok kuzey kenarı", "ayrılma"),
+    (2, 7): ("Doğu Hendeği", "dalma"), (1, 7): ("Doğu Hendeği kuzey kolu", "dalma"), (7, 12): ("Doğu Hendeği Kaçış kesimi", "dalma"),
+    (1, 12): ("Büyük Kaçış Fayı", "yanal"), (2, 12): ("Doğu Düğümü", "kıta çarpışması"),
+    (1, 13): ("Eşik dalması", "dalma"), (5, 13): ("Eşik yay ardı havzası", "ayrılma"), (6, 13): ("Eşik doğu kenarı", "yanal"),
+    (1, 8): ("Batı Sırtı", "ayrılma"), (1, 9): ("Kutup Sırtı", "ayrılma"), (1, 10): ("Güney Sırtı", "ayrılma"), (2, 10): ("Güney Sırtı", "ayrılma"),
+    (3, 10): ("Güney Sırtı", "ayrılma"), (4, 10): ("Güney Sırtı", "ayrılma"), (9, 12): ("Kutup Sırtı", "ayrılma"),
+    (7, 11): ("Doğu Sırtı", "ayrılma"), (8, 11): ("Batı Hendeği", "dalma"), (9, 11): ("Kutup Hendeği", "dalma"),
+    (10, 11): ("Büyük Güney Sırtı", "ayrılma"), (8, 9): ("Batı Kutup dönüşüm kuşağı", "yanal"), (8, 10): ("Batı Güney dönüşüm kuşağı", "yanal"),
+    (7, 9): ("Doğu Kutup kavşağı", "yanal"), (7, 10): ("Doğu Güney dönüşüm kuşağı", "yanal"),
+}
+# üst levha (yaklaşan kesimlerde hangisi üstte kalır). Sıra tablosu hikâyeden; açık istisnalar UST_OZEL'de.
+UST_SIRA = {1: 10, 12: 8, 5: 7, 2: 6, 3: 5, 4: 4, 13: 4, 6: 3, 7: 2, 8: 2, 9: 2, 10: 2, 11: 1}
+UST_OZEL = {(10, 11): 11,      # uzak yarıkürede Güney Okyanusu Levhası, Büyük Okyanus'un altına dalar (olaylar.py)
+            (7, 9): 9,         # Doğu Okyanusu bütün sınırlarında dalan levha (seçimim)
+            (6, 13): 13,       # Doğu Havza, Eşik'in altına (Eşik ince kıta)
+            (3, 4): 3}         # Kanal Fayı'nın sıkışan kıvrımlarında Orta Blok üstte (seçimim)
 
 
 def taban_yasi(L, d, ciz, kara):
@@ -359,26 +419,26 @@ def taban_yasi(L, d, ciz, kara):
     deniz = ~kara
     dB = np.abs(LO - ciz["lon_B"][:, None]) * km_lon; dD = np.abs(LO - ciz["lon_D"][:, None]) * km_lon
     dK = np.abs(LA - ciz["lat_K"][None, :]) * 111.2; dG = np.abs(LA - ciz["lat_G"][None, :]) * 111.2
-    yas = {1: None, 8: np.minimum(dB / 12.0, 230), 9: np.minimum(dK / 3.0 * (1 + 0.6 * (dK > 500)), 230), 10: np.minimum(dG / 15.0, 230),
+    yas = {1: None, 8: np.minimum(dB / 12.0, 230), 9: np.minimum(dK / 3.0, 230), 10: np.minimum(dG / 15.0, 230),
            7: np.minimum(dD / 37.5, 90), 11: np.minimum(np.minimum(dD / 37.5, np.abs(LA - O.OKYANUS_GEOMETRI["uzak_guney_enlem"]) * 111.2 / 20.0), 230), 6: 160 + 50 * np.clip(d / 600, 0, 1)}
     for k, v in yas.items():
         m = deniz & (L == k)
         if v is not None: Y[m] = np.asarray(v)[m] if np.ndim(v) else v
-    # Kuzey Levhası ve kıta levhalarının okyanus kısmı: en yakın sırta göre (batı, kutup, güney); iç deniz batısı makas havzası
+    # Kuzey Levhası ve kıta levhalarının okyanus kısmı: en genç komşu sırta göre (batı, kutup, güney); sürekli, sert geçiş yok
     kz = deniz & np.isin(L, [1, 2, 3, 4, 5, 12])
-    sec = np.stack([dB / 12.0, dK / 3.0, dG / 15.0], 0)
-    hangi = np.argmin(np.stack([np.where(LO < -20, dB, 1e9), np.where(LA > 50, dK, 1e9), np.where(LA < 10, dG, 1e9)], 0), 0)
-    Y[kz] = np.minimum(np.take_along_axis(sec, hangi[None], 0)[0], 230)[kz]
-    # iç deniz: kıtaya kapalı havzalar (d küçük ve kıta çevrili) → makas havzası 85 ile 115, kanal 0 ile 8, Eşik havzası 20
-    ic = deniz & (d < 900) & (LA > -3) & (LA < 30) & (LO > -35) & (LO < 30)
+    Y[kz] = np.minimum(np.minimum(np.minimum(dB / 12.0, dK / 3.0), dG / 15.0), 230)[kz]
+    # iç deniz: kıyıları 150 km kapatınca açık denizden kopan havzalar → makas havzası 85 ile 115 (100), Eşik havzası 20
+    kapa = ndimage.binary_dilation(kara, iterations=15)
+    lb, n = ndimage.label(~kapa); acik = np.unique(np.r_[lb[0], lb[-1], lb[:, 0], lb[:, -1]])
+    ic = ndimage.binary_dilation(~kapa & ~np.isin(lb, acik), iterations=15) & deniz
     Y[ic & np.isin(L, [1, 5])] = 100; Y[ic & (L == 13)] = 20
-    # Güneydoğu Kanalı: yalnız 2 / 3 sınırının 250 km çevresi (22 MYÖ'de açıldı, 8 MYÖ'den beri okyanus kabuğu)
-    b23 = np.zeros(L.shape, bool)
-    for a_, b_ in ((2, 3), (3, 2)):
-        b23[:, :-1] |= (L[:, :-1] == a_) & (L[:, 1:] == b_); b23[:-1, :] |= (L[:-1, :] == a_) & (L[1:, :] == b_)
-    d23 = ndimage.distance_transform_edt(~b23) * 111.2 * 180 / L.shape[0]
-    kanal = deniz & np.isin(L, [2, 3]) & (d23 < 250) & (LA > -3) & (LA < 30)
-    Y[kanal] = np.clip(8 * d23 / 250, 0, 8)[kanal]
+    # Güneydoğu Kanalı: 22 MYÖ'de açıldı, 8 MYÖ'den beri okyanus kabuğu; eksenden (2 / 3 ve 2 / 4 sınırı) uzaklaştıkça 0 → 8 My
+    eks = np.zeros(L.shape, bool)
+    for a_, b_ in ((2, 3), (3, 2), (2, 4), (4, 2)):
+        eks[:, :-1] |= (L[:, :-1] == a_) & (L[:, 1:] == b_); eks[:-1, :] |= (L[:-1, :] == a_) & (L[1:, :] == b_)
+    de = ndimage.distance_transform_edt(~eks) * 111.2 * 180 / L.shape[0]
+    kn = ciz["kanal"] & deniz
+    Y[kn] = np.clip(8 * de / 150, 0, 8)[kn]
     # kıta sahanlığı ve yamacı: kıyıdan 120 km içi kıta kabuğu
     Y[deniz & (d < 120)] = 255
     return np.clip(Y, 0, 255).astype(np.uint8)
@@ -445,14 +505,32 @@ def main():
         n = NIYET.get((a, b))
         k_ = dict(levhalar=[adk[a], adk[b]], kimlikler=[a, b], uzunluk_km=v["hepsi"]["uzunluk_km"],
                   hesap_payi={kes: {x: v[kes][x] for x in ("yanal", "yaklasma", "ayrilma", "uzunluk_km")} for kes in ("kara", "deniz", "hepsi") if kes in v})
+        ad_, tur_ = SINIR.get((a, b), (None, None))
+        ust = UST_OZEL.get((a, b), a if UST_SIRA[a] >= UST_SIRA[b] else b)
+        k_.update(ad=ad_, ust=adk[ust], alt=adk[b if ust == a else a], ust_kimlik=int(ust), kesimler=v.get("kesimler", []))
         if n:
             kes = n[1] if n[1] in v else "hepsi"
-            k_.update(amaclanan=[TUR_AD[t] for t in n[0]], tur=n[2].split(":")[0], olculen_kesim=kes, aciklama=n[2], uyum=round(sum(v[kes][t] for t in n[0]), 2))
+            k_.update(amaclanan=[TUR_AD[t] for t in n[0]], tur=tur_, olculen_kesim=kes, aciklama=n[2].split(": ", 1)[-1], uyum=round(sum(v[kes][t] for t in n[0]), 2))
         else:
             hb = max(("yanal", "yaklasma", "ayrilma"), key=lambda t: v["hepsi"][t])
             k_.update(amaclanan=None, tur="hesaptan: " + TUR_AD[hb], aciklama="hikâyede adı yok; kıta levhalarının okyanus içindeki devamı ya da küçük temas")
         sinirlar.append(k_)
     json.dump(sinirlar, open(f"{CIK}/bugun/sinirlar.json", "w"), ensure_ascii=False, indent=1)
+    # hendek sınırlarının üst levha karasına uzaklığı (atlasın ölçtüğü gibi); "kıyı karşısı": aynı satırda üst levhanın karası olan hücreler
+    olc = {}
+    for (u_, a_, ad_) in ((2, 7, "Doğu Hendeği (Doğu Dil)"), (1, 7, "Doğu Hendeği kuzey kolu (Kuzey)"), (12, 7, "Doğu Hendeği (Kaçış)"), (5, 6, "Ada Hendeği (Ada)")):
+        sb = np.zeros(L.shape, bool)
+        sb[:, :-1] |= ((L[:, :-1] == u_) & (L[:, 1:] == a_)) | ((L[:, :-1] == a_) & (L[:, 1:] == u_))
+        sb[:-1, :] |= ((L[:-1, :] == u_) & (L[1:, :] == a_)) | ((L[:-1, :] == a_) & (L[1:, :] == u_))
+        uk = (L == u_) & kara
+        if not sb.any() or not uk.any(): continue
+        ky_, kx_ = np.nonzero(uk & ~ndimage.binary_erosion(uk)); sy, sx = np.nonzero(sb)
+        dd, _ = cKDTree(birim(lat[ky_], lon[kx_])).query(birim(lat[sy], lon[sx]), workers=-1); dkm = 2 * np.arcsin(np.clip(dd / 2, 0, 1)) * RKM
+        satir = uk.any(1)[sy]
+        q = lambda x: dict(p10=int(np.percentile(x, 10)), p50=int(np.percentile(x, 50)), p90=int(np.percentile(x, 90)), hucre=int(len(x))) if len(x) else None
+        olc[ad_] = dict(hepsi=q(dkm), kiyi_karsisi=q(dkm[satir]))
+    json.dump(olc, open(f"{CIK}/bugun/hendek_olcum.json", "w"), ensure_ascii=False, indent=1)
+    print("hendek ölçümü:", olc)
     lev_json = {}
     for v in O.BUGUN_LEVHALAR:
         k = v["kimlik"]; aci, h = v["hiz"]; la, lo = tohum[k]
@@ -720,6 +798,38 @@ def onizle_gecmis(gecmis, feats, adlar_b, kimlik_b):
     M.save(f"{CIK}/gecmis/onizleme_secili_yaslar.png")
 
 
+HIKAYE_NO = {  # olay metinlerindeki parça numaraları ile levha kimlikleri farklıdır
+    "_not": "Olay metinlerinde '1', '2', ... kıta parçası numarasıdır (sahibin çizdiği parçalar), levha kimliği değil. Levha kimlikleri levhalar.json'da.",
+    "1": dict(ad="kuzeybatı", bugunku_levha="Kuzey Levhası (1)"), "2": dict(ad="kuzeydoğu (kuzey)", bugunku_levha="Kuzey Levhası (1); güneydoğu köşesi Kaçış Bloğu (12)"),
+    "şerit": dict(ad="İnce Şerit, 2'nin güney kuşağı", bugunku_levha="Kuzey Levhası (1)"), "3": dict(ad="doğu dil", bugunku_levha="Doğu Dil Levhası (2)"),
+    "4": dict(ad="güneybatı", bugunku_levha="Kuzey Levhası (1)"), "5": dict(ad="güney orta (Sarı'nın doğusu)", bugunku_levha="Orta Blok (3)"),
+    "6": dict(ad="iç denizdeki ada", bugunku_levha="Ada Bloğu (5)"), "7": dict(ad="Uzun Yarımada", bugunku_levha="Uzun Yarımada Bloğu (4)"),
+    "Doğu Havza": dict(ad="doğu iç denizin tabanı", bugunku_levha="Doğu Havza Levhası (6)"),
+}
+
+
+def yer_adlari(ksx, ksy):
+    """Haritadaki ad yerleri (eski HIKAYE.md tablosunun yerine): enlem boylam atlas tuvalinde."""
+    import benzer as B
+    sek = TP.sekiller(ksx, ksy); out = []
+    def merkez(x, y):
+        a = np.array([[x, y]], float); la, lo = CF.c_ll(a[:, 0], a[:, 1]); return [round(float(la[0]), 2), round(float(lo[0]), 2)]
+    for t, (x, y), n in B.etiketler():
+        out.append(dict(ad=t, tur="harita etiketi", enlem_boylam=merkez(x, y)))
+    sabit = [("İç Deniz", 900, 700, "deniz"), ("Batı Körfezi", 215, 790, "deniz"), ("Güneydoğu Kanalı", 1060, 1150, "deniz"),
+             ("Kuzey Okyanusu", 1100, 18, "okyanus"), ("Doğu Okyanusu", 1660, 1100, "okyanus"), ("Güney Okyanusu", 800, 1470, "okyanus")]
+    for t, x, y, tr in sabit:
+        out.append(dict(ad=t, tur=tr, enlem_boylam=merkez(x, y)))
+    for grup, tr in (("kusaklar", "dağ kuşağı"), ("platolar", "plato"), ("ovalar", "ova"), ("hendekler", "hendek"), ("havzalar", "havza")):
+        for g in sek[grup]:
+            p = np.array(g["enlem_boylam"]); out.append(dict(ad=g["ad"], tur=tr, enlem_boylam=[round(float(p[:, 0].mean()), 2), round(float(p[:, 1].mean()), 2)]))
+    seen = set(); uniq = []
+    for o in out:
+        if (o["ad"].lower(), o["tur"]) in seen: continue
+        seen.add((o["ad"].lower(), o["tur"])); uniq.append(o)
+    return uniq
+
+
 def yaz_belgeler(bloklar, guven, adlar_b, kimlik_b, sinirlar, lev_json, YASLAR, ksx, ksy):
     bl = []
     lev = {1: "Kuzey Levhası", 2: "Doğu Dil Levhası", 3: "Orta Blok", 4: "Uzun Yarımada Bloğu", 5: "Ada Bloğu", 12: "Kaçış Bloğu"}
@@ -727,11 +837,17 @@ def yaz_belgeler(bloklar, guven, adlar_b, kimlik_b, sinirlar, lev_json, YASLAR, 
     for k, v in bloklar.items():
         bl.append(dict(anahtar=k, kimlik=v["kimlik"], ad=v["ad"], ust_parca=v["ust_parca"], dogum_myo=v["dogum"], birlesme_myo=v["birlesme"],
                        bugunku_levha=lev[lev_of[v["kimlik"]]], dayanak=v["olay"], sinir_guveni=guven.get(k, "parça sınırı (sahibin çizgisi)"),
-                       goreli_konum=(v["goreli"] if isinstance(v["goreli"], list) else "Batı Kıtası ile birlikte")))
+                       goreli_konum=(v["goreli"] if isinstance(v["goreli"], list) else "Batı Kıtası ile birlikte"),
+                       birlesme_aciklama=("baştan üst parçanın içinde (o parçanın kalkanının kabuğu); ayrı bir birleşme olayı yok" if v["birlesme"] == v["dogum"]
+                                          else "birleşme olayı yok: doğduğu yerde, üst parçanın üstünde oluştu" if v["birlesme"] is None
+                                          else f"{v['birlesme']} MYÖ'de üst parçaya eklendi"),
+                       kopma_myo=(26 if k == "kacis" else None)))
     for k, v in O.SEMATIK_BLOKLAR.items():
         bl.append(dict(anahtar=k, kimlik=v["kimlik"], ad=v["ad"], ust_parca=None, dogum_myo=v["dogum"], bugunku_levha={"bati_kita": "Batı Okyanusu Levhası", "guney_kita": "Güney Okyanusu Levhası", "esik": "Eşik Bloğu"}[k],
                        dayanak={"bati_kita": "1100 Ulu orojeni, 195 Batı yarığı", "guney_kita": "320 Güney Kıtası çarpışması, 160 Güney Okyanusu açılır", "esik": "25 Eşik Bloğu kopar"}[k],
-                       sinir_guveni="şematik (bugün karası yok)" if k != "esik" else "seçimim: notlar/MIKRO_LEVHA_ONERISI.md kutusu"))
+                       sinir_guveni="şematik (bugün karası yok)" if k != "esik" else "seçimim: notlar/MIKRO_LEVHA_ONERISI.md kutusu",
+                       birlesme_myo=None, birlesme_aciklama="birleşmedi: bugün ayrı blok (batık kıta ya da mikro levha); alan eksik veri değil",
+                       kopma_myo={"bati_kita": 190, "guney_kita": 160, "esik": 25}[k]))
     json.dump(dict(_not="alt_bloklar_8k.png değerleri 'kimlik'. Şematik bloklar (61, 62, 64) rasterde yok, yalnız geri kurguda.", bloklar=bl),
               open(f"{CIK}/bloklar/bloklar.json", "w"), ensure_ascii=False, indent=1)
     # soy ağacı
@@ -752,7 +868,8 @@ def yaz_belgeler(bloklar, guven, adlar_b, kimlik_b, sinirlar, lev_json, YASLAR, 
     tarih = dict(
         _not="Tek kaynak olaylar.py. Zaman MYÖ. Koordinatlar atlas tuvali enlem boylam.",
         donemler=[{"ad": d["ad"], "aralik_myo": list(d["aralik"]), "ozet": d["ozet"], "olaylar": [dict(yas_myo=o[0], baslik=o[1], aciklama=o[2]) for o in d["olaylar"]]} for d in O.DONEMLER],
-        sinir_cizelgesi=[dict(ad=a, tur=b, yakalar=c, baslangic_myo=e, bitis_myo=f, dayanak=g) for a, b, c, e, f, g in O.SINIR_CIZELGESI],
+        sinir_cizelgesi=[dict(ad=a, tur=b.split(" (")[0], tur_notu=(b.split(" (", 1)[1].rstrip(")") if " (" in b else None), yakalar=c, baslangic_myo=e, bitis_myo=f, dayanak=g)
+                         for a, b, c, e, f, g in O.SINIR_CIZELGESI],
         okyanuslar=[dict(ad=o["ad"], acilis_myo=o["acilis"], kapanis_myo=o["kapanis"], yaka_A=o["A"], yaka_B=o["B"],
                          dalma=[dict(baslangic_myo=a, ustteki_yaka=b) for a, b in o["dalma"]], sirt_myo=o["sirt"]) for o in O.OKYANUSLAR],
         bugunku_levhalar_metin=[dict(ad=a, boyut=b, kapsam=c, hareket=d) for a, b, c, d in O.LEVHALAR],
@@ -760,6 +877,8 @@ def yaz_belgeler(bloklar, guven, adlar_b, kimlik_b, sinirlar, lev_json, YASLAR, 
         hareket_anahtar_kareleri=dict(parcalar=O.HAREKET, bagli_3=O.BAGLI_3, kopma_5_7=O.KOPMA_5_7, guney_kita_cerceve_px=O.GUNEY_KITA, derin_1_km=O.DERIN_1, derin_guney_kita_km=O.DERIN_GK),
         okyanus_geometri=O.OKYANUS_GEOMETRI,
         yer_sekilleri=TP.sekiller(ksx, ksy),
+        yer_adlari=yer_adlari(ksx, ksy),
+        hikaye_numaralari=HIKAYE_NO,
     )
     json.dump(tarih, open(f"{CIK}/tarih.json", "w"), ensure_ascii=False, indent=1)
 

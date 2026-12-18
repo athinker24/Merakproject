@@ -124,3 +124,8 @@ Parça 1: 2, parça 2: 4, doğu dil: 2, güneybatı: 3 alt blok (toplam 11); di�
   levhalarda; Büyük Okyanus hikâyede; her blok doğumu ve okyanus açılışı bir olaya bağlı.
 - Bird uyumu uzunluk ağırlıklı 0,91; en düşük Doğu Havza / Eşik 0,52.
 - Seçimlerim README'de listeli (alt blok sınırları, okyanus sırtı uzaklıkları, batık kıtaların yeri ve boyu, 400 MYÖ öncesi konumlar).
+- 18 Aralık, atlas kurulumundan gelen 10 madde: Doğu Hendeği tuvalde kıyının en doğu karasının 130 km açığına alındı (kıyı karşısı ortanca
+  Doğu Dil 186 km, önce 579); Ada Bloğu'nun Havza yönündeki deniz payı 130 km; Güneydoğu Kanalı iki omuz arasında (Havza'dan çıkarıldı);
+  Doğu Okyanusu tohumu levhanın içine (20°K 40°D, 261°, 6,5 cm/yıl, Euler aynı); sinirlar.json'a ad, aciklama, tur, ust, alt, kesimler;
+  tarih.json'a yer_adlari (HIKAYE.md yerine) ve hikaye_numaralari; bloklar.json'a birlesme_aciklama ve kopma_myo; taban yaşında sert kural
+  sınırları kaldırıldı (kıta levhalarının okyanusu en genç komşu sırta göre, Kutup sıçraması yok, iç deniz kapalılık sınamasıyla). Uyum 0,914.

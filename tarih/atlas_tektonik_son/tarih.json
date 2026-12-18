@@ -632,7 +632,7 @@
     {
      "yas_myo": 9,
      "baslik": "Güney omzu kalkar",
-     "aciklama": "Güneydoğu Kanalı açılırken 3'ün güney yarımadasının batı kenarı yükselir: kanala bakan dik basamak, kuzeydoğuya eğik yayla (Kızıldeniz kıyısındaki Asir ve Yemen dağları benzeri)."
+     "aciklama": "Güneydoğu Kanalı açılırken 3'ün (Doğu Dil Levhası) güney yarımadasının batı kıyısı yükselir (Kanal Omzu, yaklaşık 13 ile 23°K, 1 ile 5°D): kanala bakan dik basamak, kuzeydoğuya eğik yayla (Kızıldeniz kıyısındaki Asir ve Yemen dağları benzeri). Karşı kıyıda 5'in (Orta Blok) doğu kıyısında daha alçak bir omuz (17 ile 21°K, 5 ile 3,5°B)."
     },
     {
      "yas_myo": 8,
@@ -731,6 +731,7 @@
   {
    "ad": "Kaynak dalması ve dikişi",
    "tur": "dalma → kıta çarpışması",
+   "tur_notu": null,
    "yakalar": "Kaynak Okyanusu / Boz Kalkan; Kır / Boz",
    "baslangic_myo": 2100,
    "bitis_myo": 2000,
@@ -739,6 +740,7 @@
   {
    "ad": "Ak güney yayı",
    "tur": "dalma → eklenme",
+   "tur_notu": null,
    "yakalar": "Ak Kalkan / yay kabuğu",
    "baslangic_myo": 1950,
    "bitis_myo": 1850,
@@ -747,6 +749,7 @@
   {
    "ad": "Kızıl kenar orojeni",
    "tur": "eklenme",
+   "tur_notu": null,
    "yakalar": "Kızıl Kalkan / çevresi",
    "baslangic_myo": 1850,
    "bitis_myo": 1800,
@@ -755,6 +758,7 @@
   {
    "ad": "Ulu dikişi",
    "tur": "kıta çarpışması",
+   "tur_notu": null,
    "yakalar": "1 / Batı Kıtası",
    "baslangic_myo": 1100,
    "bitis_myo": 1050,
@@ -763,6 +767,7 @@
   {
    "ad": "Ata yarığı ve sırtı",
    "tur": "ayrılma",
+   "tur_notu": null,
    "yakalar": "1 / 2",
    "baslangic_myo": 800,
    "bitis_myo": 500,
@@ -771,6 +776,7 @@
   {
    "ad": "Ata dalması",
    "tur": "dalma",
+   "tur_notu": null,
    "yakalar": "Ata Okyanusu / 2",
    "baslangic_myo": 500,
    "bitis_myo": 430,
@@ -779,6 +785,7 @@
   {
    "ad": "Mavi dikişi",
    "tur": "kıta çarpışması",
+   "tur_notu": null,
    "yakalar": "1 / 2",
    "baslangic_myo": 430,
    "bitis_myo": 410,
@@ -787,6 +794,7 @@
   {
    "ad": "Orta Okyanus dalması",
    "tur": "dalma",
+   "tur_notu": null,
    "yakalar": "Orta Okyanus / 1",
    "baslangic_myo": 390,
    "bitis_myo": 320,
@@ -795,6 +803,7 @@
   {
    "ad": "Köz dikişi",
    "tur": "kıta çarpışması",
+   "tur_notu": null,
    "yakalar": "Kuzey Kıtası (4'ün yay temeli) / Köz mikro kıtası, Güney Kıtası",
    "baslangic_myo": 345,
    "bitis_myo": 300,
@@ -803,6 +812,7 @@
   {
    "ad": "Eski Mor dalması",
    "tur": "dalma",
+   "tur_notu": null,
    "yakalar": "Eski Mor Okyanusu / 2",
    "baslangic_myo": 240,
    "bitis_myo": 210,
@@ -811,6 +821,7 @@
   {
    "ad": "Yeni Mor sırtı",
    "tur": "ayrılma",
+   "tur_notu": null,
    "yakalar": "İnce Şerit / Güney Kıtası",
    "baslangic_myo": 270,
    "bitis_myo": 90,
@@ -819,6 +830,7 @@
   {
    "ad": "Şerit dikişi",
    "tur": "kıta çarpışması",
+   "tur_notu": null,
    "yakalar": "İnce Şerit / 2",
    "baslangic_myo": 210,
    "bitis_myo": 200,
@@ -827,6 +839,7 @@
   {
    "ad": "Kuzey kenar dalması",
    "tur": "dalma",
+   "tur_notu": null,
    "yakalar": "Büyük Okyanus / Kuzey Kıtası",
    "baslangic_myo": 215,
    "bitis_myo": 160,
@@ -835,6 +848,7 @@
   {
    "ad": "Kutup Sırtı",
    "tur": "ayrılma",
+   "tur_notu": null,
    "yakalar": "Kuzey / Kutup",
    "baslangic_myo": 160,
    "bitis_myo": 0,
@@ -843,6 +857,7 @@
   {
    "ad": "Batı Sırtı",
    "tur": "ayrılma",
+   "tur_notu": null,
    "yakalar": "Kuzey / Batı Okyanusu",
    "baslangic_myo": 190,
    "bitis_myo": 0,
@@ -851,6 +866,7 @@
   {
    "ad": "Batı Hendeği",
    "tur": "dalma",
+   "tur_notu": null,
    "yakalar": "Büyük Okyanus / Batı Okyanusu",
    "baslangic_myo": 165,
    "bitis_myo": 0,
@@ -859,6 +875,7 @@
   {
    "ad": "Yeni Mor dalması",
    "tur": "dalma",
+   "tur_notu": null,
    "yakalar": "Yeni Mor Okyanusu / İnce Şerit (2)",
    "baslangic_myo": 170,
    "bitis_myo": 50,
@@ -867,6 +884,7 @@
   {
    "ad": "Güney Sırtı",
    "tur": "ayrılma",
+   "tur_notu": null,
    "yakalar": "Kuzey (4), Doğu Dil, Orta, Uzun / Güney Okyanusu",
    "baslangic_myo": 160,
    "bitis_myo": 0,
@@ -875,6 +893,7 @@
   {
    "ad": "Doğu Parça yarığı",
    "tur": "ayrılma",
+   "tur_notu": null,
    "yakalar": "Doğu Parça (3, 5, 7) / Güney Kıtası",
    "baslangic_myo": 150,
    "bitis_myo": 140,
@@ -882,7 +901,8 @@
   },
   {
    "ad": "Makas yarığı",
-   "tur": "ayrılma (dönen)",
+   "tur": "ayrılma",
+   "tur_notu": "dönen",
    "yakalar": "1 / 4 ve 6",
    "baslangic_myo": 130,
    "bitis_myo": 85,
@@ -890,7 +910,8 @@
   },
   {
    "ad": "Köprü sıkışması",
-   "tur": "kıta çarpışması (küçük)",
+   "tur": "kıta çarpışması",
+   "tur_notu": "küçük",
    "yakalar": "1 / 4 (kara köprüsü)",
    "baslangic_myo": 95,
    "bitis_myo": 55,
@@ -899,6 +920,7 @@
   {
    "ad": "Doğu Sırtı",
    "tur": "ayrılma",
+   "tur_notu": null,
    "yakalar": "Doğu Okyanusu / Büyük Okyanus",
    "baslangic_myo": 90,
    "bitis_myo": 0,
@@ -907,6 +929,7 @@
   {
    "ad": "Doğu Hendeği",
    "tur": "dalma",
+   "tur_notu": null,
    "yakalar": "Doğu Okyanusu / Doğu Dil, Kaçış, Kuzey",
    "baslangic_myo": 60,
    "bitis_myo": 0,
@@ -915,6 +938,7 @@
   {
    "ad": "Mor çarpışması",
    "tur": "kıta çarpışması",
+   "tur_notu": null,
    "yakalar": "Doğu Dil / Kuzey (İnce Şerit)",
    "baslangic_myo": 50,
    "bitis_myo": 0,
@@ -922,7 +946,8 @@
   },
   {
    "ad": "Uzun Yarımada dikişi",
-   "tur": "kıta çarpışması (eski)",
+   "tur": "kıta çarpışması",
+   "tur_notu": "eski",
    "yakalar": "Yarımada parçası / 5",
    "baslangic_myo": 40,
    "bitis_myo": 30,
@@ -930,7 +955,8 @@
   },
   {
    "ad": "Büyük Kaçış Fayı",
-   "tur": "yanal (sol)",
+   "tur": "yanal",
+   "tur_notu": "sol",
    "yakalar": "Kaçış Bloğu / Kuzey",
    "baslangic_myo": 26,
    "bitis_myo": 0,
@@ -939,6 +965,7 @@
   {
    "ad": "Ada Hendeği",
    "tur": "dalma",
+   "tur_notu": null,
    "yakalar": "Doğu Havza / Ada Bloğu",
    "baslangic_myo": 25,
    "bitis_myo": 0,
@@ -947,6 +974,7 @@
   {
    "ad": "Eşik yay ardı havzası",
    "tur": "ayrılma",
+   "tur_notu": null,
    "yakalar": "Eşik Bloğu / 2",
    "baslangic_myo": 25,
    "bitis_myo": 18,
@@ -954,7 +982,8 @@
   },
   {
    "ad": "Eşik dalması",
-   "tur": "dalma (yavaş)",
+   "tur": "dalma",
+   "tur_notu": "yavaş",
    "yakalar": "Eşik Bloğu / Kuzey (2)",
    "baslangic_myo": 15,
    "bitis_myo": 0,
@@ -963,14 +992,16 @@
   {
    "ad": "Güneydoğu Kanalı",
    "tur": "ayrılma",
-   "yakalar": "Doğu Dil / Orta Blok",
+   "tur_notu": null,
+   "yakalar": "Doğu Dil / Orta Blok (kuzey kesimi), Doğu Dil / Uzun Yarımada (güney kesimi)",
    "baslangic_myo": 22,
    "bitis_myo": 0,
-   "dayanak": "22 5 kopar; 8 kanalda okyanus kabuğu"
+   "dayanak": "22 5 kopar; 8 kanalda okyanus kabuğu; 9 Güney omzu kalkar"
   },
   {
    "ad": "Kanal Fayı",
    "tur": "yanal",
+   "tur_notu": null,
    "yakalar": "Orta Blok / Uzun Yarımada",
    "baslangic_myo": 20,
    "bitis_myo": 0,
@@ -979,6 +1010,7 @@
   {
    "ad": "Ada yay ardı ayrılması",
    "tur": "ayrılma",
+   "tur_notu": null,
    "yakalar": "Kuzey / Ada Bloğu",
    "baslangic_myo": 18,
    "bitis_myo": 0,
@@ -987,6 +1019,7 @@
   {
    "ad": "Sarı dalması ve çarpışması",
    "tur": "dalma → kıta çarpışması",
+   "tur_notu": null,
    "yakalar": "Orta Blok / Kuzey (4)",
    "baslangic_myo": 14,
    "bitis_myo": 0,
@@ -994,7 +1027,8 @@
   },
   {
    "ad": "Köprü Kıstağı",
-   "tur": "kapanma (tortu ve sıkışma)",
+   "tur": "kapanma",
+   "tur_notu": "tortu ve sıkışma",
    "yakalar": "1 / 4",
    "baslangic_myo": 3,
    "bitis_myo": 0,
@@ -1785,6 +1819,8 @@
   "bati_hendek_km": 5600,
   "kutup_sirt_km": 500,
   "guney_sirt_km": 2400,
+  "dogu_hendek_km": 130,
+  "ada_hendek_km": 130,
   "dogu_sirt_km": 3000,
   "uzak_kutup_enlem": 63.0,
   "uzak_guney_enlem": -36.0
@@ -4124,6 +4160,479 @@
      ]
     ]
    }
+  }
+ },
+ "yer_adlari": [
+  {
+   "ad": "ULU DAĞLAR",
+   "tur": "harita etiketi",
+   "enlem_boylam": [
+    50.54,
+    -38.74
+   ]
+  },
+  {
+   "ad": "Ak Kalkan",
+   "tur": "harita etiketi",
+   "enlem_boylam": [
+    51.81,
+    -30.79
+   ]
+  },
+  {
+   "ad": "MAVİ DAĞLAR",
+   "tur": "harita etiketi",
+   "enlem_boylam": [
+    50.28,
+    -11.72
+   ]
+  },
+  {
+   "ad": "UZAK SIRA",
+   "tur": "harita etiketi",
+   "enlem_boylam": [
+    49.68,
+    26.51
+   ]
+  },
+  {
+   "ad": "Boz Kalkan",
+   "tur": "harita etiketi",
+   "enlem_boylam": [
+    62.9,
+    20.14
+   ]
+  },
+  {
+   "ad": "Tuzak Çanağı",
+   "tur": "harita etiketi",
+   "enlem_boylam": [
+    47.46,
+    14.27
+   ]
+  },
+  {
+   "ad": "ÇANAK SIRALARI",
+   "tur": "harita etiketi",
+   "enlem_boylam": [
+    54.78,
+    7.7
+   ]
+  },
+  {
+   "ad": "KAYNAK SIRASI",
+   "tur": "harita etiketi",
+   "enlem_boylam": [
+    48.81,
+    -2.72
+   ]
+  },
+  {
+   "ad": "MOR SIRADAĞLARI",
+   "tur": "harita etiketi",
+   "enlem_boylam": [
+    40.26,
+    15.96
+   ]
+  },
+  {
+   "ad": "Kızıl Basamaklar",
+   "tur": "harita etiketi",
+   "enlem_boylam": [
+    24.77,
+    7.59
+   ]
+  },
+  {
+   "ad": "DOĞU YAY DAĞLARI",
+   "tur": "harita etiketi",
+   "enlem_boylam": [
+    21.51,
+    21.27
+   ]
+  },
+  {
+   "ad": "KÖPRÜ DAĞLARI",
+   "tur": "harita etiketi",
+   "enlem_boylam": [
+    29.59,
+    -37.88
+   ]
+  },
+  {
+   "ad": "Köz Yaylası",
+   "tur": "harita etiketi",
+   "enlem_boylam": [
+    21.29,
+    -34.97
+   ]
+  },
+  {
+   "ad": "Köz Masifleri",
+   "tur": "harita etiketi",
+   "enlem_boylam": [
+    10.07,
+    -30.88
+   ]
+  },
+  {
+   "ad": "SARI SIRADAĞLARI",
+   "tur": "harita etiketi",
+   "enlem_boylam": [
+    13.53,
+    -12.18
+   ]
+  },
+  {
+   "ad": "Sarı Ön Havzası",
+   "tur": "harita etiketi",
+   "enlem_boylam": [
+    12.19,
+    -7.9
+   ]
+  },
+  {
+   "ad": "Uzun Yarımada Sırtı",
+   "tur": "harita etiketi",
+   "enlem_boylam": [
+    13.21,
+    -0.64
+   ]
+  },
+  {
+   "ad": "İç Deniz",
+   "tur": "deniz",
+   "enlem_boylam": [
+    34.23,
+    -5.01
+   ]
+  },
+  {
+   "ad": "Batı Körfezi",
+   "tur": "deniz",
+   "enlem_boylam": [
+    30.28,
+    -35.06
+   ]
+  },
+  {
+   "ad": "Güneydoğu Kanalı",
+   "tur": "deniz",
+   "enlem_boylam": [
+    14.48,
+    2.0
+   ]
+  },
+  {
+   "ad": "Kuzey Okyanusu",
+   "tur": "okyanus",
+   "enlem_boylam": [
+    64.18,
+    3.76
+   ]
+  },
+  {
+   "ad": "Doğu Okyanusu",
+   "tur": "okyanus",
+   "enlem_boylam": [
+    16.67,
+    28.32
+   ]
+  },
+  {
+   "ad": "Güney Okyanusu",
+   "tur": "okyanus",
+   "enlem_boylam": [
+    0.43,
+    -9.4
+   ]
+  },
+  {
+   "ad": "Mor Sıradağları",
+   "tur": "dağ kuşağı",
+   "enlem_boylam": [
+    38.88,
+    14.74
+   ]
+  },
+  {
+   "ad": "Kuzey Kenar Sırası",
+   "tur": "dağ kuşağı",
+   "enlem_boylam": [
+    44.31,
+    20.71
+   ]
+  },
+  {
+   "ad": "Şerit Sırtları",
+   "tur": "dağ kuşağı",
+   "enlem_boylam": [
+    42.4,
+    22.14
+   ]
+  },
+  {
+   "ad": "Uzak Sıra",
+   "tur": "dağ kuşağı",
+   "enlem_boylam": [
+    52.2,
+    13.53
+   ]
+  },
+  {
+   "ad": "Mavi Dağlar",
+   "tur": "dağ kuşağı",
+   "enlem_boylam": [
+    51.4,
+    -9.08
+   ]
+  },
+  {
+   "ad": "Ulu Dağlar",
+   "tur": "dağ kuşağı",
+   "enlem_boylam": [
+    45.55,
+    -38.28
+   ]
+  },
+  {
+   "ad": "Köprü Dağları",
+   "tur": "dağ kuşağı",
+   "enlem_boylam": [
+    29.17,
+    -39.05
+   ]
+  },
+  {
+   "ad": "Köz Masifleri",
+   "tur": "dağ kuşağı",
+   "enlem_boylam": [
+    16.57,
+    -29.04
+   ]
+  },
+  {
+   "ad": "Sarı Sıradağları",
+   "tur": "dağ kuşağı",
+   "enlem_boylam": [
+    14.92,
+    -11.93
+   ]
+  },
+  {
+   "ad": "Kanal Omzu (3)",
+   "tur": "dağ kuşağı",
+   "enlem_boylam": [
+    17.98,
+    2.51
+   ]
+  },
+  {
+   "ad": "Kanal Omzu (5)",
+   "tur": "dağ kuşağı",
+   "enlem_boylam": [
+    18.98,
+    -4.11
+   ]
+  },
+  {
+   "ad": "Uzun Yarımada Sırtı",
+   "tur": "dağ kuşağı",
+   "enlem_boylam": [
+    11.95,
+    0.37
+   ]
+  },
+  {
+   "ad": "Doğu Yay Dağları",
+   "tur": "dağ kuşağı",
+   "enlem_boylam": [
+    23.21,
+    22.07
+   ]
+  },
+  {
+   "ad": "Kanca Yayı",
+   "tur": "dağ kuşağı",
+   "enlem_boylam": [
+    25.53,
+    19.71
+   ]
+  },
+  {
+   "ad": "Güneydoğu Yay Dağları",
+   "tur": "dağ kuşağı",
+   "enlem_boylam": [
+    9.2,
+    20.51
+   ]
+  },
+  {
+   "ad": "Ada Omurgası",
+   "tur": "dağ kuşağı",
+   "enlem_boylam": [
+    31.84,
+    -11.45
+   ]
+  },
+  {
+   "ad": "1 İç Deniz Omzu",
+   "tur": "dağ kuşağı",
+   "enlem_boylam": [
+    37.28,
+    -20.31
+   ]
+  },
+  {
+   "ad": "Doğu Düğümü",
+   "tur": "dağ kuşağı",
+   "enlem_boylam": [
+    35.16,
+    33.54
+   ]
+  },
+  {
+   "ad": "Mor Yaylası",
+   "tur": "plato",
+   "enlem_boylam": [
+    41.36,
+    21.02
+   ]
+  },
+  {
+   "ad": "Kum Havzası",
+   "tur": "plato",
+   "enlem_boylam": [
+    48.03,
+    14.66
+   ]
+  },
+  {
+   "ad": "Kızıl Basamaklar",
+   "tur": "plato",
+   "enlem_boylam": [
+    20.51,
+    10.81
+   ]
+  },
+  {
+   "ad": "Kuzey Tuzakları",
+   "tur": "plato",
+   "enlem_boylam": [
+    58.14,
+    13.8
+   ]
+  },
+  {
+   "ad": "Köz Yaylası",
+   "tur": "plato",
+   "enlem_boylam": [
+    17.08,
+    -26.62
+   ]
+  },
+  {
+   "ad": "Mor Ön Ovası",
+   "tur": "ova",
+   "enlem_boylam": [
+    34.44,
+    15.2
+   ]
+  },
+  {
+   "ad": "Sarı Ön Havzası",
+   "tur": "ova",
+   "enlem_boylam": [
+    14.72,
+    -8.97
+   ]
+  },
+  {
+   "ad": "Batı Kıyı Ovası (1)",
+   "tur": "ova",
+   "enlem_boylam": [
+    47.28,
+    -40.5
+   ]
+  },
+  {
+   "ad": "Doğu Hendeği",
+   "tur": "hendek",
+   "enlem_boylam": [
+    18.56,
+    25.3
+   ]
+  },
+  {
+   "ad": "Ada Hendeği",
+   "tur": "hendek",
+   "enlem_boylam": [
+    23.41,
+    -9.99
+   ]
+  },
+  {
+   "ad": "Doğu İç Deniz",
+   "tur": "havza",
+   "enlem_boylam": [
+    30.91,
+    -0.82
+   ]
+  },
+  {
+   "ad": "Batı İç Deniz",
+   "tur": "havza",
+   "enlem_boylam": [
+    26.38,
+    -24.03
+   ]
+  },
+  {
+   "ad": "Kanal Kuzey",
+   "tur": "havza",
+   "enlem_boylam": [
+    20.23,
+    -0.56
+   ]
+  }
+ ],
+ "hikaye_numaralari": {
+  "_not": "Olay metinlerinde '1', '2', ... kıta parçası numarasıdır (sahibin çizdiği parçalar), levha kimliği değil. Levha kimlikleri levhalar.json'da.",
+  "1": {
+   "ad": "kuzeybatı",
+   "bugunku_levha": "Kuzey Levhası (1)"
+  },
+  "2": {
+   "ad": "kuzeydoğu (kuzey)",
+   "bugunku_levha": "Kuzey Levhası (1); güneydoğu köşesi Kaçış Bloğu (12)"
+  },
+  "şerit": {
+   "ad": "İnce Şerit, 2'nin güney kuşağı",
+   "bugunku_levha": "Kuzey Levhası (1)"
+  },
+  "3": {
+   "ad": "doğu dil",
+   "bugunku_levha": "Doğu Dil Levhası (2)"
+  },
+  "4": {
+   "ad": "güneybatı",
+   "bugunku_levha": "Kuzey Levhası (1)"
+  },
+  "5": {
+   "ad": "güney orta (Sarı'nın doğusu)",
+   "bugunku_levha": "Orta Blok (3)"
+  },
+  "6": {
+   "ad": "iç denizdeki ada",
+   "bugunku_levha": "Ada Bloğu (5)"
+  },
+  "7": {
+   "ad": "Uzun Yarımada",
+   "bugunku_levha": "Uzun Yarımada Bloğu (4)"
+  },
+  "Doğu Havza": {
+   "ad": "doğu iç denizin tabanı",
+   "bugunku_levha": "Doğu Havza Levhası (6)"
   }
  }
 }

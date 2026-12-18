@@ -303,7 +303,7 @@ DONEMLER = [
             (14, "Sarı yayı", "4'ün doğu kenarında volkanlar (5'in önündeki okyanus kabuğu dalar)."),
             (10, "Ada yayı volkanları", "6'nın güney açığında volkan adaları; en büyüğü (güneydoğudaki ada) yaklaşık 4,3 km yükselen (1815 öncesi Tambora gibi) dev bir yığın volkandır, patlaması bölgesel felakete yol açabilir."),
             (8, "Sarı çarpışması", "5'in güney ucu 4'e çarpar; çarpışma kuzeye ilerler."),
-            (9, "Güney omzu kalkar", "Güneydoğu Kanalı açılırken 3'ün güney yarımadasının batı kenarı yükselir: kanala bakan dik basamak, kuzeydoğuya eğik yayla (Kızıldeniz kıyısındaki Asir ve Yemen dağları benzeri)."),
+            (9, "Güney omzu kalkar", "Güneydoğu Kanalı açılırken 3'ün (Doğu Dil Levhası) güney yarımadasının batı kıyısı yükselir (Kanal Omzu, yaklaşık 13 ile 23°K, 1 ile 5°D): kanala bakan dik basamak, kuzeydoğuya eğik yayla (Kızıldeniz kıyısındaki Asir ve Yemen dağları benzeri). Karşı kıyıda 5'in (Orta Blok) doğu kıyısında daha alçak bir omuz (17 ile 21°K, 5 ile 3,5°B)."),
             (8, "Kanalda okyanus kabuğu", "Güneydoğu kanalının kuzeyinde deniz tabanı yayılması."),
             (5, "Sarı Sıradağları hızla yükselir", "Genç, dik, hızla aşınan dağlar; Tayvan benzeri."),
             (4, "Mor Sıradağları bugünkü yüksekliğinde", "En yüksek doruk 6,4 km (atlas çözünürlüğünde 5,5 km), sırt çoğunlukla 4 ile 5 km; arkadaki yayla ortalama 1 km."),
@@ -552,7 +552,7 @@ SINIR_CIZELGESI = [
     ("Ada Hendeği", "dalma", "Doğu Havza / Ada Bloğu", 25, 0, "25 Ada Hendeği"),
     ("Eşik yay ardı havzası", "ayrılma", "Eşik Bloğu / 2", 25, 18, "25 Eşik Bloğu kopar"),
     ("Eşik dalması", "dalma (yavaş)", "Eşik Bloğu / Kuzey (2)", 15, 0, "15 Eşik dalması; 12 Kaynak eşiği"),
-    ("Güneydoğu Kanalı", "ayrılma", "Doğu Dil / Orta Blok", 22, 0, "22 5 kopar; 8 kanalda okyanus kabuğu"),
+    ("Güneydoğu Kanalı", "ayrılma", "Doğu Dil / Orta Blok (kuzey kesimi), Doğu Dil / Uzun Yarımada (güney kesimi)", 22, 0, "22 5 kopar; 8 kanalda okyanus kabuğu; 9 Güney omzu kalkar"),
     ("Kanal Fayı", "yanal", "Orta Blok / Uzun Yarımada", 20, 0, "20 Kanal Fayı ve 7"),
     ("Ada yay ardı ayrılması", "ayrılma", "Kuzey / Ada Bloğu", 18, 0, "18 6, 4'ten kopar"),
     ("Sarı dalması ve çarpışması", "dalma → kıta çarpışması", "Orta Blok / Kuzey (4)", 14, 0, "14 Sarı yayı; 8 Sarı çarpışması"),
@@ -567,7 +567,7 @@ BUGUN_LEVHALAR = [
     dict(kimlik=4, ad="Uzun Yarımada Bloğu", hiz=(315, 4.6), donme=0.0, kabuk="kıta", renk=(240, 230, 120)),
     dict(kimlik=5, ad="Ada Bloğu", hiz=(180, 0.7), donme=0.0, kabuk="kıta", renk=(240, 150, 70)),
     dict(kimlik=6, ad="Doğu Havza Levhası", hiz=(270, 0.5), donme=0.0, kabuk="okyanus (Yeni Mor kalıntısı)", renk=(90, 160, 210)),
-    dict(kimlik=7, ad="Doğu Okyanusu Levhası", hiz=(270, 6.5), donme=0.0, kabuk="okyanus", tohum=(25.0, 62.0), renk=(70, 90, 190)),
+    dict(kimlik=7, ad="Doğu Okyanusu Levhası", hiz=(261, 6.5), donme=0.0, kabuk="okyanus", tohum=(20.0, 40.0), renk=(70, 90, 190)),
     dict(kimlik=8, ad="Batı Okyanusu Levhası", hiz=(270, 2.4), donme=0.0, kabuk="okyanus (batık Batı Platosu)", tohum=(25.0, -85.0), renk=(60, 120, 150)),
     dict(kimlik=9, ad="Kutup Levhası", hiz=(0, 0.6), donme=0.0, kabuk="okyanus", tohum=(76.0, 0.0), renk=(120, 120, 190)),
     dict(kimlik=10, ad="Güney Okyanusu Levhası", hiz=(180, 1.5), donme=0.0, kabuk="okyanus (batık Güney Kıtası)", tohum=(-45.0, 0.0), renk=(90, 140, 120)),
@@ -581,6 +581,8 @@ OKYANUS_GEOMETRI = dict(
     bati_hendek_km=5600,          # Batı Kıtası'nın (4440 km) ötesi
     kutup_sirt_km=500,            # 160 MYÖ'de kıyıya varan sırt, sonra 0,3 cm/yıl yarı hız
     guney_sirt_km=2400,           # sırt 4'ün kıyısından 2400 km; Güney Kıtası 160 MYÖ'den beri yaklaşık 6900 km güneye gitti (asimetrik açılma, seçimim)
+    dogu_hendek_km=130,           # Doğu Hendeği kıyının en doğu karasından (zarf) açığa; gerçek dalma kenarlarında 80 ile 200 km
+    ada_hendek_km=130,            # Ada Bloğu'nun Doğu Havza yönündeki deniz payı
     dogu_sirt_km=3000,            # hendekten; Doğu Okyanusu tabanı hendekte yaklaşık 80 My (Doğu Sırtı 90 MYÖ)
     uzak_kutup_enlem=63.0,        # uzak yarıkürede Kutup / Büyük Okyanus sınırı (Kutup Hendeği)
     uzak_guney_enlem=-36.0,       # uzak yarıkürede Güney / Büyük Okyanus sırtı

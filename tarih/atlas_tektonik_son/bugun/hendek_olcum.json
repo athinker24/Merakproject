@@ -1,0 +1,58 @@
+{
+ "Doğu Hendeği (Doğu Dil)": {
+  "hepsi": {
+   "p10": 143,
+   "p50": 225,
+   "p90": 1760,
+   "hucre": 654
+  },
+  "kiyi_karsisi": {
+   "p10": 133,
+   "p50": 186,
+   "p90": 244,
+   "hucre": 386
+  }
+ },
+ "Doğu Hendeği kuzey kolu (Kuzey)": {
+  "hepsi": {
+   "p10": 144,
+   "p50": 194,
+   "p90": 342,
+   "hucre": 665
+  },
+  "kiyi_karsisi": {
+   "p10": 136,
+   "p50": 177,
+   "p90": 277,
+   "hucre": 437
+  }
+ },
+ "Doğu Hendeği (Kaçış)": {
+  "hepsi": {
+   "p10": 127,
+   "p50": 155,
+   "p90": 208,
+   "hucre": 127
+  },
+  "kiyi_karsisi": {
+   "p10": 127,
+   "p50": 139,
+   "p90": 161,
+   "hucre": 88
+  }
+ },
+ "Ada Hendeği (Ada)": {
+  "hepsi": {
+   "p10": 9,
+   "p50": 125,
+   "p90": 132,
+   "hucre": 232
+  },
+  "kiyi_karsisi": {
+   "p10": 9,
+   "p50": 125,
+   "p90": 132,
+   "hucre": 232
+  }
+ }
+}
