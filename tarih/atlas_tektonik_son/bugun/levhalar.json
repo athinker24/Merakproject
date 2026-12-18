@@ -30,8 +30,8 @@
     170,
     110
    ],
-   "alan_milyon_km2": 62.93,
-   "kara_payi": 0.389
+   "alan_milyon_km2": 62.8,
+   "kara_payi": 0.39
   },
   "Doğu Dil Levhası": {
    "kimlik": 2,
@@ -45,15 +45,15 @@
    "donme_derece_my_saat_tersi": 0.3,
    "tohum_enlem_boylam": [
     19.56,
-    11.38
+    11.12
    ],
    "tohum_16k_px": [
-    8425,
+    8416,
     3313
    ],
    "euler_rad_my": [
-    0.005394,
-    -0.001796,
+    0.005386,
+    -0.001821,
     0.001753
    ],
    "renk": [
@@ -61,8 +61,8 @@
     190,
     110
    ],
-   "alan_milyon_km2": 13.59,
-   "kara_payi": 0.513
+   "alan_milyon_km2": 13.38,
+   "kara_payi": 0.521
   },
   "Orta Blok": {
    "kimlik": 3,
@@ -216,7 +216,7 @@
     90,
     190
    ],
-   "alan_milyon_km2": 27.9,
+   "alan_milyon_km2": 27.93,
    "kara_payi": 0.0
   },
   "Batı Okyanusu Levhası": {
@@ -340,7 +340,7 @@
     110,
     170
    ],
-   "alan_milyon_km2": 196.47,
+   "alan_milyon_km2": 196.83,
    "kara_payi": 0.0
   },
   "Kaçış Bloğu": {
@@ -355,15 +355,15 @@
    "donme_derece_my_saat_tersi": 0.0,
    "tohum_enlem_boylam": [
     44.08,
-    40.74
+    40.3
    ],
    "tohum_16k_px": [
-    9461,
+    9445,
     2450
    ],
    "euler_rad_my": [
-    -0.000993,
-    -0.000855,
+    -0.000999,
+    -0.000847,
     0.001353
    ],
    "renk": [
@@ -371,8 +371,8 @@
     90,
     140
    ],
-   "alan_milyon_km2": 0.59,
-   "kara_payi": 0.656
+   "alan_milyon_km2": 0.55,
+   "kara_payi": 0.71
   },
   "Eşik Bloğu": {
    "kimlik": 13,

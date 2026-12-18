@@ -402,6 +402,37 @@ SINIR = {
     (10, 11): ("Büyük Güney Sırtı", "ayrılma"), (8, 9): ("Batı Kutup dönüşüm kuşağı", "yanal"), (8, 10): ("Batı Güney dönüşüm kuşağı", "yanal"),
     (7, 9): ("Doğu Kutup kavşağı", "yanal"), (7, 10): ("Doğu Güney dönüşüm kuşağı", "yanal"),
 }
+# sürümler arasında değişmeyen anahtar (atlas kuralları bununla arar; ad ve açıklama değişebilir)
+ANAHTAR = {
+    (1, 2): "mor_carpisma", (1, 3): "sari_carpisma", (2, 3): "gd_kanal", (2, 4): "gd_kanal_guney", (3, 4): "kanal_fayi",
+    (1, 5): "ada_yay_ardi", (5, 6): "ada_hendegi", (1, 6): "ic_deniz_kuzey_fayi", (2, 6): "havza_dogu_kenari", (3, 6): "orta_kuzey_kenari",
+    (2, 7): "dogu_hendegi", (1, 7): "dogu_hendegi_kuzey", (7, 12): "dogu_hendegi_kacis", (1, 12): "buyuk_kacis_fayi", (2, 12): "dogu_dugumu",
+    (1, 13): "esik_dalmasi", (5, 13): "esik_yay_ardi", (6, 13): "esik_dogu_kenari",
+    (1, 8): "bati_sirti", (1, 9): "kutup_sirti", (1, 10): "guney_sirti_kuzey", (2, 10): "guney_sirti_dogu_dil", (3, 10): "guney_sirti_orta",
+    (4, 10): "guney_sirti_uzun", (9, 12): "kutup_sirti_kacis", (7, 11): "dogu_sirti", (8, 11): "bati_hendegi", (9, 11): "kutup_hendegi",
+    (10, 11): "buyuk_guney_sirti", (8, 9): "bati_kutup_donusum", (8, 10): "bati_guney_donusum", (7, 9): "dogu_kutup_kavsagi", (7, 10): "dogu_guney_donusum",
+}
+# hikâyede gerçekten dalma olan yaklaşma kesimleri. "hepsi": bütün yaklaşma kesimleri; işlev: kesime göre karar; yoksa hiçbiri (Bird ölçümü bilgi içindir)
+def _uzak(k):  # uzak yarıküre: kesim kıtanın boylamlarına (60°B ile 70°D) değmiyor
+    a, b = k["boylam"]; return (b < -60 or a > 70) if a <= b else True
+DALMA = {(2, 7): "hepsi", (1, 7): "hepsi", (7, 12): "hepsi", (5, 6): "hepsi", (1, 13): "hepsi", (8, 11): "hepsi", (9, 11): "hepsi",
+         (1, 3): lambda k: k["enlem"][0] < 6,           # Sarı: "güneyde okyanus kabuğu dalıyor" (6°K'nin güneyi)
+         (10, 11): _uzak}                              # Büyük Güney Sırtı: yalnız uzak yarıkürede Güney Levhası dalar
+DALMA_ENLEM = {(1, 3): (-90, 6.0)}   # Sarı: yaklaşma kesimi kuzeyde çarpışma, yalnız 6°K'nin güneyi okyanus dalması
+
+
+def dalma_kirp(k, q):
+    e0, e1 = q["enlem"]; km = q["uzunluk_km"]
+    if k in DALMA_ENLEM:
+        lo_, hi_ = DALMA_ENLEM[k]; n0, n1 = max(e0, lo_), min(e1, hi_)
+        km = int(km * (n1 - n0) / max(e1 - e0, 1e-6)); e0, e1 = n0, n1
+        return dict(enlem=[e0, e1], boylam=q["boylam"], uzunluk_km=km, not="enlemle kırpıldı; uzunluk orantıyla yaklaşık")
+    return dict(enlem=[e0, e1], boylam=q["boylam"], uzunluk_km=km)
+
+
+# kesim adı (sınırın adından farklıysa): kesime göre
+KESIM_AD = {(2, 3): lambda k: "Güneydoğu Kanalı" if k["enlem"][0] > 10 else "Orta Doğu Dil güney açığı (Güney Sırtı'na uzanan deniz kesimi)",
+            (10, 11): lambda k: "Büyük Güney Hendeği (uzak yarıküre)" if _uzak(k) and k["tur"] == "yaklasma" else "Büyük Güney Sırtı"}
 # üst levha (yaklaşan kesimlerde hangisi üstte kalır). Sıra tablosu hikâyeden; açık istisnalar UST_OZEL'de.
 UST_SIRA = {1: 10, 12: 8, 5: 7, 2: 6, 3: 5, 4: 4, 13: 4, 6: 3, 7: 2, 8: 2, 9: 2, 10: 2, 11: 1}
 UST_OZEL = {(10, 11): 11,      # uzak yarıkürede Güney Okyanusu Levhası, Büyük Okyanus'un altına dalar (olaylar.py)
@@ -507,7 +538,13 @@ def main():
                   hesap_payi={kes: {x: v[kes][x] for x in ("yanal", "yaklasma", "ayrilma", "uzunluk_km")} for kes in ("kara", "deniz", "hepsi") if kes in v})
         ad_, tur_ = SINIR.get((a, b), (None, None))
         ust = UST_OZEL.get((a, b), a if UST_SIRA[a] >= UST_SIRA[b] else b)
-        k_.update(ad=ad_, ust=adk[ust], alt=adk[b if ust == a else a], ust_kimlik=int(ust), kesimler=v.get("kesimler", []))
+        kesl = v.get("kesimler", []); dk_ = DALMA.get((a, b))
+        for kk_ in kesl:
+            kk_["dalma"] = bool(kk_["tur"] == "yaklasma" and dk_ is not None and (dk_ == "hepsi" or dk_(kk_)))
+            kk_["ad"] = KESIM_AD[(a, b)](kk_) if (a, b) in KESIM_AD else ad_
+        k_ = dict(anahtar=ANAHTAR.get((a, b), f"levha_{a}_{b}"), **k_)
+        k_.update(ad=ad_, ust=adk[ust], alt=adk[b if ust == a else a], ust_kimlik=int(ust), kesimler=kesl,
+                  dalma_kesimleri=[dalma_kirp((a, b), q) for q in kesl if q["dalma"]])
         if n:
             kes = n[1] if n[1] in v else "hepsi"
             k_.update(amaclanan=[TUR_AD[t] for t in n[0]], tur=tur_, olculen_kesim=kes, aciklama=n[2].split(": ", 1)[-1], uyum=round(sum(v[kes][t] for t in n[0]), 2))

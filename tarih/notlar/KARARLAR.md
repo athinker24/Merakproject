@@ -129,3 +129,6 @@ Parça 1: 2, parça 2: 4, doğu dil: 2, güneybatı: 3 alt blok (toplam 11); di�
   Doğu Okyanusu tohumu levhanın içine (20°K 40°D, 261°, 6,5 cm/yıl, Euler aynı); sinirlar.json'a ad, aciklama, tur, ust, alt, kesimler;
   tarih.json'a yer_adlari (HIKAYE.md yerine) ve hikaye_numaralari; bloklar.json'a birlesme_aciklama ve kopma_myo; taban yaşında sert kural
   sınırları kaldırıldı (kıta levhalarının okyanusu en genç komşu sırta göre, Kutup sıçraması yok, iç deniz kapalılık sınamasıyla). Uyum 0,914.
+- 18 Aralık, atlas üçüncü tur: sınırlara sabit `anahtar`, kesim başına `ad` ve `dalma`, `dalma_kesimleri` (yay yalnız buraya). Dalma: dalma
+  sınırları, Sarı'nın 6°K güneyi, Büyük Güney Sırtı'nın uzak yarıküresi. Doğu Hendeği 90 km (atlasın 100 km eşiğinin içinde); Ada payı 130 km
+  kaldı (90 km'de Ada Hendeği uyumu 0,50'ye düşüyor, seçimim). Uyum 0,913.

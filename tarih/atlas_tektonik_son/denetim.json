@@ -81,44 +81,44 @@
  "hendek_kiyi_uzakligi_km": {
   "Doğu Hendeği (Doğu Dil)": {
    "hepsi": {
-    "p10": 143,
-    "p50": 225,
-    "p90": 1760,
-    "hucre": 654
+    "p10": 105,
+    "p50": 205,
+    "p90": 1752,
+    "hucre": 660
    },
    "kiyi_karsisi": {
-    "p10": 133,
-    "p50": 186,
-    "p90": 244,
-    "hucre": 386
+    "p10": 95,
+    "p50": 157,
+    "p90": 223,
+    "hucre": 392
    }
   },
   "Doğu Hendeği kuzey kolu (Kuzey)": {
    "hepsi": {
-    "p10": 144,
-    "p50": 194,
-    "p90": 342,
-    "hucre": 665
+    "p10": 104,
+    "p50": 168,
+    "p90": 329,
+    "hucre": 669
    },
    "kiyi_karsisi": {
-    "p10": 136,
-    "p50": 177,
-    "p90": 277,
-    "hucre": 437
+    "p10": 99,
+    "p50": 144,
+    "p90": 273,
+    "hucre": 440
    }
   },
   "Doğu Hendeği (Kaçış)": {
    "hepsi": {
-    "p10": 127,
-    "p50": 155,
-    "p90": 208,
-    "hucre": 127
+    "p10": 85,
+    "p50": 117,
+    "p90": 172,
+    "hucre": 124
    },
    "kiyi_karsisi": {
-    "p10": 127,
-    "p50": 139,
-    "p90": 161,
-    "hucre": 88
+    "p10": 84,
+    "p50": 101,
+    "p90": 124,
+    "hucre": 89
    }
   },
   "Ada Hendeği (Ada)": {
@@ -159,7 +159,7 @@
     "Güney Okyanusu Levhası",
     "Büyük Okyanus Levhası"
    ],
-   "uzunluk_km": 25592,
+   "uzunluk_km": 25629,
    "tur": "ayrılma",
    "uyum": 0.99
   },
@@ -168,7 +168,7 @@
     "Doğu Okyanusu Levhası",
     "Büyük Okyanus Levhası"
    ],
-   "uzunluk_km": 11804,
+   "uzunluk_km": 11756,
    "tur": "ayrılma",
    "uyum": 1.0
   },
@@ -195,16 +195,16 @@
     "Doğu Dil Levhası",
     "Doğu Okyanusu Levhası"
    ],
-   "uzunluk_km": 5856,
+   "uzunluk_km": 5883,
    "tur": "dalma",
-   "uyum": 0.77
+   "uyum": 0.76
   },
   {
    "levhalar": [
     "Kuzey Levhası",
     "Kutup Levhası"
    ],
-   "uzunluk_km": 4934,
+   "uzunluk_km": 4904,
    "tur": "ayrılma",
    "uyum": 0.95
   },
@@ -213,7 +213,7 @@
     "Kutup Levhası",
     "Büyük Okyanus Levhası"
    ],
-   "uzunluk_km": 4742,
+   "uzunluk_km": 4773,
    "tur": "dalma",
    "uyum": 0.95
   },
@@ -258,7 +258,7 @@
     "Kuzey Levhası",
     "Doğu Okyanusu Levhası"
    ],
-   "uzunluk_km": 4177,
+   "uzunluk_km": 4195,
    "tur": "dalma",
    "uyum": 1.0
   },
@@ -267,7 +267,7 @@
     "Doğu Okyanusu Levhası",
     "Kutup Levhası"
    ],
-   "uzunluk_km": 3653,
+   "uzunluk_km": 3651,
    "tur": "yanal",
    "uyum": 1.0
   },
@@ -321,7 +321,7 @@
     "Doğu Okyanusu Levhası",
     "Güney Okyanusu Levhası"
    ],
-   "uzunluk_km": 2621,
+   "uzunluk_km": 2628,
    "tur": "yanal",
    "uyum": 0.97
   },
@@ -330,7 +330,7 @@
     "Kuzey Levhası",
     "Kaçış Bloğu"
    ],
-   "uzunluk_km": 2224,
+   "uzunluk_km": 2166,
    "tur": "yanal",
    "uyum": 0.93
   },
@@ -373,20 +373,20 @@
   {
    "levhalar": [
     "Doğu Dil Levhası",
-    "Güney Okyanusu Levhası"
-   ],
-   "uzunluk_km": 1535,
-   "tur": "ayrılma",
-   "uyum": 0.8
-  },
-  {
-   "levhalar": [
-    "Doğu Dil Levhası",
     "Orta Blok"
    ],
    "uzunluk_km": 1506,
    "tur": "ayrılma",
    "uyum": 0.86
+  },
+  {
+   "levhalar": [
+    "Doğu Dil Levhası",
+    "Güney Okyanusu Levhası"
+   ],
+   "uzunluk_km": 1491,
+   "tur": "ayrılma",
+   "uyum": 0.8
   },
   {
    "levhalar": [
@@ -402,7 +402,7 @@
     "Doğu Okyanusu Levhası",
     "Kaçış Bloğu"
    ],
-   "uzunluk_km": 1060,
+   "uzunluk_km": 1032,
    "tur": "dalma",
    "uyum": 1.0
   },
@@ -418,7 +418,7 @@
  ],
  "uyum_0_6_alti": [],
  "niyetsiz_sinir": [],
- "uyum_uzunluk_agirlikli": 0.914,
+ "uyum_uzunluk_agirlikli": 0.913,
  "gecmis_yas_sayisi": 91,
  "gecmis_oge": {
   "blok": 3489,

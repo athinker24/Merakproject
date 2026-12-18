@@ -71,26 +71,37 @@ Doğum yaşı o bloğun geri kurguda ilk göründüğü yaştır. 400 MYÖ'den e
 5. Okyanus tabanı yaşı katmanı isteğe bağlı (derinlik ya da renk için).
 
 ## Bird (2003) sınıflandırması (20° eşik, hızlardan)
-Uzunluğa göre ağırlıklı uyum 0,914 (29 sınırın hepsinin amaçlanan türü var). 0,7'nin altında kalanlar:
+Uzunluğa göre ağırlıklı uyum 0,913 (29 sınırın hepsinin amaçlanan türü var). 0,7'nin altında kalanlar:
 | Sınır | Amaçlanan | Uyum | Yorum |
 |---|---|---|---|
 | Kuzey / Doğu Havza (İç deniz kuzey fayı) | yanal | 0,61 | kıyıyı izleyen kesimler hareket yönüne dik kalıyor, dalma sayılıyor |
 | Doğu Havza / Eşik (Eşik doğu kenarı) | yanal, ayrılma | 0,64 | iki levhanın hızı çok yakın (0,5 ve 0,3 cm/yıl) |
 | Batı / Güney Okyanusu | yanal, ayrılma | 0,69 | üçlü kavşaklar arası, seçimim |
-Tam tablo `denetim.json` → `sinir_uyum`.
+Tam tablo `denetim.json` → `sinir_uyum`. Atlasın ölçtüğü uyumla en çok ayrılan sınırlarda (Eşik doğu kenarı, Güneydoğu Kanalı güney kolu, Mor, Sarı, Güney Sırtı
+Doğu Dil kesimi) farkın nedenini bilmiyorum; paket 4096 × 2048 tuvalde ölçer, hız 0,5 km/My altındaki kesimleri ve 20°'den dar açılı kesimleri yanal sayar,
+"kara" kesimi kıyıdan yaklaşık 20 km içidir. Atlas farklı bir ızgara, hız eşiği ya da kesim tanımı kullanıyorsa fark oradan gelir.
 
 ## Üst levha, kesimler ve hendekler
 - Her sınırda `ust` ve `alt`: yaklaşan kesimlerde hangi levhanın üstte kaldığı. Sıra hikâyeden: Kuzey > Kaçış > Ada > Doğu Dil > Orta > Uzun, Eşik >
   Doğu Havza > Doğu Okyanusu, Batı, Kutup, Güney > Büyük. İstisnalar: Güney / Büyük'te Büyük üstte (uzak yarıkürede Güney dalar), Doğu / Kutup'ta
   Kutup üstte (seçimim), Doğu Havza / Eşik'te Eşik üstte, Orta / Uzun'da Orta üstte (seçimim).
-- `tur` yalnız ana türdür. Karışık sınırların dalma kesimleri `kesimler`de yerleriyle: örneğin Güney / Büyük (`tur` ayrılma) sınırının dalma kesimi
-  uzak yarıkürede, yaklaşık 36 ile 16°G, 180 ile 83°B arasında (9045 km); yay kuşağı gerekiyorsa buraya çizilmeli.
-- Doğu Hendeği tuvalde kıyının en doğu karasının 130 km açığında (`okyanus_geometri.dogu_hendek_km`). Üst levha karasından sınıra uzaklık,
-  aynı satırda karası olan kesimlerde: Doğu Dil %10 133, ortanca 186, %90 244 km; Kuzey 136, 177, 277 km; Kaçış 127, 139, 161 km.
+- Her sınırda sürümler arasında değişmeyen `anahtar` (ör. `mor_carpisma`, `sari_carpisma`, `gd_kanal`, `dogu_hendegi`); kurallar bununla aramalı,
+  `ad` ve `aciklama` değişebilir. Anahtar levha çiftine bağlıdır.
+- `tur` yalnız ana türdür. `kesimler` hızlardan ölçülen Bird sınıfıdır, bilgi içindir; her kesimde `ad` (kesim başına) ve `dalma` (hikâyede gerçekten
+  dalma mı) var. Yay kuşağı yalnız `dalma_kesimleri` listesine çizilmeli. Bu listeler: bütün dalma sınırları (Doğu Hendeği ve kolları, Ada, Eşik, Batı,
+  Kutup Hendekleri); Sarı çarpışmasının 6°K'nin güneyi (okyanus kabuğu dalıyor; 9,8°G ile 6°K, yaklaşık 1390 km); Büyük Güney Sırtı'nın yalnız uzak
+  yarıküre kesimleri (36 ile 16°G, 180 ile 83°B, 9045 km; 36°G, 160 ile 180°D, 1482 km). Kanal Fayı, Orta Blok kuzey kenarı, Havza doğu kenarı,
+  Batı Güney dönüşüm kuşağı, Ada yay ardı ve Güneydoğu Kanalı güney kolundaki ölçülmüş yaklaşma kesimleri dalma değildir (Havza doğu kenarında
+  sıkışma var ama hikâyede yay yok).
+- Doğu Dil / Orta Blok sınırının güneydeki deniz kesimi (10 ile 2°G) kesim adıyla ayrıdır: "Orta Doğu Dil güney açığı"; "Güneydoğu Kanalı" yalnız kuzey kesim.
+- Doğu Hendeği tuvalde kıyının en doğu karasının 90 km açığında (`okyanus_geometri.dogu_hendek_km`; atlasın ön yay eşiği 100 km). Üst levha
+  karasından sınıra uzaklık, aynı satırda karası olan kesimlerde: Doğu Dil %10 95, ortanca 157, %90 223 km; Kuzey 99, 144, 273 km; Kaçış 84, 101, 124 km.
+  Koylarda uzaklık zarf yüzünden 100 km'yi aşar; hendek koyların ağzından geçer, koya girmez.
   Doğu Dil'in güney ucundan sonra hendek dümdüz güneye iner; o kuyrukta uzaklık kıyıdan büyür (karşısında kara yok).
-- Ada Hendeği: Ada Bloğu'nun Doğu Havza yönündeki deniz payı en çok 130 km; ortanca 125 km.
+- Ada Hendeği: Ada Bloğu'nun Doğu Havza yönündeki deniz payı en çok 130 km; ortanca 125 km. Seçimim: 90 km'de Doğu Havza iç denizi yutuyor ve uyum düşüyor
+  (Ada Hendeği 0,82 → 0,50, Ada yay ardı 0,73 → 0,54, İç deniz kuzey fayı 0,61 → 0,56). Atlasın 100 km kuralı burada yaklaşık 600 hücre taşır; bu bilinçli.
 - Güneydoğu Kanalı: iki omuz arasındaki deniz Doğu Havza değil, kanal. Kuzey kesimi Doğu Dil / Orta Blok (yaklaşık 19 ile 24°K), güney kesimi Doğu Dil /
-  Uzun Yarımada (yaklaşık 2°G ile 19°K). Doğu Dil / Orta Blok sınırının ikinci, kısa kesimi (10 ile 2°G) kıtanın güneyinde denizdedir ve Güney Sırtı'na uzanır; kanal değildir. Omuz Doğu Dil Levhası'nın güney yarımadasının batı kıyısında, yaklaşık 13 ile 23°K, 1 ile 5°D (olay 9 MYÖ).
+  Uzun Yarımada (yaklaşık 2°G ile 19°K). Doğu Dil / Orta Blok sınırının ikinci, kısa kesimi (10 ile 2°G) kıtanın güneyinde denizdedir ve Güney Sırtı'na uzanır; kanal değildir (kesim adı ayrı). Omuz Doğu Dil Levhası'nın güney yarımadasının batı kıyısında, yaklaşık 13 ile 23°K, 1 ile 5°D (olay 9 MYÖ).
 - Doğu Okyanusu Levhası'nın tohumu levhanın içine alındı (20°K 40°D); hız o noktada 261°, 6,5 cm/yıl. Euler vektörü önceki paketle aynı.
 
 ## Bu sürümde düzeltilen çelişkiler
@@ -110,7 +121,7 @@ Tam tablo `denetim.json` → `sinir_uyum`.
 10. **Kaçış Bloğu** levhalarda yoktu: 26 MYÖ'den beri Büyük Kaçış Fayı (sol yanal, yaklaşık 300 km) ile doğuya kaçıyor.
 11. **6'nın kabuğu, Yarımada parçası, Doğu Okyanusu, kuzey kenarın tarihi:** kökenleri yoktu; olaylar eklendi (370, 40, 90, 215, 160).
 12. **Atlasın yer tutucu Büyük Okyanus'u** hikâyeye alındı.
-13. **Atlas kurulumunda bulunanlar (18 Aralık, ikinci tur):** Doğu Hendeği tuvalde kıyıdan çok açıktaydı (ortanca 579 km), artık 186 km;
+13. **Atlas kurulumunda bulunanlar (18 Aralık, ikinci tur):** Doğu Hendeği tuvalde kıyıdan çok açıktaydı (ortanca 579 km), artık 157 km;
     Doğu Okyanusu tohumu Büyük Okyanus'a düşüyordu; üst levha verilmiyordu; sınır adı ile açıklaması aynı alandaydı; Güneydoğu Kanalı'nın kuzeyi Doğu Havza'ya
     verilmişti; okyanus tabanı yaşında Kutup Sırtı yakınında basamaklar ve Batı Platosu'nun güneyinde kare yama vardı (kural sınırları sert geçişliydi);
     HIKAYE.md'nin yerine `yer_adlari` geldi (eski HIKAYE.md'nin enlemleri yaklaşık 5° güneye kaymıştı, kullanılmamalı).
@@ -128,7 +139,7 @@ Tam tablo `denetim.json` → `sinir_uyum`.
 - 400 MYÖ'den eski bütün konumlar şematik (göreli konum tabloları `olaylar.py`'de, `bloklar.json` → `goreli_konum`).
 - Eşik Bloğu çokgeni `notlar/MIKRO_LEVHA_ONERISI.md`'deki kutudan; Eşik'in kara payı 0 (ince kıta, çoğu sığ deniz; haritadaki adaları 8k'da Kuzey'e yazıldı).
 - Okyanus tabanı yaşı sırttan uzaklık / yarı hız; en yaşlı 230 My'de kesilir.
-- Okyanus levhalarının hız tohumları kıta dışında (Doğu 25°K 62°D, Batı 25°K 85°B, Kutup 76°K 0°, Güney 45°G 0°, Büyük 0° 135°D).
+- Okyanus levhalarının hız tohumları kıta dışında (Doğu 20°K 40°D, Batı 25°K 85°B, Kutup 76°K 0°, Güney 45°G 0°, Büyük 0° 135°D).
 
 ## Bilinmeyenler
 - 400 MYÖ'den eski kıta konumları için hiçbir kanıt yok; şematik.
