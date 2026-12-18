@@ -1,0 +1,112 @@
+{
+ "_not": "alt_parcalar_8k.png: bölünen üst parçaların kimlikleri (1, 2, 4, 5) yerine alt blok kimlikleri yazılır; bölünmeyenler (3, 6, 7, 8, 9) aynen kalır.",
+ "alt_bloklar": [
+  {
+   "kimlik_8k": 11,
+   "ad": "Ak Kalkan çekirdeği",
+   "ust_parca": "1",
+   "birlesme_myo": 3400,
+   "dayanak": "3400 MYÖ: Ak Kalkan (46,8°K, −30,9°)",
+   "sinir_guveni": "secim: sınır enlem 41,5° civarı",
+   "piksel_8k": 160462
+  },
+  {
+   "kimlik_8k": 12,
+   "ad": "Ak güney eklentisi",
+   "ust_parca": "1",
+   "birlesme_myo": 1850,
+   "dayanak": "1850 MYÖ: Ak Kalkan güney eklentisi (yay kabuğu, küçük kıta parçaları; 1'in bugünkü orta kesimi)",
+   "sinir_guveni": "secim: sınır enlem 41,5° civarı",
+   "piksel_8k": 65913
+  },
+  {
+   "kimlik_8k": 23,
+   "ad": "Batı eklentileri (Mavi orojeni yay ve mikro kıta)",
+   "ust_parca": "2",
+   "birlesme_myo": 445,
+   "dayanak": "470 MYÖ okyanus yayı, 445 MYÖ mikro kıta, Mavi Dağlar dikişinin doğusu",
+   "sinir_guveni": "secim: Kaynak Sırası'nın batısı",
+   "piksel_8k": 34270
+  },
+  {
+   "kimlik_8k": 24,
+   "ad": "Kaçış Bloğu",
+   "ust_parca": "2",
+   "birlesme_myo": 26,
+   "dayanak": "26 MYÖ: GD köşe, doğuya 1,2 cm/yıl kayan blok (hareket modeli dosyada yok)",
+   "sinir_guveni": "secim: kutu",
+   "piksel_8k": 12983,
+   "hareket_modeli": "yok"
+  },
+  {
+   "kimlik_8k": 21,
+   "ad": "Kır Çekirdeği (Tuzak Çanağı)",
+   "ust_parca": "2",
+   "birlesme_myo": 2700,
+   "dayanak": "2700 MYÖ: Kır Çekirdeği, Tuzak Çanağı (42,5°K, 14,2°D); Kaynak dikişi (2000 MYÖ) batısında",
+   "sinir_guveni": "secim: metin çelişkili",
+   "piksel_8k": 83768
+  },
+  {
+   "kimlik_8k": 22,
+   "ad": "Boz Kalkan",
+   "ust_parca": "2",
+   "birlesme_myo": 3100,
+   "dayanak": "3100 MYÖ: Boz Kalkan (57,9°K, 20,0°D)",
+   "sinir_guveni": "secim: kalan kuzey ve doğu",
+   "piksel_8k": 163101
+  },
+  {
+   "kimlik_8k": 41,
+   "ad": "Kızıl Kalkan çekirdeği",
+   "ust_parca": "3",
+   "birlesme_myo": 2900,
+   "dayanak": "2900 MYÖ: Kızıl Kalkan; çokgen = 'Kızıl Basamaklar' platosu (dosyada çizgisi var)",
+   "sinir_guveni": "cizgi dosyada",
+   "piksel_8k": 57416
+  },
+  {
+   "kimlik_8k": 42,
+   "ad": "Kızıl kenar orojeni",
+   "ust_parca": "3",
+   "birlesme_myo": 1800,
+   "dayanak": "1800 MYÖ: Kızıl kalkanı saran kenar orojeni",
+   "sinir_guveni": "secim: çekirdek dışı kalan",
+   "piksel_8k": 130046
+  },
+  {
+   "kimlik_8k": 51,
+   "ad": "Kuzey yay temeli",
+   "ust_parca": "4",
+   "birlesme_myo": 370,
+   "dayanak": "370 MYÖ: güney yayı eklenir (kuzey temel)",
+   "sinir_guveni": "secim: Köz Masifleri dikişinin kuzeyi",
+   "piksel_8k": 90571
+  },
+  {
+   "kimlik_8k": 53,
+   "ad": "Köz ofiyolit kuşağı",
+   "ust_parca": "4",
+   "birlesme_myo": 335,
+   "dayanak": "335 MYÖ: Köz ofiyolitleri 4'ün üstüne bindirilir; Köz Masifleri (dikiş, 310 MYÖ) çizgisi dosyada",
+   "sinir_guveni": "cizgi dosyada; kuşak genişliği secim",
+   "piksel_8k": 13275
+  },
+  {
+   "kimlik_8k": 52,
+   "ad": "Köz mikro kıtası",
+   "ust_parca": "4",
+   "birlesme_myo": 345,
+   "dayanak": "345 MYÖ: Köz mikro kıtası (güney kıyı temeli)",
+   "sinir_guveni": "secim: dikişin güneyi",
+   "piksel_8k": 99406
+  }
+ ],
+ "bolunmeyen": {
+  "3": "İnce Şerit (bölünmedi)",
+  "6": "Güney Orta (bölünmedi)",
+  "7": "İç deniz adası (bölünmedi)",
+  "8": "Uzun Yarımada Bloğu (bölünmedi)",
+  "9": "Köprü Kıstağı (bölünmedi)"
+ }
+}

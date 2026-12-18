@@ -29,3 +29,8 @@ Bu iki geri kurgu, 0, 50, 150 ve 300 MYÖ için çizilip doğrulandı: 3 kuzeye 
 - Levha sınırlarının zaman çizelgesi (hangi sınır ne zaman doğdu, türü) YOK; yalnız bugünkü 21 sınır (`sinirlar.json`) ve olay metinleri var.
 - Soy ağacı (hangi levha hangisinden koptu, hangi yaşta) tablo olarak YOK, olay metninde dağınık.
 Bunları üretmek için benim seçimlerim gerekir (kalkan çokgenleri, eski okyanus levhaları, sınır çizelgesi); onay verilirse ayrı tabloya dökeriz.
+
+## Alt bloklar (18 Aralık eki)
+Bileşik parçalar hikâyedeki bloklarına bölündü: `alt_parcalar_8k.png` (kimlik), `alt_parcalar.json` (ust_parca, birlesme_myo, dayanak, sinir_guveni), `alt_parca_gecmis.geojson` (yaş başına ana hat; alt blok yalnız birleşme yaşından gençse çizilir, eski konumu bilinmiyor), `alt_parcalar_onizleme.png`.
+Kimlikler: 11 Ak Kalkan çekirdeği, 12 Ak güney eklentisi (1); 21 Kır Çekirdeği, 22 Boz Kalkan, 23 Batı eklentileri, 24 Kaçış Bloğu (2); 41 Kızıl Kalkan, 42 Kızıl kenar (3 doğu dil); 51 Kuzey yay temeli, 52 Köz mikro kıtası, 53 Köz ofiyolit kuşağı (4 güneybatı). İnce Şerit, Güney Orta, Ada, Uzun Yarımada ve Köprü Kıstağı bölünmedi (hikâyede tek blok).
+Sınırların güveni: yalnız Köz Masifleri çizgisi ve Kızıl Basamaklar çokgeni dosyada çizgi olarak var; diğerleri hikâye metnindeki adlı konumlardan çıkarılmış seçimdir. Kır/Boz metinleri birbiriyle çelişir (Kır "batı", Boz "doğu yarı" denir, Kaynak Sırası çanağın batısındadır); okuma: Kaynak Sırası batısı = Batı eklentileri, çanak çevresi = Kır, kuzey ve doğu kalanı = Boz. Kaçış Bloğu için hareket modeli yok. Kalkan çekirdeklerinin birleşmeden önceki konumları bilinmiyor.
