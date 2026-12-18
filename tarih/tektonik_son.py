@@ -373,7 +373,7 @@ NIYET = {  # bugünkü sınırların amaçlanan türü: (izinli sınıflar, öl�
     (7, 12): ((Yk, Y_), "hepsi", "dalma: Doğu Hendeği; Doğu Okyanusu, Kaçış Bloğu'nun altına (kıyıya paralel kesimde yanal)"),
     (1, 12): ((Y_, A_), "kara", "yanal ve ayrılma: Büyük Kaçış Fayı (kuzey kenarı, sol yanal) ve batı kenarı gerilmesi"),
     (2, 12): ((Yk, Y_), "hepsi", "yaklaşma ve yanal: Kaçış'ın güney ucu, Mor kuşağının doğu düğümü"),
-    (1, 13): ((Yk, A_), "hepsi", "dalma (yavaş): Eşik Bloğu, Kuzey'in (2) altına; Dinar tipi kuşak; batı ucunda geri çekilme (ayrılma)"),
+    (1, 13): ((Yk, A_), "hepsi", "dalma (yavaş): Eşik Bloğu, Kuzey'in (2) altına; Dinar tipi kıyıya paralel bindirme sıraları, volkan yayı yok; batı ucunda geri çekilme (ayrılma)"),
     (5, 13): ((A_, Y_), "hepsi", "ayrılma ve yanal: Eşik ile Ada arası sığ yay ardı havzası"),
     (6, 13): ((Y_, A_), "hepsi", "yanal ve ayrılma: Eşik'in doğu kenarı"),
     (1, 8): ((A_, Y_), "hepsi", "ayrılma: Batı Sırtı ve dönüşüm fayları"), (1, 9): ((A_, Y_), "hepsi", "ayrılma: Kutup Sırtı ve dönüşüm fayları"), (1, 10): ((A_, Y_), "hepsi", "ayrılma: Güney Sırtı (4'ün güneyi) ve dönüşüm fayları"),
@@ -426,7 +426,7 @@ def dalma_kirp(k, q):
     if k in DALMA_ENLEM:
         lo_, hi_ = DALMA_ENLEM[k]; n0, n1 = max(e0, lo_), min(e1, hi_)
         km = int(km * (n1 - n0) / max(e1 - e0, 1e-6)); e0, e1 = n0, n1
-        return dict(enlem=[e0, e1], boylam=q["boylam"], uzunluk_km=km, not="enlemle kırpıldı; uzunluk orantıyla yaklaşık")
+        return {"enlem": [e0, e1], "boylam": q["boylam"], "uzunluk_km": km, "not": "enlemle kırpıldı; uzunluk orantıyla yaklaşık"}
     return dict(enlem=[e0, e1], boylam=q["boylam"], uzunluk_km=km)
 
 
@@ -470,6 +470,13 @@ def taban_yasi(L, d, ciz, kara):
     de = ndimage.distance_transform_edt(~eks) * 111.2 * 180 / L.shape[0]
     kn = ciz["kanal"] & deniz
     Y[kn] = np.clip(8 * de / 150, 0, 8)[kn]
+    # Doğu Okyanusu / Güney Okyanusu sınırı dönüşüm fayıdır (Doğu Güney dönüşüm kuşağı), sırt değil: Güney Levhası'nın yaşı sınırda
+    # Doğu Okyanusu'nun yaşından başlar ve güneye doğru Güney Sırtı yarı hızıyla (1,5 cm/yıl) artar; sınırda yaş sıçraması yok
+    ust7 = np.zeros(L.shape, bool); ust7[1:] = (L[:-1] == 7) & (L[1:] == 10)
+    for c in np.nonzero(ust7.any(0))[0]:
+        rb = int(np.argmax(ust7[:, c])); a7 = Y[rb - 1, c]
+        m = (np.arange(L.shape[0]) >= rb) & (L[:, c] == 10) & deniz[:, c]
+        Y[m, c] = np.minimum(np.maximum(Y[m, c], a7 + (lat[rb] - lat[m]) * 111.2 / 15.0), 230)
     # kıta sahanlığı ve yamacı: kıyıdan 120 km içi kıta kabuğu
     Y[deniz & (d < 120)] = 255
     return np.clip(Y, 0, 255).astype(np.uint8)

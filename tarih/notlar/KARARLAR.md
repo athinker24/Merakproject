@@ -132,3 +132,7 @@ Parça 1: 2, parça 2: 4, doğu dil: 2, güneybatı: 3 alt blok (toplam 11); di�
 - 18 Aralık, atlas üçüncü tur: sınırlara sabit `anahtar`, kesim başına `ad` ve `dalma`, `dalma_kesimleri` (yay yalnız buraya). Dalma: dalma
   sınırları, Sarı'nın 6°K güneyi, Büyük Güney Sırtı'nın uzak yarıküresi. Doğu Hendeği 90 km (atlasın 100 km eşiğinin içinde); Ada payı 130 km
   kaldı (90 km'de Ada Hendeği uyumu 0,50'ye düşüyor, seçimim). Uyum 0,913.
+- 18 Aralık, atlasın son listesi: ön yay kuralının kapatılması önerildi (paket değişmedi; kuyruklardaki deniz üst levhanın edilgen kenar
+  okyanusu). Eşik'te volkan yayı yok (olay 15 ve sınır açıklamasına yazıldı). Doğu / Güney Okyanusu sınırı dönüşüm fayı: Güney tarafının yaşı
+  artık sınırda Doğu'nun yaşından başlıyor (önce 0'dan başlıyordu, yanlıştı). Anahtar, alan adı, levha kimliği ve tuval boyutu donduruldu.
+  549e6c5'teki tektonik_son.py'de sözdizimi hatası vardı (`not=` anahtar sözcüğü); düzeltildi, paket bu sürümle yeniden üretildi.

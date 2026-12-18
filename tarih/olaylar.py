@@ -446,7 +446,7 @@ _EK = {
                        (30, "Eski sıra aşınır", "Çarpışma durur; sıra uzun aşınmayla bugünkü alçak ve geniş haline iner (plato yüksekliğinin en çok 250 ile 300 m üstü). 22 MYÖ'de 5 kopar, 20 MYÖ'de kanal fayı 5'in güney ucunu keser ve 7 olarak kuzeybatıya kayar; sıra 7 ile 5 arasındaki eski dikiş olarak kalır.")],
     "İç deniz evresi": [(25, "Eşik Bloğu kopar", "6 güneye çekilirken 2'nin güney kenarındaki ince kıta kabuğundan bir şerit ayrılır; arasında sığ yay ardı havzası açılır."),
                         (18, "Eşik Bloğu itilir", "Mor sıkışmasının batıya iletilen kısmı bloğu kuzeybatıya iter; blok saat yönünün tersine yavaşça döner (Adria benzeri), yılda 1 cm'den az."),
-                        (15, "Eşik dalması", "Eşik Bloğu'nun kuzey kenarı 2'nin kıyısı altına girer; kıyıya paralel 3 ile 5 dar sıra (Dinar benzeri), doğuda yüksek, batıya incelir."),
+                        (15, "Eşik dalması", "Eşik Bloğu'nun kuzey kenarı 2'nin kıyısı altına girer; kıyıya paralel 3 ile 5 dar sıra (Dinar benzeri), doğuda yüksek, batıya incelir. Dalma çok yavaş (yılda 0,3 cm) ve sığ: volkan yayı yok."),
                         (10, "Eşik ön oluğu", "Sıra ile blok arasında dar ön havza çöker, tortuyla dolup kıyı ovası olur (Po Ovası benzeri)."),
                         (8, "Eşik batı ucu söner", "Blok batıda dalmaz, kopar ve geri çekilir; sıra batıya alçalan dağınık tepelerle kıyıda biter (Apenin benzeri)."),
                         (15, "Güney kubbesi", "Ekvator kuşağındaki kara (4'ün ve 3'ün güneyi, 5, 7) geniş bir manto kabarmasının üstünde yaklaşık 500 m yükselir; kıyılar basamaklı kalır, içeri yayla olur (Afrika ve Brezilya yaylaları benzeri)."),

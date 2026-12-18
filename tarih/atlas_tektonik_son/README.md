@@ -104,6 +104,21 @@ Doğu Dil kesimi) farkın nedenini bilmiyorum; paket 4096 × 2048 tuvalde ölçe
   Uzun Yarımada (yaklaşık 2°G ile 19°K). Doğu Dil / Orta Blok sınırının ikinci, kısa kesimi (10 ile 2°G) kıtanın güneyinde denizdedir ve Güney Sırtı'na uzanır; kanal değildir (kesim adı ayrı). Omuz Doğu Dil Levhası'nın güney yarımadasının batı kıyısında, yaklaşık 13 ile 23°K, 1 ile 5°D (olay 9 MYÖ).
 - Doğu Okyanusu Levhası'nın tohumu levhanın içine alındı (20°K 40°D); hız o noktada 261°, 6,5 cm/yıl. Euler vektörü önceki paketle aynı.
 
+## Atlasın son listesine yanıt (kararlar)
+1. **Ön yay kuralı:** atlasın "dağlar karada kalsın" kuralı kapatılsın; paket değişmiyor. Gerekçe: hendekler pakette bilerek yerleştirildi
+   (Doğu 90 km, Ada 130 km). Kuralın taşıdığı Doğu Dil ve Kuzey hücreleri hendeğin karşısında kara olmayan kuyruklardaki edilgen kenar okyanusudur
+   (Doğu Dil'in güneyi, Kuzey'in kuzeydoğusu). Bunlar üst levhanın kendi okyanus kabuğudur, yay bölgesi değil; Güney Amerika Levhası'nın Atlas
+   Okyanusu payı gibi. Doğu Okyanusu'na verilirlerse kuzey kıyısının edilgen kenar oluşu (160 MYÖ) bozulur.
+2. **Uyum farkları:** olduğu gibi kabul. Paket tuvalin piksel merdiveninde ölçmeye devam ediyor.
+3. **Eşik'te volkan yayı yok.** Eşik dalması çok yavaş (göreli yaklaşık 0,3 cm/yıl) ve sığ; kıyıya paralel Dinar tipi bindirme sıraları var, yay yok.
+   `dalma_kesimleri`'nde durması dalmanın varlığını gösterir, yay istemez.
+4. **19°G'deki düz yaş sınırı** (17,5 ile 43°D): Doğu Okyanusu / Güney Okyanusu sınırı (`dogu_guney_donusum`) dönüşüm fayıdır, sırt değil. Önceki
+   pakette Güney tarafının yaşı sınırda 0'dan başlıyordu; bu yanlıştı (sırt ekseni dönüşüm fayı boyunca uzanamaz). Düzeltildi: Güney Levhası'nın yaşı
+   sınırda Doğu Okyanusu'nun yaşından başlar (20°D'de 73, 30°D'de 45, 40°D'de 17 My) ve güneye doğru 1,5 cm/yıl yarı hızla artar; sınırda yaş sıçraması yok.
+   17,4°D'nin batısında Güney Sırtı başlar (sırt ile dönüşüm fayının kesiştiği yer).
+5. **Kararlılık:** anahtar değerleri, alan adları (ad, ust, alt, tur, kesimler, dalma_kesimleri, yer_adlari, hikaye_numaralari), levha kimlikleri ve
+   tuval boyutu (4096 × 2048) bundan sonra değişmeyecek. Ad ve açıklama metinleri değişebilir.
+
 ## Bu sürümde düzeltilen çelişkiler
 1. **Alt blok bölmesindeki 5° kayma:** önceki pakette 1 ve 2'nin alt blokları HIKAYE.md'deki enlem boylamla konmuştu; o değerler başka bir
    kayıttan geliyordu ve yaklaşık 5° (115 çerçeve px) güneydeydi. Bloklar artık yer adlarının çerçeve pikselinden kuruluyor.
