@@ -1,0 +1,4129 @@
+{
+ "_not": "Tek kaynak olaylar.py. Zaman MYÖ. Koordinatlar atlas tuvali enlem boylam.",
+ "donemler": [
+  {
+   "ad": "Kalkanların doğuşu",
+   "aralik_myo": [
+    3400,
+    2500
+   ],
+   "ozet": "Kıtanın en eski kabuğu dört ayrı çekirdekte oluştu. Bugün 1'in kuzeyinde Ak Kalkan, 2'nin kuzeyinde ve kenarlarında Boz Kalkan, 2'nin ortasında (Tuzak Çanağı'nın altında) Kır Çekirdeği ve 3'ün ortasında Kızıl Kalkan bu dönemin kayalarını taşır. Bu çekirdekler o zaman birbirinden binlerce kilometre uzaktı. Hepsi kalın, soğuk ve yüzer bir kök geliştirdi; sonraki üç milyar yıl boyunca hemen hiç deforme olmamalarının nedeni bu köktür. Ak ve Boz bugün düz, alçak ve buzulların kazıdığı göllerle dolu ovalardır; Kır Çekirdeği Tuzak Çanağı'nın tabanı olarak bütün halinde yükseltildi, Kızıl Kalkan bazalt örtünün altındadır.",
+   "olaylar": [
+    {
+     "yas_myo": 3400,
+     "baslik": "Ak Kalkan çekirdeği",
+     "aciklama": "1'in kuzeyindeki granit ve gnays çekirdeği; kıtanın bilinen en yaşlı kayaları."
+    },
+    {
+     "yas_myo": 3100,
+     "baslik": "Boz Kalkan",
+     "aciklama": "2'nin kuzey yarısının çekirdeği; Kır Çekirdeği'ni kuzeyden, batıdan ve doğudan saran en geniş kalkan."
+    },
+    {
+     "yas_myo": 3000,
+     "baslik": "Yeşiltaş kuşakları",
+     "aciklama": "Kalkanların içinde volkanik ve tortul kuşaklar; altın ve demir yatakları."
+    },
+    {
+     "yas_myo": 2900,
+     "baslik": "Kızıl Kalkan",
+     "aciklama": "3'ün ortasındaki çekirdek; bugün bazalt örtünün altında."
+    },
+    {
+     "yas_myo": 2700,
+     "baslik": "Kır Çekirdeği",
+     "aciklama": "2'nin ortasında (bugün Tuzak Çanağı'nın altında) kalın ve sert bir çekirdek; sonraki çarpışmalarda kıvrılmadan bütün olarak itilir."
+    }
+   ]
+  },
+  {
+   "ad": "Kaynak orojenleri",
+   "aralik_myo": [
+    2100,
+    1700
+   ],
+   "ozet": "Kır Çekirdeği ile Boz Kalkan arasındaki dar Kaynak Okyanusu, Boz'un altına dalarak kapandı ve 2'nin bugünkü iç kısmı tek parça oldu. Ak Kalkan'ın güney kenarına da yaylar ve küçük kıta parçaları eklendi. Bu dönemin sıradağları çoktan aşındı; izleri yalnız Kır'ın batısında kuzey güney (Kaynak Sırası) ve kuzeyinde doğu batı (Uzak Sıra ve Çanak Sıraları) uzanan hafif sırtlar, göl dizileri ve nehirlerin aniden yön değiştirdiği yerlerde görülür.",
+   "olaylar": [
+    {
+     "yas_myo": 2100,
+     "baslik": "Kaynak dalması",
+     "aciklama": "Kaynak Okyanusu Boz Kalkan'ın güney kenarının altına kuzeye dalar."
+    },
+    {
+     "yas_myo": 2000,
+     "baslik": "Kaynak dikişi",
+     "aciklama": "Kır Çekirdeği Boz Kalkan'a kaynaşır; Kır'ı batıdan (Kaynak Sırası, kuzey güney) ve kuzeyden (Uzak Sıra boyunca, doğu batı) saran L biçimli eski dikiş."
+    },
+    {
+     "yas_myo": 1950,
+     "baslik": "Boz okyanus içi yayı",
+     "aciklama": "Boz Kalkan ile Kır Çekirdeği arasındaki okyanusta yay; bugün 2'nin ortasında gömülü."
+    },
+    {
+     "yas_myo": 1850,
+     "baslik": "Ak Kalkan güney eklentisi",
+     "aciklama": "Ak Kalkan'ın güneyine yay kabuğu eklenir; 1'in bugünkü orta kesimi."
+    },
+    {
+     "yas_myo": 1800,
+     "baslik": "Kızıl kenar orojeni",
+     "aciklama": "Kızıl Kalkan'ın çevresine kuşak eklenir."
+    },
+    {
+     "yas_myo": 1750,
+     "baslik": "Kaynak sıradağlarının çöküşü",
+     "aciklama": "Kalınlaşmış kabuk yayılarak incelir; geniş granit sokulumları."
+    }
+   ]
+  },
+  {
+   "ad": "İlk Birlik",
+   "aralik_myo": [
+    1300,
+    750
+   ],
+   "ozet": "Kuzey çekirdekleri (Ak, Boz ve Kır), Kızıl Kalkan'ı taşıyan Güney Kıtası ve küçük Batı Kıtası İlk Birlik adını verdiğim bir süper kıtada toplandı. Batı Kıtası 1'in batı kenarına çarptı ve bugünkü batı kıyısına paralel uzun bir çarpışma kuşağı yükseldi: Ulu Dağlar. Süper kıta 800 ile 750 milyon yıl önce parçalandığında 1 ile 2 arasında Ata Okyanusu açıldı. Ulu Dağlar bugün 1'in batısında yuvarlak sırtlı, 1300 metreyi pek aşmayan eski dağlardır.",
+   "olaylar": [
+    {
+     "yas_myo": 1300,
+     "baslik": "Batı Kıtası yaklaşır",
+     "aciklama": "Batı Kıtası'nın doğu kenarında, 1'e bakan okyanusun dalmasıyla bir volkan yayı doğar; bu yayın kabuğu bugün Ulu kuşağının temelidir."
+    },
+    {
+     "yas_myo": 1100,
+     "baslik": "Ulu Dağlar orojeni",
+     "aciklama": "Batı Kıtası 1'in batı kenarına çarpar; bugünkü batı kıyısına paralel kuşak (Ulu kuşağı)."
+    },
+    {
+     "yas_myo": 1080,
+     "baslik": "Ulu granitleri",
+     "aciklama": "Çarpışma sonrası granit sokulumları; bugün Ulu Dağlar'ın dorukları."
+    },
+    {
+     "yas_myo": 1000,
+     "baslik": "İlk Birlik tamamlanır",
+     "aciklama": "Kuzey çekirdekleri, Güney Kıtası ve Batı Kıtası tek kıtada."
+    },
+    {
+     "yas_myo": 900,
+     "baslik": "Uzun sakinlik",
+     "aciklama": "Süper kıtanın içinde aşınma; geniş düzlükler."
+    },
+    {
+     "yas_myo": 800,
+     "baslik": "Ata yarığı",
+     "aciklama": "1 ile 2 arasında yarılma; bugünkü mavi çizginin yerinde."
+    },
+    {
+     "yas_myo": 780,
+     "baslik": "Orta Okyanus açılır",
+     "aciklama": "Güney Kıtası kuzey çekirdeklerinden ayrılır; aralarında Orta Okyanus açılır (390'da dalmaya başlar, 320'de kapanır)."
+    },
+    {
+     "yas_myo": 750,
+     "baslik": "Ata Okyanusu",
+     "aciklama": "Yarık okyanusa dönüşür (okyanus kabuğu 790'dan beri); 1 ile 2 ayrı kıtalar olarak uzaklaşır."
+    }
+   ]
+  },
+  {
+   "ad": "Buz ve Ata Okyanusu",
+   "aralik_myo": [
+    750,
+    520
+   ],
+   "ozet": "Ata Okyanusu genişlerken iki büyük buzullaşma oldu ve buzullar tropik enlemlere kadar indi. 1 ve 2'nin edilgen kenarlarında kalın kıyı çökelleri birikti. Bu çökeller sonraki çarpışmada Mavi Dağlar'ın kıvrımlı kayalarını oluşturacaktı.",
+   "olaylar": [
+    {
+     "yas_myo": 720,
+     "baslik": "Ata yarık bazaltları",
+     "aciklama": "Yarık kenarlarında bazalt akıntıları."
+    },
+    {
+     "yas_myo": 700,
+     "baslik": "Birinci büyük buzullaşma",
+     "aciklama": "Buzul çökelleri 1'in ve 2'nin kenarlarında."
+    },
+    {
+     "yas_myo": 640,
+     "baslik": "İkinci büyük buzullaşma",
+     "aciklama": "Daha kısa; sonrasında ılık ve sığ denizler."
+    },
+    {
+     "yas_myo": 600,
+     "baslik": "Edilgen kenar çökelleri",
+     "aciklama": "Ata Okyanusu kıyılarında kireçtaşı ve kumtaşı yığılır."
+    },
+    {
+     "yas_myo": 580,
+     "baslik": "Canlılığın çeşitlenmesi",
+     "aciklama": "Sığ denizlerde ilk karmaşık canlılar."
+    },
+    {
+     "yas_myo": 540,
+     "baslik": "Ata Okyanusu en geniş",
+     "aciklama": "Yaklaşık 3000 km; okyanus sırtı 1 ile 2'nin ortasında."
+    }
+   ]
+  },
+  {
+   "ad": "Mavi orojeni",
+   "aralik_myo": [
+    520,
+    400
+   ],
+   "ozet": "Ata Okyanusu 2'nin batı kenarının altına dalarak kapanmaya başladı. Önce okyanus içi yaylar, sonra küçük kıta parçaları 2'ye eklendi. 430 milyon yıl önce 1 ile 2 çarpıştı ve mavi çizgi boyunca Kaledonya benzeri bir sıradağ yükseldi. Bu dikiş bugün de kabuğun en zayıf yerlerinden biri: kuzey kıyıdaki dar ve uzun girinti, buzulların bu eski zayıflık hattını oyarak açtığı bir fiyorttur. Mavi Dağlar sonraki dönemlerde birkaç kez hafifçe yeniden yükseldi ve bugün 1500 ile 1800 metrelik yaylalar halinde duruyor.",
+   "olaylar": [
+    {
+     "yas_myo": 500,
+     "baslik": "Ata dalması başlar",
+     "aciklama": "Okyanus 2'nin batısının altına doğuya doğru dalar; yay volkanları."
+    },
+    {
+     "yas_myo": 490,
+     "baslik": "Ata ofiyoliti",
+     "aciklama": "Okyanus kabuğundan bir dilim 1'in kenarına itilir; bugün Mavi Dağlar'ın batı yamacında."
+    },
+    {
+     "yas_myo": 470,
+     "baslik": "Yay eklenmesi",
+     "aciklama": "Okyanus içi yay 2'ye yapışır."
+    },
+    {
+     "yas_myo": 445,
+     "baslik": "Mikro kıta eklenmesi",
+     "aciklama": "Küçük bir kıta parçası 2'nin batı kenarına çarpar."
+    },
+    {
+     "yas_myo": 430,
+     "baslik": "1 ile 2 çarpışır",
+     "aciklama": "Mavi çizgi boyunca Mavi Dağlar; 1 ve 2 Kuzey Kıtası olur."
+    },
+    {
+     "yas_myo": 420,
+     "baslik": "Mavi granitleri",
+     "aciklama": "Çarpışma sonrası granitler; Mavi Dağlar'ın en dayanıklı kayaları."
+    },
+    {
+     "yas_myo": 410,
+     "baslik": "Çöküş ve yanal faylar",
+     "aciklama": "Kalınlaşmış kuşak yanal faylarla parçalanır; dağ arası havzalar."
+    }
+   ]
+  },
+  {
+   "ad": "Köz orojeni ve Büyük Birlik",
+   "aralik_myo": [
+    400,
+    290
+   ],
+   "ozet": "Kuzey Kıtası'nın güneyindeki Orta Okyanus, güneyden gelen Güney Kıtası'nın önünde kapandı. Okyanus kapanırken araya sıkışan yaylar ve kıta parçaları 1'in güney kenarına eklendi; bugünkü 4'ün temeli bu parçalardan oluşur. 320 milyon yıl önce Güney Kıtası çarptı ve Köz orojeni yükseldi. Böylece Büyük Birlik süper kıtası oluştu. Çarpışma batıdan başladığı için doğuda kapanmayan kama biçimli bir okyanus kaldı: Mor Okyanusu. 4'ün içindeki granit masifleri ve yuvarlak tepeler bu dağların aşınmış kökleridir. Ön ülke havzalarında, o zaman ekvatorda olan bataklıklarda kalın kömür katmanları birikti. Büyük Birlik'i dünya okyanusu (Büyük Okyanus) çevreliyordu.",
+   "olaylar": [
+    {
+     "yas_myo": 400,
+     "baslik": "Güney kenar blokları",
+     "aciklama": "Güney Kıtası'nın kuzey kenarı ayrı bloklardan oluşur: kuzey yay temeli, Köz bloğu, Şerit, Orta Blok ve Uzun Yarımada'nın temelleri. Geri kurgu bu bloklarla bu yaştan başlar; daha eski konumları Güney Kıtası'yla birlikte şematiktir."
+    },
+    {
+     "yas_myo": 390,
+     "baslik": "Orta Okyanus dalması",
+     "aciklama": "Okyanus 1'in güney kenarının altına kuzeye dalar."
+    },
+    {
+     "yas_myo": 380,
+     "baslik": "Orta yay volkanları",
+     "aciklama": "1'in güney kenarında volkan yayı."
+    },
+    {
+     "yas_myo": 370,
+     "baslik": "Güney yayı eklenir",
+     "aciklama": "Bugünkü 4'ün kuzey kesiminin ve 6'nın (iç deniz adası) temeli."
+    },
+    {
+     "yas_myo": 345,
+     "baslik": "Köz mikro kıtası",
+     "aciklama": "4'ün güneyindeki kıta parçası; bugünkü güney kıyısının temeli."
+    },
+    {
+     "yas_myo": 335,
+     "baslik": "Köz ofiyolitleri",
+     "aciklama": "Orta Okyanus tabanından dilimler 4'e bindirilir."
+    },
+    {
+     "yas_myo": 320,
+     "baslik": "Güney Kıtası çarpışması",
+     "aciklama": "Köz orojeni; 4'ün tamamı kıvrılır."
+    },
+    {
+     "yas_myo": 305,
+     "baslik": "Kömür bataklıkları",
+     "aciklama": "Ekvator ormanları; ön ülke havzalarında kömür."
+    },
+    {
+     "yas_myo": 300,
+     "baslik": "Köz granitleri",
+     "aciklama": "Çarpışma sonrası granitler; bugünkü Köz Masifleri."
+    },
+    {
+     "yas_myo": 295,
+     "baslik": "Büyük Birlik",
+     "aciklama": "Süper kıta tamamlanır; doğuda Mor Okyanusu kaması açık."
+    }
+   ]
+  },
+  {
+   "ad": "Mor kaması ve İnce Şerit",
+   "aralik_myo": [
+    290,
+    200
+   ],
+   "ozet": "Büyük Birlik'in içi kurak ve sıcaktı; kızıl kumtaşları ve tuz gölleri yaygındı. Mor Okyanusu'nun güney kıyısında, Güney Kıtası'nın kenarından uzun ve ince bir kıta şeridi koptu. Arkasında Yeni Mor Okyanusu açılırken önündeki Eski Mor Okyanusu 2'nin altına daldı. İnce Şerit 210 milyon yıl önce 2'nin güney kenarına yapıştı. Bugünkü Şerit Yaylası'nın kabuğu çoğunlukla bu şerittir; yaylanın içindeki doğu batı uzanan sırtlar bu eski dikişlerin yeniden sıkışmasıdır. 252 milyon yıl önce 2'nin kuzeyinde büyük bir bazalt püskürmesi oldu; o dönemde canlıların büyük kısmı yok oldu. Kuzey Tuzakları'nın kalın kesimi bugün Boz Kalkan'ın üzerinde, Tuzak Çanağı'nın kuzeyinde basamaklı bir bazalt yaylasıdır; ince akıntıları çanağın tabanında, Kır Çekirdeği'nin üstünde genç çökellerin altında kalır (çanağın adı buradan).",
+   "olaylar": [
+    {
+     "yas_myo": 280,
+     "baslik": "Kurak iç kıta",
+     "aciklama": "Kızıl kumtaşı, kum tepeleri, tuz gölleri."
+    },
+    {
+     "yas_myo": 270,
+     "baslik": "İnce Şerit kopar",
+     "aciklama": "Güney Kıtası'nın kuzeyinden şerit ayrılır; Yeni Mor Okyanusu açılmaya başlar."
+    },
+    {
+     "yas_myo": 252,
+     "baslik": "Kuzey Tuzakları",
+     "aciklama": "Boz Kalkan'ın ve Kır Çekirdeği'nin üzerine yayılan taşkın bazaltları; büyük yok oluş."
+    },
+    {
+     "yas_myo": 240,
+     "baslik": "Eski Mor dalması",
+     "aciklama": "Eski Mor Okyanusu 2'nin güney kenarının altına dalar; yay volkanları."
+    },
+    {
+     "yas_myo": 230,
+     "baslik": "Yeni Mor sırtı hızlanır",
+     "aciklama": "Şerit kuzeye yılda 9 cm'ye varan hızla ilerler."
+    },
+    {
+     "yas_myo": 220,
+     "baslik": "Şerit önü yayı",
+     "aciklama": "Şerit'in önündeki okyanus içi yay, Şerit'le birlikte 2'ye eklenir."
+    },
+    {
+     "yas_myo": 215,
+     "baslik": "Kuzey kenar dalması",
+     "aciklama": "Büyük Okyanus'un tabanı Kuzey Kıtası'nın kuzey kenarının altına güneye dalar; kuzey kıyısında küçük bir volkan yayı (bugün aşınmış, buzulla kazınmış)."
+    },
+    {
+     "yas_myo": 210,
+     "baslik": "Şerit çarpışması",
+     "aciklama": "İnce Şerit 2'ye yapışır; Şerit dağları (bugün Şerit Yaylası'nın içindeki sırtlar)."
+    },
+    {
+     "yas_myo": 205,
+     "baslik": "Çarpışma sonrası tuz havzaları",
+     "aciklama": "2'nin güneyinde kapalı havzalarda kalın tuz."
+    }
+   ]
+  },
+  {
+   "ad": "Büyük Birlik'in parçalanması",
+   "aralik_myo": [
+    200,
+    130
+   ],
+   "ozet": "Süper kıta batıdan ve güneyden yarıldı. 190 milyon yıl önce 1 ile 4'ün batısında, eski Ulu dikişinin batısından Batı Kıtası koptu ve Batı Okyanusu açılmaya başladı; batı kıyıları o zamandan beri sakin, geniş sahanlıklı edilgen kenarlardır. Batı Kıtası gerilerek inceldi; bugün Batı Okyanusu sırtının ötesinde, çoğu deniz altında kalan Batı Platosu'dur. 160 milyon yıl önce Güney Kıtası 4'ten ayrıldı ve Güney Okyanusu açıldı; Güney Kıtası da yarılmalarla inceldi ve bugün güneyde, Güney Sırtı'nın ötesinde, yaklaşık 30 ile 73°G arasında çoğu deniz altında kalan bir kıtadır (Zealandia benzeri). Aynı sıralarda kuzeyde Büyük Okyanus ile Kutup Levhası arasındaki sırt kuzey kenarın hendeğine vardı; kuzey kenarındaki dalma durdu ve kuzey kıyısı edilgen kenar oldu. 150 milyon yıl önce Güney Kıtası'nın kuzeydoğusundan 3, 5 ve 7'yi taşıyan bir parça koptu ve kuzeye, Yeni Mor Okyanusu'na doğru yola çıktı. Yeni Mor Okyanusu'nun kuzey kenarı İnce Şerit'in altına dalmaya başladı ve 2'nin güney kenarında And tipi bir volkan sırası yükseldi.",
+   "olaylar": [
+    {
+     "yas_myo": 195,
+     "baslik": "Batı yarığı",
+     "aciklama": "Batı Kıtası eski Ulu dikişinin batısından 1 ile 4'ten ayrılır; kısa bir bazalt evresi."
+    },
+    {
+     "yas_myo": 185,
+     "baslik": "Batı Okyanusu",
+     "aciklama": "Okyanus kabuğu oluşur; batı kıyıları edilgen kenar."
+    },
+    {
+     "yas_myo": 180,
+     "baslik": "Batı kıyı havzaları",
+     "aciklama": "Batı Okyanusu kıyısında tuz ve organik çamur birikir."
+    },
+    {
+     "yas_myo": 170,
+     "baslik": "Yeni Mor dalması",
+     "aciklama": "Yeni Mor Okyanusu İnce Şerit'in altına dalar; 2'nin güneyinde volkan yayı."
+    },
+    {
+     "yas_myo": 165,
+     "baslik": "Batı Hendeği",
+     "aciklama": "Büyük Okyanus, Batı Okyanusu'nun batı kenarının altına doğuya dalmaya başlar; uzak batıda okyanus içi yay."
+    },
+    {
+     "yas_myo": 160,
+     "baslik": "Güney Okyanusu açılır",
+     "aciklama": "Güney Kıtası 4'ten ayrılır."
+    },
+    {
+     "yas_myo": 160,
+     "baslik": "Kutup sırtı kıyıya varır",
+     "aciklama": "Büyük Okyanus ile Kutup Levhası arasındaki sırt kuzey kenarın hendeğine varır; dalma durur, açıktaki okyanus tabanı Kuzey Levhası'na geçer, Kutup Levhası kuzeye yavaşça uzaklaşır (Kutup Sırtı)."
+    },
+    {
+     "yas_myo": 155,
+     "baslik": "Kireçtaşı platformları",
+     "aciklama": "Yeni Mor Okyanusu kıyılarında sığ deniz platformları."
+    },
+    {
+     "yas_myo": 150,
+     "baslik": "Doğu Parça kopar",
+     "aciklama": "3, 5 ve 7 Güney Kıtası'ndan ayrılır, kuzeye yönelir."
+    },
+    {
+     "yas_myo": 140,
+     "baslik": "Güney sırt atlaması",
+     "aciklama": "Güney Okyanusu sırtı yön değiştirir; Güney Kıtası'nın kuzey kenarından küçük bir kıta parçası kopar, bugün Güney Okyanusu'nda batık bir sırttır (Kopuk Sırt)."
+    }
+   ]
+  },
+  {
+   "ad": "Makas açılması",
+   "aralik_myo": [
+    130,
+    85
+   ],
+   "ozet": "4, 6 ile birlikte 1'den ayrıldı. Açılma bir makas gibiydi: dönme merkezi batı körfezinin batı ucundaydı ve 4, 45 milyon yılda yaklaşık 29° saat yönünde döndü. İç denizin batısı ile batı körfezi doğuya doğru genişleyen bir kama olarak açıldı; doğuda okyanus kabuğu oluştu, batıda kabuk yalnız inceldi. Bu dönüş batıdaki kara köprüsünü sıkıştırdı: dönme merkezinin öbür yanında kalan köprüde 95 milyon yıl önce Köprü Dağları yükselmeye başladı. 1'in iç denize bakan kıyıları yarık omzu olarak yükseldi.",
+   "olaylar": [
+    {
+     "yas_myo": 130,
+     "baslik": "Makas yarığı",
+     "aciklama": "4 ve 6, 1'den ayrılmaya başlar."
+    },
+    {
+     "yas_myo": 125,
+     "baslik": "Batı körfezi tuzları",
+     "aciklama": "Dar açılan körfezde tuz birikir."
+    },
+    {
+     "yas_myo": 115,
+     "baslik": "Batı iç deniz tabanı",
+     "aciklama": "İç denizin batısında ince okyanus kabuğu; batı körfezinde aşırı incelmiş kıta kabuğu."
+    },
+    {
+     "yas_myo": 105,
+     "baslik": "Aşırı incelme",
+     "aciklama": "Batı iç denizin batısında manto yüzeye yaklaşır; kıta kabuğu 10 km'nin altına iner."
+    },
+    {
+     "yas_myo": 100,
+     "baslik": "Hızlı dönüş",
+     "aciklama": "4 ve 6 yılda yaklaşık 3,5 cm hızla güneydoğuya döner."
+    },
+    {
+     "yas_myo": 95,
+     "baslik": "Köprü sıkışması",
+     "aciklama": "Kara köprüsünde bindirmeler; Köprü Dağları başlar."
+    },
+    {
+     "yas_myo": 90,
+     "baslik": "Doğu Sırtı",
+     "aciklama": "Büyük Okyanus'un doğusunda yeni bir sırt açılır; batı kanadı Doğu Okyanusu Levhası olur ve kıtaya doğru hızla (bugün yılda 6,5 cm) ilerler."
+    },
+    {
+     "yas_myo": 85,
+     "baslik": "Dönüş durur",
+     "aciklama": "4 bugünkü yönüne ulaşır; makas açılması sona erer."
+    }
+   ]
+  },
+  {
+   "ad": "Kuzeye koşu",
+   "aralik_myo": [
+    85,
+    50
+   ],
+   "ozet": "3, 5 ve 7'yi taşıyan Doğu Parça Yeni Mor Okyanusu'nu hızla geçti. En hızlı olduğu 66 ile 50 milyon yıl arasında yılda yaklaşık 6,5 cm ilerledi. 66 milyon yıl önce bir sıcak noktanın üzerinden geçti: 3'ün ortası taşkın bazaltlarıyla örtüldü ve bugünkü Kızıl Basamaklar oluştu. Bu sırada Doğu Okyanusu 3'ün doğu kenarının altına dalmaya başladı. Köprü Dağları bu dönemde en yüksek haline ulaştı.",
+   "olaylar": [
+    {
+     "yas_myo": 80,
+     "baslik": "Hızlanma",
+     "aciklama": "Doğu Parça'nın hızı yılda 5 cm'yi aşar."
+    },
+    {
+     "yas_myo": 70,
+     "baslik": "Yeni Mor ofiyolitleri",
+     "aciklama": "Okyanus kabuğu dilimleri 3'ün kuzey kenarına bindirilir; bugün Mor Sıradağları'nın güney yamacında."
+    },
+    {
+     "yas_myo": 66,
+     "baslik": "Kızıl Basamaklar",
+     "aciklama": "Sıcak nokta üzerinde taşkın bazaltları; 3'ün ortası."
+    },
+    {
+     "yas_myo": 62,
+     "baslik": "Sıcak nokta izi",
+     "aciklama": "3 ayrıldıktan sonra sıcak nokta okyanus tabanında deniz altı dağları dizer."
+    },
+    {
+     "yas_myo": 60,
+     "baslik": "Doğu dalması",
+     "aciklama": "Doğu Okyanusu 3'ün doğu kenarının altına dalar; Doğu Yay Dağları başlar."
+    },
+    {
+     "yas_myo": 55,
+     "baslik": "Köprü Dağları zirvede",
+     "aciklama": "Kara köprüsünde sıkışma en yüksek düzeyde."
+    }
+   ]
+  },
+  {
+   "ad": "Mor çarpışması",
+   "aralik_myo": [
+    50,
+    25
+   ],
+   "ozet": "3, 2'ye (İnce Şerit'in güney kenarına) önce doğu ucundan, yaklaşık 50 milyon yıl önce çarptı. Çarpışma batıya doğru ilerledi ve 35 milyon yıl önce batı ucuna ulaştı. 3 saat yönünün tersine yavaşça dönerek geldiği için doğu ucu hep daha hızlı sıkıştı. 3'ün kuzey kenarı 2'nin altına daldı ve yaklaşık 1000 km genişliğinde ince ve sıcak bir kıta kenarı bu dalmada kayboldu. İnce olduğu için dalmaya direnmedi ve kabuk az kalınlaştı: çarpışma dar bir Mor Sıradağları kuşağı (bugün en yüksek doruk 6,4 km, sırt boyunca çoğunlukla 4 ile 5 km; atlasın yaklaşık 10 km'lik hücrelerinde doruk 5,5 km) ve arkasında 1 km dolayında alçak bir yayla (Şerit Yaylası) yükseltti; Kafkas ölçeğinde, Himalaya ölçeğinde değil. Sıkışmanın küçük bir kısmı kuzeye iletildi ve Uzak Sıra eski dikişler boyunca yeniden yükseldi. Batı ucu yavaş kapandığı için orada kapanmamış bir deniz kolu kaldı: bugünkü üçgen koy. Yeni Mor Okyanusu'nun 3'ün batısında kalan parçası kuşatıldı; doğu iç denizin tabanı bu eski okyanusun kalıntısıdır: bugünkü Doğu Havzası (en derin yaklaşık 3,4 km).",
+   "olaylar": [
+    {
+     "yas_myo": 50,
+     "baslik": "Doğu ucunda ilk temas",
+     "aciklama": "3'ün kuzeydoğu köşesi İnce Şerit'e değer."
+    },
+    {
+     "yas_myo": 45,
+     "baslik": "Doğu kıvrımı",
+     "aciklama": "3'ün doğu köşesi 2'yi iterken Mor kuşağının doğu ucu kuzeydoğuya bükülür; sıra orada daralarak söner, arkasında geniş yayla oluşmaz."
+    },
+    {
+     "yas_myo": 45,
+     "baslik": "Mor Sıradağları yükselir",
+     "aciklama": "Doğu kesimde hızlı kalınlaşma."
+    },
+    {
+     "yas_myo": 42,
+     "baslik": "Ön ova çöker",
+     "aciklama": "3'ün kuzeyi sıradağın yükü altında esner; Mor Ön Ovası oluşur."
+    },
+    {
+     "yas_myo": 40,
+     "baslik": "Şerit Yaylası yükselir",
+     "aciklama": "Sıradağların arkasında kabuk biraz kalınlaşır; Şerit dikişleri yeniden sıkışır."
+    },
+    {
+     "yas_myo": 40,
+     "baslik": "Uzun Yarımada çarpışması",
+     "aciklama": "7'yi oluşturacak kıta parçası (Yarımada parçası: Doğu Parça ile 150 MYÖ'de Güney Kıtası'ndan kopan küçük bir kıta dilimi) 5'in doğu kenarına çarpar; ikisinin arasında platonun doğu ucu boyunca kuzey güney bir sıra yükselir (Ural benzeri çarpışma kuşağı)."
+    },
+    {
+     "yas_myo": 38,
+     "baslik": "Doğu Düğümü",
+     "aciklama": "Doğu köşede sıkışma düğümü; nehirler keskin dirsekler yapar."
+    },
+    {
+     "yas_myo": 35,
+     "baslik": "Batı ucu kapanır",
+     "aciklama": "Çarpışma üçgen koya ulaşır; koy kapanmamış ön ülke denizi olarak kalır."
+    },
+    {
+     "yas_myo": 32,
+     "baslik": "Doğu iç deniz kuşatılır",
+     "aciklama": "Yeni Mor Okyanusu'nun kalıntısı iç denizde kapana kısılır."
+    },
+    {
+     "yas_myo": 30,
+     "baslik": "Tuzak Çanağı kalkar",
+     "aciklama": "Sıkışma kuzeye iletilir; sert Kır Çekirdeği kıvrılmadan bütün olarak yaklaşık 1 km yükselir, kenarındaki eski dikişler Çanak Sıraları olur, batısında 2 milyar yıllık Kaynak dikişi yeniden sıkışıp Kaynak Sırası'nı yükseltir; ortası düz kalır, dört yanı kapalı bir bozkır çanağı (Tarım benzeri)."
+    },
+    {
+     "yas_myo": 30,
+     "baslik": "Derin Göl Yarığı",
+     "aciklama": "2'nin içinde çarpışmanın uzak etkisiyle kuzeydoğu güneybatı uzanan yarık açılır."
+    },
+    {
+     "yas_myo": 30,
+     "baslik": "Eski sıra aşınır",
+     "aciklama": "Çarpışma durur; sıra uzun aşınmayla bugünkü alçak ve geniş haline iner (plato yüksekliğinin en çok 250 ile 300 m üstü). 22 MYÖ'de 5 kopar, 20 MYÖ'de kanal fayı 5'in güney ucunu keser ve 7 olarak kuzeybatıya kayar; sıra 7 ile 5 arasındaki eski dikiş olarak kalır."
+    },
+    {
+     "yas_myo": 28,
+     "baslik": "Uzak Sıra ve Kum Havzası",
+     "aciklama": "Eski dikişler boyunca yeniden yükselme; arada çöküntü havzası."
+    },
+    {
+     "yas_myo": 26,
+     "baslik": "Kaçış Bloğu",
+     "aciklama": "2'nin güneydoğu köşesi Büyük Kaçış Fayı (bloğun kuzey kenarı, sol yanal; batı kenarında gerilme çöküntüleri) boyunca doğuya, Doğu Hendeği'ne doğru kaymaya başlar; bugüne dek yaklaşık 300 km."
+    }
+   ]
+  },
+  {
+   "ad": "İç deniz evresi",
+   "aralik_myo": [
+    25,
+    2.6
+   ],
+   "ozet": "Doğu iç denizin okyanus tabanı 6'nın altına dalmaya başladı ve dalan levha güneye doğru geri çekildi. Üstteki 6 gerildi; parmak biçimli yarımadaları ve aralarındaki körfezler bu gerilmenin yükselmiş bloklar ile çöküntüler halindeki izidir. 6, 4'ten koparak güneye kaydı ve güney açığında küçük volkan adaları yükseldi. Aynı dönemde 4'ün doğu kenarının altına dalan levhanın çekişi 5'i batıya sürükledi: 5, 22 milyon yıl önce 3'ten koptu ve arkasında güneydoğu kanalı yarık olarak açıldı. Kanalın kuzeyinde 8 milyon yıldan beri okyanus kabuğu oluşuyor. 5 dönerek ilerlediği için güney ucu önce, yaklaşık 8 milyon yıl önce 4'e çarptı; Sarı Sıradağları en yüksek güney orta kesimdedir ve kuzeye doğru alçalır. 5'in güney ucu kanal fayı boyunca kesildi ve kuzeybatıya sürüklenen 7 oldu. 7, 5'e sıkışarak bastırdığı için dar ve dik bir dağ sırtı taşır; kuzeyindeki dar girinti ilerlemeden kalmış bir yarık koludur.",
+   "olaylar": [
+    {
+     "yas_myo": 25,
+     "baslik": "Ada Hendeği",
+     "aciklama": "Doğu iç deniz tabanı 6'nın altına kuzeye dalar; geri çekilme başlar. Hendek bugün 6'nın güneydoğusunda, 5'in kuzey kıyısı açığında yaklaşık 6,5 km derinlikte."
+    },
+    {
+     "yas_myo": 25,
+     "baslik": "Eşik Bloğu kopar",
+     "aciklama": "6 güneye çekilirken 2'nin güney kenarındaki ince kıta kabuğundan bir şerit ayrılır; arasında sığ yay ardı havzası açılır."
+    },
+    {
+     "yas_myo": 22,
+     "baslik": "5 kopar",
+     "aciklama": "5, 3'ten ayrılır; güneydoğu kanalı yarığı açılır."
+    },
+    {
+     "yas_myo": 20,
+     "baslik": "Kanal Fayı ve 7",
+     "aciklama": "5'in güney ucu kesilir, 7 kuzeybatıya kaymaya başlar."
+    },
+    {
+     "yas_myo": 18,
+     "baslik": "6, 4'ten kopar",
+     "aciklama": "Ada bloğu güneye çekilirken 4'ten ayrılır; parmak biçimli horst ve graben dizisi."
+    },
+    {
+     "yas_myo": 18,
+     "baslik": "Eşik Bloğu itilir",
+     "aciklama": "Mor sıkışmasının batıya iletilen kısmı bloğu kuzeybatıya iter; blok saat yönünün tersine yavaşça döner (Adria benzeri), yılda 1 cm'den az."
+    },
+    {
+     "yas_myo": 15,
+     "baslik": "Eşik dalması",
+     "aciklama": "Eşik Bloğu'nun kuzey kenarı 2'nin kıyısı altına girer; kıyıya paralel 3 ile 5 dar sıra (Dinar benzeri), doğuda yüksek, batıya incelir."
+    },
+    {
+     "yas_myo": 15,
+     "baslik": "Güney kubbesi",
+     "aciklama": "Ekvator kuşağındaki kara (4'ün ve 3'ün güneyi, 5, 7) geniş bir manto kabarmasının üstünde yaklaşık 500 m yükselir; kıyılar basamaklı kalır, içeri yayla olur (Afrika ve Brezilya yaylaları benzeri)."
+    },
+    {
+     "yas_myo": 14,
+     "baslik": "Sarı yayı",
+     "aciklama": "4'ün doğu kenarında volkanlar (5'in önündeki okyanus kabuğu dalar)."
+    },
+    {
+     "yas_myo": 12,
+     "baslik": "Kaynak eşiği",
+     "aciklama": "Eşik Bloğu'nun 2'nin kıyısı altına dalan kuzey kenarındaki bindirme kuşağı (Dinar tipi, kıyıya paralel çok sıralı) ve Mor çarpışmasının batıya iletilen sıkışması Kaynak Sırası'nın güney ucunu iç deniz kıyısı boyunca yaklaşık 1 km'lik bir eşik olarak kaldırır; eşik üçgen koyun başında Mor'un batı ucuna kaynaşır. Çanaktan iç denize en alçak geçit yaklaşık 1000 m. Eşik Tuzak Çanağı'nı iç denizden fiziksel olarak ayırır ve çanağın batı lobunu kapalı tutar. Çanağın batısındaki bozkırın asıl sebebi eşik değil, denizden uzaklık ve baskın rüzgâr düzenidir (atlas modelinde eşik bozkır payını değiştirmedi)."
+    },
+    {
+     "yas_myo": 12,
+     "baslik": "Ada Bloğu bağımsızlaşır",
+     "aciklama": "6 kendi hareketi olan bir mikro levha olur."
+    },
+    {
+     "yas_myo": 10,
+     "baslik": "Ada yayı volkanları",
+     "aciklama": "6'nın güney açığında volkan adaları; en büyüğü (güneydoğudaki ada) yaklaşık 4,3 km yükselen (1815 öncesi Tambora gibi) dev bir yığın volkandır, patlaması bölgesel felakete yol açabilir."
+    },
+    {
+     "yas_myo": 10,
+     "baslik": "Eşik ön oluğu",
+     "aciklama": "Sıra ile blok arasında dar ön havza çöker, tortuyla dolup kıyı ovası olur (Po Ovası benzeri)."
+    },
+    {
+     "yas_myo": 9,
+     "baslik": "Güney omzu kalkar",
+     "aciklama": "Güneydoğu Kanalı açılırken 3'ün güney yarımadasının batı kenarı yükselir: kanala bakan dik basamak, kuzeydoğuya eğik yayla (Kızıldeniz kıyısındaki Asir ve Yemen dağları benzeri)."
+    },
+    {
+     "yas_myo": 8,
+     "baslik": "Sarı çarpışması",
+     "aciklama": "5'in güney ucu 4'e çarpar; çarpışma kuzeye ilerler."
+    },
+    {
+     "yas_myo": 8,
+     "baslik": "Kanalda okyanus kabuğu",
+     "aciklama": "Güneydoğu kanalının kuzeyinde deniz tabanı yayılması."
+    },
+    {
+     "yas_myo": 8,
+     "baslik": "Eşik batı ucu söner",
+     "aciklama": "Blok batıda dalmaz, kopar ve geri çekilir; sıra batıya alçalan dağınık tepelerle kıyıda biter (Apenin benzeri)."
+    },
+    {
+     "yas_myo": 6,
+     "baslik": "Doğu Hendeği dolar",
+     "aciklama": "Doğu Yay Dağları'ndan inen tortu, 3'ün doğu kıyısı önündeki hendeği güneyde doldurur; dalma sürer ama açık oluk yalnız 3'ün kuzeydoğu açığında kalır (bugün en derin yaklaşık 6,5 km). Barbados ve Makran gibi tortuyla örtülü dalma."
+    },
+    {
+     "yas_myo": 5,
+     "baslik": "Sarı Sıradağları hızla yükselir",
+     "aciklama": "Genç, dik, hızla aşınan dağlar; Tayvan benzeri."
+    },
+    {
+     "yas_myo": 4,
+     "baslik": "Mor Sıradağları bugünkü yüksekliğinde",
+     "aciklama": "En yüksek doruk 6,4 km (atlas çözünürlüğünde 5,5 km), sırt çoğunlukla 4 ile 5 km; arkadaki yayla ortalama 1 km."
+    },
+    {
+     "yas_myo": 3,
+     "baslik": "Köprü Kıstağı kapanır",
+     "aciklama": "1 ile 4 arasındaki boğaz, Köprü Dağları'nın doğusunda, Batı Körfezi'nin doğu ağzında 1'in güney kıyısını 4'ün kuzey kıyısına bağlayan dar bir kara şeridiyle kapanır (Panama benzeri): Sarı çarpışmasının 4'ü kuzeye sıkıştırması ve makas yarığının en dar yerinde biriken tortu. İç denizin batı okyanusuna bağlantısı kesilir; Batı Körfezi okyanusun bir körfezi olarak kalır, iç deniz yalnız güneydoğu kanalıyla açık denize bağlanır. 1 ile 4 arasında kara canlıları geçişi başlar."
+    },
+    {
+     "yas_myo": 3,
+     "baslik": "Kanal çekme havzaları",
+     "aciklama": "Kanal fayı boyunca derin, dik kenarlı havzalar."
+    }
+   ]
+  },
+  {
+   "ad": "Buzul çağları ve bugün",
+   "aralik_myo": [
+    2.6,
+    0
+   ],
+   "ozet": "Kuzeyde, 40. enlemin üstünde büyük buz örtüleri defalarca ilerleyip çekildi. 1 ve 2'nin kuzeyi buzla kazındı: sayısız küçük göl, fiyortlar, sürüklenmiş kaya örtüsü. Mor Sıradağları, Uzak Sıra ve Sarı Sıradağları'nda dağ buzulları vadileri derinleştirdi. Deniz seviyesi buzul dönemlerinde 120 metreye kadar düştü; son buzul çağından sonra yükselen deniz 4'ün güney kıyısındaki dallı nehir vadilerini boğarak bugünkü girintili kıyıyı yarattı. Bugün iki çarpışma etkin: 3, 2'nin altına; 5, 4'ün altına giriyor. 3 milyon yıl önce kapanan Köprü Kıstağı 1 ile 4'ü karadan bağlar ve iç denizin batı çıkışını kapatır.",
+   "olaylar": [
+    {
+     "yas_myo": 2.6,
+     "baslik": "Buzullaşma başlar",
+     "aciklama": "Kuzey kıyılarında buz örtüsü."
+    },
+    {
+     "yas_myo": 1.5,
+     "baslik": "Dağ buzulları",
+     "aciklama": "Mor Sıradağları'nda vadi buzulları ve moren setleri."
+    },
+    {
+     "yas_myo": 0.9,
+     "baslik": "Büyük buz örtüleri",
+     "aciklama": "Kuzeyde 100 bin yıllık döngüler; Mavi fiyordu derinleşir."
+    },
+    {
+     "yas_myo": 0.13,
+     "baslik": "Son buzul arası",
+     "aciklama": "Deniz bugünden yaklaşık 6 m yüksek."
+    },
+    {
+     "yas_myo": 0.02,
+     "baslik": "Son buzul maksimumu",
+     "aciklama": "Deniz seviyesi 120 m aşağıda; sahanlıklar kara."
+    },
+    {
+     "yas_myo": 0.0115,
+     "baslik": "Buz örtüsü çekilir",
+     "aciklama": "Kuzeyde binlerce göl açığa çıkar."
+    },
+    {
+     "yas_myo": 0.007,
+     "baslik": "Boğulmuş vadiler",
+     "aciklama": "Deniz yükselir; 4'ün güney kıyısında dallı girintiler."
+    },
+    {
+     "yas_myo": 0,
+     "baslik": "Bugün",
+     "aciklama": "İki etkin çarpışma (Mor, Sarı), iki yanal fay (Kanal Fayı, Büyük Kaçış Fayı), üç dalma (Doğu Hendeği, Ada Hendeği, Eşik), bir yay ardı gerilmesi (6), bir yarık (Güneydoğu Kanalı)."
+    }
+   ]
+  }
+ ],
+ "sinir_cizelgesi": [
+  {
+   "ad": "Kaynak dalması ve dikişi",
+   "tur": "dalma → kıta çarpışması",
+   "yakalar": "Kaynak Okyanusu / Boz Kalkan; Kır / Boz",
+   "baslangic_myo": 2100,
+   "bitis_myo": 2000,
+   "dayanak": "2100 Kaynak dalması; 2000 Kaynak dikişi"
+  },
+  {
+   "ad": "Ak güney yayı",
+   "tur": "dalma → eklenme",
+   "yakalar": "Ak Kalkan / yay kabuğu",
+   "baslangic_myo": 1950,
+   "bitis_myo": 1850,
+   "dayanak": "1850 Ak Kalkan güney eklentisi"
+  },
+  {
+   "ad": "Kızıl kenar orojeni",
+   "tur": "eklenme",
+   "yakalar": "Kızıl Kalkan / çevresi",
+   "baslangic_myo": 1850,
+   "bitis_myo": 1800,
+   "dayanak": "1800 Kızıl kenar orojeni"
+  },
+  {
+   "ad": "Ulu dikişi",
+   "tur": "kıta çarpışması",
+   "yakalar": "1 / Batı Kıtası",
+   "baslangic_myo": 1100,
+   "bitis_myo": 1050,
+   "dayanak": "1100 Ulu Dağlar orojeni"
+  },
+  {
+   "ad": "Ata yarığı ve sırtı",
+   "tur": "ayrılma",
+   "yakalar": "1 / 2",
+   "baslangic_myo": 800,
+   "bitis_myo": 500,
+   "dayanak": "800 Ata yarığı; 750 Ata Okyanusu"
+  },
+  {
+   "ad": "Ata dalması",
+   "tur": "dalma",
+   "yakalar": "Ata Okyanusu / 2",
+   "baslangic_myo": 500,
+   "bitis_myo": 430,
+   "dayanak": "500 Ata dalması başlar"
+  },
+  {
+   "ad": "Mavi dikişi",
+   "tur": "kıta çarpışması",
+   "yakalar": "1 / 2",
+   "baslangic_myo": 430,
+   "bitis_myo": 410,
+   "dayanak": "430 1 ile 2 çarpışır; 410 yanal faylar"
+  },
+  {
+   "ad": "Orta Okyanus dalması",
+   "tur": "dalma",
+   "yakalar": "Orta Okyanus / 1",
+   "baslangic_myo": 390,
+   "bitis_myo": 320,
+   "dayanak": "390 Orta Okyanus dalması"
+  },
+  {
+   "ad": "Köz dikişi",
+   "tur": "kıta çarpışması",
+   "yakalar": "Kuzey Kıtası (4'ün yay temeli) / Köz mikro kıtası, Güney Kıtası",
+   "baslangic_myo": 345,
+   "bitis_myo": 300,
+   "dayanak": "345 Köz mikro kıtası; 320 Güney Kıtası çarpışması"
+  },
+  {
+   "ad": "Eski Mor dalması",
+   "tur": "dalma",
+   "yakalar": "Eski Mor Okyanusu / 2",
+   "baslangic_myo": 240,
+   "bitis_myo": 210,
+   "dayanak": "240 Eski Mor dalması"
+  },
+  {
+   "ad": "Yeni Mor sırtı",
+   "tur": "ayrılma",
+   "yakalar": "İnce Şerit / Güney Kıtası",
+   "baslangic_myo": 270,
+   "bitis_myo": 90,
+   "dayanak": "270 İnce Şerit kopar; 230 sırt hızlanır"
+  },
+  {
+   "ad": "Şerit dikişi",
+   "tur": "kıta çarpışması",
+   "yakalar": "İnce Şerit / 2",
+   "baslangic_myo": 210,
+   "bitis_myo": 200,
+   "dayanak": "210 Şerit çarpışması"
+  },
+  {
+   "ad": "Kuzey kenar dalması",
+   "tur": "dalma",
+   "yakalar": "Büyük Okyanus / Kuzey Kıtası",
+   "baslangic_myo": 215,
+   "bitis_myo": 160,
+   "dayanak": "215 Kuzey kenar dalması; 160 Kutup sırtı kıyıya varır"
+  },
+  {
+   "ad": "Kutup Sırtı",
+   "tur": "ayrılma",
+   "yakalar": "Kuzey / Kutup",
+   "baslangic_myo": 160,
+   "bitis_myo": 0,
+   "dayanak": "160 Kutup sırtı kıyıya varır"
+  },
+  {
+   "ad": "Batı Sırtı",
+   "tur": "ayrılma",
+   "yakalar": "Kuzey / Batı Okyanusu",
+   "baslangic_myo": 190,
+   "bitis_myo": 0,
+   "dayanak": "195 Batı yarığı; 185 Batı Okyanusu"
+  },
+  {
+   "ad": "Batı Hendeği",
+   "tur": "dalma",
+   "yakalar": "Büyük Okyanus / Batı Okyanusu",
+   "baslangic_myo": 165,
+   "bitis_myo": 0,
+   "dayanak": "165 Batı Hendeği"
+  },
+  {
+   "ad": "Yeni Mor dalması",
+   "tur": "dalma",
+   "yakalar": "Yeni Mor Okyanusu / İnce Şerit (2)",
+   "baslangic_myo": 170,
+   "bitis_myo": 50,
+   "dayanak": "170 Yeni Mor dalması"
+  },
+  {
+   "ad": "Güney Sırtı",
+   "tur": "ayrılma",
+   "yakalar": "Kuzey (4), Doğu Dil, Orta, Uzun / Güney Okyanusu",
+   "baslangic_myo": 160,
+   "bitis_myo": 0,
+   "dayanak": "160 Güney Okyanusu açılır; 140 sırt atlaması"
+  },
+  {
+   "ad": "Doğu Parça yarığı",
+   "tur": "ayrılma",
+   "yakalar": "Doğu Parça (3, 5, 7) / Güney Kıtası",
+   "baslangic_myo": 150,
+   "bitis_myo": 140,
+   "dayanak": "150 Doğu Parça kopar"
+  },
+  {
+   "ad": "Makas yarığı",
+   "tur": "ayrılma (dönen)",
+   "yakalar": "1 / 4 ve 6",
+   "baslangic_myo": 130,
+   "bitis_myo": 85,
+   "dayanak": "130 Makas yarığı; 85 dönüş durur"
+  },
+  {
+   "ad": "Köprü sıkışması",
+   "tur": "kıta çarpışması (küçük)",
+   "yakalar": "1 / 4 (kara köprüsü)",
+   "baslangic_myo": 95,
+   "bitis_myo": 55,
+   "dayanak": "95 Köprü sıkışması; 55 zirve"
+  },
+  {
+   "ad": "Doğu Sırtı",
+   "tur": "ayrılma",
+   "yakalar": "Doğu Okyanusu / Büyük Okyanus",
+   "baslangic_myo": 90,
+   "bitis_myo": 0,
+   "dayanak": "90 Doğu Sırtı"
+  },
+  {
+   "ad": "Doğu Hendeği",
+   "tur": "dalma",
+   "yakalar": "Doğu Okyanusu / Doğu Dil, Kaçış, Kuzey",
+   "baslangic_myo": 60,
+   "bitis_myo": 0,
+   "dayanak": "60 Doğu dalması; 6 hendek dolar"
+  },
+  {
+   "ad": "Mor çarpışması",
+   "tur": "kıta çarpışması",
+   "yakalar": "Doğu Dil / Kuzey (İnce Şerit)",
+   "baslangic_myo": 50,
+   "bitis_myo": 0,
+   "dayanak": "50 doğu ucunda ilk temas; 35 batı ucu kapanır"
+  },
+  {
+   "ad": "Uzun Yarımada dikişi",
+   "tur": "kıta çarpışması (eski)",
+   "yakalar": "Yarımada parçası / 5",
+   "baslangic_myo": 40,
+   "bitis_myo": 30,
+   "dayanak": "40 Uzun Yarımada çarpışması; 30 eski sıra aşınır"
+  },
+  {
+   "ad": "Büyük Kaçış Fayı",
+   "tur": "yanal (sol)",
+   "yakalar": "Kaçış Bloğu / Kuzey",
+   "baslangic_myo": 26,
+   "bitis_myo": 0,
+   "dayanak": "26 Kaçış Bloğu"
+  },
+  {
+   "ad": "Ada Hendeği",
+   "tur": "dalma",
+   "yakalar": "Doğu Havza / Ada Bloğu",
+   "baslangic_myo": 25,
+   "bitis_myo": 0,
+   "dayanak": "25 Ada Hendeği"
+  },
+  {
+   "ad": "Eşik yay ardı havzası",
+   "tur": "ayrılma",
+   "yakalar": "Eşik Bloğu / 2",
+   "baslangic_myo": 25,
+   "bitis_myo": 18,
+   "dayanak": "25 Eşik Bloğu kopar"
+  },
+  {
+   "ad": "Eşik dalması",
+   "tur": "dalma (yavaş)",
+   "yakalar": "Eşik Bloğu / Kuzey (2)",
+   "baslangic_myo": 15,
+   "bitis_myo": 0,
+   "dayanak": "15 Eşik dalması; 12 Kaynak eşiği"
+  },
+  {
+   "ad": "Güneydoğu Kanalı",
+   "tur": "ayrılma",
+   "yakalar": "Doğu Dil / Orta Blok",
+   "baslangic_myo": 22,
+   "bitis_myo": 0,
+   "dayanak": "22 5 kopar; 8 kanalda okyanus kabuğu"
+  },
+  {
+   "ad": "Kanal Fayı",
+   "tur": "yanal",
+   "yakalar": "Orta Blok / Uzun Yarımada",
+   "baslangic_myo": 20,
+   "bitis_myo": 0,
+   "dayanak": "20 Kanal Fayı ve 7"
+  },
+  {
+   "ad": "Ada yay ardı ayrılması",
+   "tur": "ayrılma",
+   "yakalar": "Kuzey / Ada Bloğu",
+   "baslangic_myo": 18,
+   "bitis_myo": 0,
+   "dayanak": "18 6, 4'ten kopar"
+  },
+  {
+   "ad": "Sarı dalması ve çarpışması",
+   "tur": "dalma → kıta çarpışması",
+   "yakalar": "Orta Blok / Kuzey (4)",
+   "baslangic_myo": 14,
+   "bitis_myo": 0,
+   "dayanak": "14 Sarı yayı; 8 Sarı çarpışması"
+  },
+  {
+   "ad": "Köprü Kıstağı",
+   "tur": "kapanma (tortu ve sıkışma)",
+   "yakalar": "1 / 4",
+   "baslangic_myo": 3,
+   "bitis_myo": 0,
+   "dayanak": "3 Köprü Kıstağı kapanır"
+  }
+ ],
+ "okyanuslar": [
+  {
+   "ad": "Kaynak Okyanusu",
+   "acilis_myo": 2700,
+   "kapanis_myo": 2000,
+   "yaka_A": [
+    "boz"
+   ],
+   "yaka_B": [
+    "kir"
+   ],
+   "dalma": [
+    {
+     "baslangic_myo": 2100,
+     "ustteki_yaka": "A"
+    }
+   ],
+   "sirt_myo": [
+    2700,
+    2150
+   ]
+  },
+  {
+   "ad": "Ata Okyanusu",
+   "acilis_myo": 790,
+   "kapanis_myo": 430,
+   "yaka_A": [
+    "ak",
+    "ak_guney",
+    "ulu",
+    "ata_ofiyolit"
+   ],
+   "yaka_B": [
+    "boz",
+    "kir",
+    "bati_ek"
+   ],
+   "dalma": [
+    {
+     "baslangic_myo": 500,
+     "ustteki_yaka": "B"
+    }
+   ],
+   "sirt_myo": [
+    750,
+    500
+   ]
+  },
+  {
+   "ad": "Orta Okyanus",
+   "acilis_myo": 780,
+   "kapanis_myo": 320,
+   "yaka_A": [
+    "ak",
+    "ak_guney",
+    "boz",
+    "kir",
+    "yay_temeli",
+    "koz"
+   ],
+   "yaka_B": [
+    "guney_kita"
+   ],
+   "dalma": [
+    {
+     "baslangic_myo": 390,
+     "ustteki_yaka": "A"
+    }
+   ],
+   "sirt_myo": [
+    780,
+    400
+   ]
+  },
+  {
+   "ad": "Mor Okyanusu (kama)",
+   "acilis_myo": 320,
+   "kapanis_myo": 270,
+   "yaka_A": [
+    "boz",
+    "kir",
+    "kacis"
+   ],
+   "yaka_B": [
+    "guney_kita",
+    "serit"
+   ],
+   "dalma": [],
+   "sirt_myo": null
+  },
+  {
+   "ad": "Eski Mor Okyanusu",
+   "acilis_myo": 270,
+   "kapanis_myo": 210,
+   "yaka_A": [
+    "boz",
+    "kir",
+    "kacis"
+   ],
+   "yaka_B": [
+    "serit"
+   ],
+   "dalma": [
+    {
+     "baslangic_myo": 240,
+     "ustteki_yaka": "A"
+    }
+   ],
+   "sirt_myo": null
+  },
+  {
+   "ad": "Yeni Mor Okyanusu",
+   "acilis_myo": 270,
+   "kapanis_myo": 32,
+   "yaka_A": [
+    "serit",
+    "boz",
+    "kacis"
+   ],
+   "yaka_B": [
+    "guney_kita",
+    "kizil",
+    "kizil_kenar"
+   ],
+   "dalma": [
+    {
+     "baslangic_myo": 170,
+     "ustteki_yaka": "A"
+    }
+   ],
+   "sirt_myo": [
+    270,
+    90
+   ]
+  },
+  {
+   "ad": "Batı Okyanusu",
+   "acilis_myo": 190,
+   "kapanis_myo": 0,
+   "yaka_A": [
+    "ak",
+    "ak_guney",
+    "ulu",
+    "yay_temeli",
+    "koz"
+   ],
+   "yaka_B": [
+    "bati_kita"
+   ],
+   "dalma": [],
+   "sirt_myo": [
+    190,
+    0
+   ]
+  },
+  {
+   "ad": "Güney Okyanusu",
+   "acilis_myo": 160,
+   "kapanis_myo": 0,
+   "yaka_A": [
+    "yay_temeli",
+    "koz",
+    "koz_ofiyolit",
+    "kizil_kenar",
+    "orta",
+    "uzun"
+   ],
+   "yaka_B": [
+    "guney_kita"
+   ],
+   "dalma": [],
+   "sirt_myo": [
+    160,
+    0
+   ]
+  },
+  {
+   "ad": "Batı iç deniz (makas havzası)",
+   "acilis_myo": 130,
+   "kapanis_myo": 0,
+   "yaka_A": [
+    "ak_guney"
+   ],
+   "yaka_B": [
+    "yay_temeli",
+    "ada"
+   ],
+   "dalma": [],
+   "sirt_myo": [
+    120,
+    85
+   ]
+  },
+  {
+   "ad": "Güneydoğu Kanalı",
+   "acilis_myo": 22,
+   "kapanis_myo": 0,
+   "yaka_A": [
+    "kizil_kenar"
+   ],
+   "yaka_B": [
+    "orta"
+   ],
+   "dalma": [],
+   "sirt_myo": [
+    8,
+    0
+   ]
+  }
+ ],
+ "bugunku_levhalar_metin": [
+  {
+   "ad": "Kuzey Levhası",
+   "boyut": "büyük",
+   "kapsam": "1, 2 ve 4 ile batı iç deniz tabanı, kuzey ve batı kıta sahanlıkları",
+   "hareket": "sabit çerçeve"
+  },
+  {
+   "ad": "Doğu Dil Levhası",
+   "boyut": "küçük",
+   "kapsam": "3 ve doğu kıyısının önündeki kabuk",
+   "hareket": "kuzeye, doğu ucunda yaklaşık 2,4 cm/yıl, batı ucunda 1,2 cm/yıl; saat yönünün tersine milyon yılda 0,3° dönüş"
+  },
+  {
+   "ad": "Orta Blok",
+   "boyut": "mikro",
+   "kapsam": "5",
+   "hareket": "batıya yaklaşık 2,8 cm/yıl, saat yönünde dönüş; 4'ün altına dalıyor"
+  },
+  {
+   "ad": "Uzun Yarımada Bloğu",
+   "boyut": "mikro",
+   "kapsam": "7",
+   "hareket": "kuzeybatıya yaklaşık 4,6 cm/yıl; 3'e göre kanal fayı boyunca yanal kayma"
+  },
+  {
+   "ad": "Ada Bloğu",
+   "boyut": "mikro",
+   "kapsam": "6",
+   "hareket": "güneye yaklaşık 0,7 cm/yıl; yay ardı gerilmesi"
+  },
+  {
+   "ad": "Doğu Havza Levhası",
+   "boyut": "mikro (okyanusal)",
+   "kapsam": "doğu iç denizin tabanı, Yeni Mor Okyanusu kalıntısı",
+   "hareket": "batıya 0,5 cm/yıl; 6'nın altına dalıyor; kuzey kıyısında yanal ağırlıklı, doğu kenarında yanal ve Doğu Dil'in dönüşüyle sıkışma, güneyde Güneydoğu Kanalı'nın ucunda ayrılma"
+  },
+  {
+   "ad": "Kaçış Bloğu",
+   "boyut": "mikro",
+   "kapsam": "2'nin güneydoğu köşesi",
+   "hareket": "doğuya yaklaşık 1,2 cm/yıl; Büyük Kaçış Fayı boyunca sol yanal"
+  },
+  {
+   "ad": "Eşik Bloğu",
+   "boyut": "mikro (çoğu sığ deniz altında)",
+   "kapsam": "iç denizin kuzey ucu, 2'nin kıyısı ile 6 arası",
+   "hareket": "neredeyse durgun: kuzeybatıya 0,3 cm/yıldan az, saat yönünün tersine yavaş dönüş; kuzey kenarı 2'nin altına yavaşça dalıyor"
+  },
+  {
+   "ad": "Doğu Okyanusu Levhası",
+   "boyut": "büyük (okyanusal)",
+   "kapsam": "doğudaki açık okyanus",
+   "hareket": "batıya yaklaşık 6,5 cm/yıl; 3'ün doğu kıyısının altına dalıyor (açık hendek yalnız kuzeydoğu açığında)"
+  },
+  {
+   "ad": "Batı Okyanusu Levhası",
+   "boyut": "büyük (okyanusal, batık Batı Platosu'nu taşır)",
+   "kapsam": "batıdaki okyanus",
+   "hareket": "batıya 2,4 cm/yıl; sırt çerçeve dışında, yılda 2,4 cm açılma; kıyılar edilgen kenar"
+  },
+  {
+   "ad": "Güney Okyanusu Levhası",
+   "boyut": "büyük (okyanusal, batık Güney Kıtası'nı taşır)",
+   "kapsam": "güneydeki okyanus",
+   "hareket": "güneye yaklaşık 1,5 cm/yıl; sırt çerçeve dışında; 4 ve 5 kıyıları edilgen kenar"
+  },
+  {
+   "ad": "Kutup Levhası",
+   "boyut": "küçük (okyanusal)",
+   "kapsam": "kuzey okyanusu",
+   "hareket": "Kuzey Levhası'ndan yılda 0,6 cm ayrılıyor; sırt çerçeve dışında"
+  },
+  {
+   "ad": "Büyük Okyanus Levhası",
+   "boyut": "en büyük (okyanusal)",
+   "kapsam": "haritanın dışındaki uzak yarıküre; Büyük Birlik'i çevreleyen dünya okyanusunun bugünkü kalıntısı",
+   "hareket": "kuzeydoğuya yaklaşık 1,8 cm/yıl; Batı Hendeği'nde Batı Okyanusu Levhası'nın, Kutup Hendeği'nde Kutup Levhası'nın altına dalıyor"
+  }
+ ],
+ "yaslar_geri_kurgu": [
+  0,
+  3,
+  5,
+  8,
+  10,
+  12,
+  15,
+  18,
+  20,
+  22,
+  25,
+  26,
+  30,
+  32,
+  35,
+  40,
+  45,
+  50,
+  55,
+  60,
+  66,
+  70,
+  75,
+  80,
+  85,
+  90,
+  95,
+  100,
+  110,
+  115,
+  120,
+  130,
+  140,
+  150,
+  160,
+  170,
+  180,
+  190,
+  200,
+  210,
+  220,
+  230,
+  240,
+  252,
+  260,
+  270,
+  280,
+  295,
+  300,
+  310,
+  320,
+  335,
+  345,
+  360,
+  370,
+  380,
+  390,
+  400,
+  410,
+  430,
+  445,
+  470,
+  490,
+  500,
+  520,
+  540,
+  600,
+  640,
+  700,
+  750,
+  790,
+  800,
+  900,
+  1000,
+  1100,
+  1200,
+  1300,
+  1500,
+  1750,
+  1800,
+  1850,
+  1900,
+  1950,
+  2000,
+  2050,
+  2100,
+  2400,
+  2700,
+  2900,
+  3100,
+  3400
+ ],
+ "hareket_anahtar_kareleri": {
+  "parcalar": {
+   "4": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     85,
+     0,
+     0,
+     0
+    ],
+    [
+     100,
+     -10,
+     25,
+     -40
+    ],
+    [
+     115,
+     -20,
+     50,
+     -80
+    ],
+    [
+     130,
+     -29,
+     76,
+     -116
+    ],
+    [
+     400,
+     -29,
+     76,
+     -116
+    ]
+   ],
+   "6": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     12,
+     -1,
+     -10,
+     -20
+    ],
+    [
+     25,
+     -4,
+     -30,
+     -55
+    ],
+    [
+     85,
+     -6,
+     -40,
+     -70
+    ],
+    [
+     100,
+     -11,
+     -52,
+     -100
+    ],
+    [
+     115,
+     -17,
+     -64,
+     -132
+    ],
+    [
+     130,
+     -22,
+     -76,
+     -164
+    ],
+    [
+     400,
+     -22,
+     -76,
+     -164
+    ]
+   ],
+   "3": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     10,
+     3,
+     0,
+     38
+    ],
+    [
+     20,
+     6,
+     0,
+     80
+    ],
+    [
+     35,
+     10,
+     -5,
+     150
+    ],
+    [
+     50,
+     16,
+     -20,
+     260
+    ],
+    [
+     66,
+     22,
+     -40,
+     520
+    ],
+    [
+     85,
+     28,
+     -60,
+     800
+    ],
+    [
+     120,
+     32,
+     -80,
+     1150
+    ],
+    [
+     150,
+     35,
+     -90,
+     1400
+    ],
+    [
+     320,
+     35,
+     -90,
+     1400
+    ],
+    [
+     340,
+     35,
+     -90,
+     1510
+    ],
+    [
+     400,
+     35,
+     -90,
+     1640
+    ]
+   ],
+   "serit": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     210,
+     0,
+     0,
+     0
+    ],
+    [
+     225,
+     2,
+     0,
+     300
+    ],
+    [
+     240,
+     4,
+     -10,
+     650
+    ],
+    [
+     255,
+     6,
+     -20,
+     1000
+    ],
+    [
+     270,
+     8,
+     -30,
+     1330
+    ],
+    [
+     320,
+     8,
+     -30,
+     1330
+    ],
+    [
+     340,
+     8,
+     -30,
+     1440
+    ],
+    [
+     400,
+     8,
+     -30,
+     1570
+    ]
+   ]
+  },
+  "bagli_3": {
+   "5": [
+    -24,
+    176,
+    -44
+   ],
+   "7": [
+    0,
+    220,
+    108
+   ]
+  },
+  "kopma_5_7": 22.0,
+  "guney_kita_cerceve_px": [
+   [
+    0,
+    0,
+    1420
+   ],
+   [
+    60,
+    0,
+    1045
+   ],
+   [
+    100,
+    0,
+    640
+   ],
+   [
+    130,
+    0,
+    340
+   ],
+   [
+    160,
+    0,
+    0
+   ],
+   [
+    320,
+    0,
+    0
+   ],
+   [
+    340,
+    0,
+    110
+   ],
+   [
+    400,
+    0,
+    240
+   ]
+  ],
+  "derin_1_km": [
+   [
+    430,
+    0,
+    0
+   ],
+   [
+    445,
+    -300,
+    0
+   ],
+   [
+    470,
+    -1000,
+    -100
+   ],
+   [
+    500,
+    -1900,
+    -150
+   ],
+   [
+    540,
+    -3000,
+    -200
+   ],
+   [
+    600,
+    -2900,
+    -200
+   ],
+   [
+    700,
+    -1600,
+    -100
+   ],
+   [
+    750,
+    -400,
+    0
+   ],
+   [
+    800,
+    0,
+    0
+   ],
+   [
+    1000,
+    0,
+    0
+   ],
+   [
+    1100,
+    -300,
+    -200
+   ],
+   [
+    1500,
+    -3000,
+    -1000
+   ],
+   [
+    2000,
+    -5000,
+    -1500
+   ],
+   [
+    3400,
+    -6000,
+    -500
+   ]
+  ],
+  "derin_guney_kita_km": [
+   [
+    400,
+    0,
+    0
+   ],
+   [
+    520,
+    0,
+    0
+   ],
+   [
+    600,
+    0,
+    1000
+   ],
+   [
+    750,
+    0,
+    3000
+   ],
+   [
+    800,
+    0,
+    4200
+   ],
+   [
+    1000,
+    0,
+    4200
+   ],
+   [
+    1500,
+    2000,
+    2500
+   ],
+   [
+    2000,
+    3000,
+    1500
+   ],
+   [
+    2900,
+    4000,
+    0
+   ]
+  ]
+ },
+ "okyanus_geometri": {
+  "bati_sirt_km": 2280,
+  "bati_hendek_km": 5600,
+  "kutup_sirt_km": 500,
+  "guney_sirt_km": 2400,
+  "dogu_sirt_km": 3000,
+  "uzak_kutup_enlem": 63.0,
+  "uzak_guney_enlem": -36.0
+ },
+ "yer_sekilleri": {
+  "kusaklar": [
+   {
+    "ad": "Mor Sıradağları",
+    "enlem_boylam": [
+     [
+      38.67,
+      3.495
+     ],
+     [
+      40.953,
+      5.908
+     ],
+     [
+      40.733,
+      12.487
+     ],
+     [
+      38.362,
+      21.26
+     ],
+     [
+      35.684,
+      30.559
+     ]
+    ],
+    "piksel_16k": [
+     [
+      8149,
+      2642
+     ],
+     [
+      8234,
+      2561
+     ],
+     [
+      8466,
+      2569
+     ],
+     [
+      8775,
+      2652
+     ],
+     [
+      9103,
+      2747
+     ]
+    ],
+    "yukseklikler_m": [
+     2600,
+     4800,
+     6400,
+     7300,
+     6600
+    ],
+    "yari_genislik_km": 120,
+    "yas_myo": 0,
+    "dik_yan": 1
+   },
+   {
+    "ad": "Kuzey Kenar Sırası",
+    "enlem_boylam": [
+     [
+      44.378,
+      7.224
+     ],
+     [
+      45.783,
+      16.874
+     ],
+     [
+      44.905,
+      25.646
+     ],
+     [
+      42.182,
+      33.103
+     ]
+    ],
+    "piksel_16k": [
+     [
+      8280,
+      2441
+     ],
+     [
+      8621,
+      2391
+     ],
+     [
+      8930,
+      2422
+     ],
+     [
+      9193,
+      2518
+     ]
+    ],
+    "yukseklikler_m": [
+     4800,
+     5600,
+     5800,
+     5200
+    ],
+    "yari_genislik_km": 55,
+    "yas_myo": 5,
+    "dik_yan": -1
+   },
+   {
+    "ad": "Şerit Sırtları",
+    "enlem_boylam": [
+     [
+      42.841,
+      8.978
+     ],
+     [
+      43.719,
+      19.067
+     ],
+     [
+      42.621,
+      27.839
+     ],
+     [
+      40.426,
+      32.664
+     ]
+    ],
+    "piksel_16k": [
+     [
+      8342,
+      2495
+     ],
+     [
+      8698,
+      2464
+     ],
+     [
+      9007,
+      2503
+     ],
+     [
+      9177,
+      2580
+     ]
+    ],
+    "yukseklikler_m": [
+     5200,
+     5600,
+     5900,
+     5500
+    ],
+    "yari_genislik_km": 35,
+    "yas_myo": 10,
+    "dik_yan": 0
+   },
+   {
+    "ad": "Uzak Sıra",
+    "enlem_boylam": [
+     [
+      50.086,
+      -1.11
+     ],
+     [
+      51.623,
+      2.837
+     ],
+     [
+      51.842,
+      7.224
+     ],
+     [
+      53.159,
+      11.61
+     ],
+     [
+      52.501,
+      15.996
+     ],
+     [
+      51.403,
+      20.383
+     ],
+     [
+      52.501,
+      23.892
+     ],
+     [
+      54.477,
+      27.401
+     ]
+    ],
+    "piksel_16k": [
+     [
+      7986,
+      2240
+     ],
+     [
+      8126,
+      2186
+     ],
+     [
+      8280,
+      2178
+     ],
+     [
+      8435,
+      2132
+     ],
+     [
+      8590,
+      2155
+     ],
+     [
+      8744,
+      2193
+     ],
+     [
+      8868,
+      2155
+     ],
+     [
+      8992,
+      2085
+     ]
+    ],
+    "yukseklikler_m": [
+     2000,
+     2900,
+     3600,
+     4300,
+     4500,
+     4100,
+     3700,
+     2800
+    ],
+    "yari_genislik_km": 105,
+    "yas_myo": 15,
+    "dik_yan": 0
+   },
+   {
+    "ad": "Mavi Dağlar",
+    "enlem_boylam": [
+     [
+      63.258,
+      -9.883
+     ],
+     [
+      58.428,
+      -8.129
+     ],
+     [
+      53.598,
+      -9.444
+     ],
+     [
+      48.329,
+      -10.322
+     ],
+     [
+      44.378,
+      -8.567
+     ],
+     [
+      40.426,
+      -8.129
+     ]
+    ],
+    "piksel_16k": [
+     [
+      7677,
+      1776
+     ],
+     [
+      7739,
+      1946
+     ],
+     [
+      7692,
+      2116
+     ],
+     [
+      7662,
+      2302
+     ],
+     [
+      7723,
+      2441
+     ],
+     [
+      7739,
+      2580
+     ]
+    ],
+    "yukseklikler_m": [
+     1100,
+     1400,
+     1500,
+     1300,
+     1200,
+     1000
+    ],
+    "yari_genislik_km": 150,
+    "yas_myo": 430,
+    "dik_yan": 0
+   },
+   {
+    "ad": "Ulu Dağlar",
+    "enlem_boylam": [
+     [
+      56.233,
+      -37.517
+     ],
+     [
+      51.842,
+      -39.272
+     ],
+     [
+      47.451,
+      -37.956
+     ],
+     [
+      43.06,
+      -39.491
+     ],
+     [
+      38.67,
+      -38.394
+     ],
+     [
+      36.035,
+      -37.078
+     ]
+    ],
+    "piksel_16k": [
+     [
+      6702,
+      2023
+     ],
+     [
+      6641,
+      2178
+     ],
+     [
+      6687,
+      2333
+     ],
+     [
+      6633,
+      2487
+     ],
+     [
+      6672,
+      2642
+     ],
+     [
+      6718,
+      2734
+     ]
+    ],
+    "yukseklikler_m": [
+     900,
+     1150,
+     1250,
+     1100,
+     1000,
+     800
+    ],
+    "yari_genislik_km": 100,
+    "yas_myo": 1000,
+    "dik_yan": 0
+   },
+   {
+    "ad": "Köprü Dağları",
+    "enlem_boylam": [
+     [
+      31.644,
+      -44.535
+     ],
+     [
+      30.327,
+      -40.588
+     ],
+     [
+      28.571,
+      -37.078
+     ],
+     [
+      26.156,
+      -34.008
+     ]
+    ],
+    "piksel_16k": [
+     [
+      6455,
+      2889
+     ],
+     [
+      6594,
+      2935
+     ],
+     [
+      6718,
+      2997
+     ],
+     [
+      6826,
+      3082
+     ]
+    ],
+    "yukseklikler_m": [
+     2400,
+     3100,
+     2900,
+     1800
+    ],
+    "yari_genislik_km": 60,
+    "yas_myo": 50,
+    "dik_yan": 0
+   },
+   {
+    "ad": "Köz Masifleri",
+    "enlem_boylam": [
+     [
+      22.863,
+      -41.026
+     ],
+     [
+      20.667,
+      -35.763
+     ],
+     [
+      17.594,
+      -31.376
+     ],
+     [
+      15.837,
+      -26.113
+     ],
+     [
+      12.764,
+      -22.604
+     ],
+     [
+      9.69,
+      -17.34
+     ]
+    ],
+    "piksel_16k": [
+     [
+      6579,
+      3198
+     ],
+     [
+      6764,
+      3275
+     ],
+     [
+      6919,
+      3383
+     ],
+     [
+      7105,
+      3445
+     ],
+     [
+      7228,
+      3553
+     ],
+     [
+      7414,
+      3662
+     ]
+    ],
+    "yukseklikler_m": [
+     700,
+     950,
+     800,
+     900,
+     850,
+     650
+    ],
+    "yari_genislik_km": 160,
+    "yas_myo": 310,
+    "dik_yan": 0
+   },
+   {
+    "ad": "Sarı Sıradağları",
+    "enlem_boylam": [
+     [
+      22.204,
+      -10.673
+     ],
+     [
+      19.789,
+      -11.725
+     ],
+     [
+      16.715,
+      -12.383
+     ],
+     [
+      13.203,
+      -12.603
+     ],
+     [
+      10.129,
+      -12.383
+     ],
+     [
+      7.495,
+      -11.813
+     ]
+    ],
+    "piksel_16k": [
+     [
+      7649,
+      3221
+     ],
+     [
+      7612,
+      3306
+     ],
+     [
+      7589,
+      3414
+     ],
+     [
+      7581,
+      3538
+     ],
+     [
+      7589,
+      3646
+     ],
+     [
+      7609,
+      3739
+     ]
+    ],
+    "yukseklikler_m": [
+     1700,
+     2500,
+     3200,
+     3900,
+     3700,
+     2300
+    ],
+    "yari_genislik_km": 70,
+    "yas_myo": 0,
+    "dik_yan": 1
+   },
+   {
+    "ad": "Kanal Omzu (3)",
+    "enlem_boylam": [
+     [
+      22.643,
+      0.863
+     ],
+     [
+      19.789,
+      1.741
+     ],
+     [
+      16.276,
+      2.837
+     ],
+     [
+      13.203,
+      4.592
+     ]
+    ],
+    "piksel_16k": [
+     [
+      8056,
+      3206
+     ],
+     [
+      8087,
+      3306
+     ],
+     [
+      8126,
+      3430
+     ],
+     [
+      8187,
+      3538
+     ]
+    ],
+    "yukseklikler_m": [
+     1500,
+     2000,
+     1900,
+     1400
+    ],
+    "yari_genislik_km": 45,
+    "yas_myo": 15,
+    "dik_yan": -1
+   },
+   {
+    "ad": "Kanal Omzu (5)",
+    "enlem_boylam": [
+     [
+      21.106,
+      -4.839
+     ],
+     [
+      18.911,
+      -3.962
+     ],
+     [
+      16.935,
+      -3.523
+     ]
+    ],
+    "piksel_16k": [
+     [
+      7855,
+      3260
+     ],
+     [
+      7886,
+      3337
+     ],
+     [
+      7901,
+      3407
+     ]
+    ],
+    "yukseklikler_m": [
+     1100,
+     1300,
+     900
+    ],
+    "yari_genislik_km": 30,
+    "yas_myo": 15,
+    "dik_yan": 1
+   },
+   {
+    "ad": "Uzun Yarımada Sırtı",
+    "enlem_boylam": [
+     [
+      14.52,
+      -4.839
+     ],
+     [
+      12.852,
+      -1.549
+     ],
+     [
+      11.095,
+      1.96
+     ],
+     [
+      9.339,
+      5.908
+     ]
+    ],
+    "piksel_16k": [
+     [
+      7855,
+      3492
+     ],
+     [
+      7971,
+      3550
+     ],
+     [
+      8095,
+      3612
+     ],
+     [
+      8234,
+      3674
+     ]
+    ],
+    "yukseklikler_m": [
+     2200,
+     2700,
+     2400,
+     1600
+    ],
+    "yari_genislik_km": 28,
+    "yas_myo": 3,
+    "dik_yan": 0
+   },
+   {
+    "ad": "Doğu Yay Dağları",
+    "enlem_boylam": [
+     [
+      30.327,
+      24.769
+     ],
+     [
+      26.814,
+      22.576
+     ],
+     [
+      22.863,
+      21.041
+     ],
+     [
+      18.911,
+      21.128
+     ],
+     [
+      17.155,
+      20.821
+     ]
+    ],
+    "piksel_16k": [
+     [
+      8899,
+      2935
+     ],
+     [
+      8822,
+      3059
+     ],
+     [
+      8768,
+      3198
+     ],
+     [
+      8771,
+      3337
+     ],
+     [
+      8760,
+      3399
+     ]
+    ],
+    "yukseklikler_m": [
+     3000,
+     3900,
+     4200,
+     3600,
+     2800
+    ],
+    "yari_genislik_km": 70,
+    "yas_myo": 2,
+    "dik_yan": -1
+   },
+   {
+    "ad": "Kanca Yayı",
+    "enlem_boylam": [
+     [
+      26.595,
+      18.628
+     ],
+     [
+      25.278,
+      19.593
+     ],
+     [
+      24.707,
+      20.909
+     ]
+    ],
+    "piksel_16k": [
+     [
+      8682,
+      3067
+     ],
+     [
+      8716,
+      3113
+     ],
+     [
+      8763,
+      3133
+     ]
+    ],
+    "yukseklikler_m": [
+     1600,
+     2100,
+     1500
+    ],
+    "yari_genislik_km": 18,
+    "yas_myo": 1,
+    "dik_yan": 0
+   },
+   {
+    "ad": "Güneydoğu Yay Dağları",
+    "enlem_boylam": [
+     [
+      14.959,
+      22.576
+     ],
+     [
+      11.007,
+      21.26
+     ],
+     [
+      7.056,
+      19.593
+     ],
+     [
+      3.762,
+      18.628
+     ]
+    ],
+    "piksel_16k": [
+     [
+      8822,
+      3476
+     ],
+     [
+      8775,
+      3615
+     ],
+     [
+      8716,
+      3754
+     ],
+     [
+      8682,
+      3870
+     ]
+    ],
+    "yukseklikler_m": [
+     2800,
+     3300,
+     2600,
+     1600
+    ],
+    "yari_genislik_km": 35,
+    "yas_myo": 1,
+    "dik_yan": 0
+   },
+   {
+    "ad": "Ada Omurgası",
+    "enlem_boylam": [
+     [
+      31.644,
+      -17.998
+     ],
+     [
+      33.313,
+      -13.831
+     ],
+     [
+      32.742,
+      -8.567
+     ],
+     [
+      29.668,
+      -5.409
+     ]
+    ],
+    "piksel_16k": [
+     [
+      7391,
+      2889
+     ],
+     [
+      7538,
+      2830
+     ],
+     [
+      7723,
+      2850
+     ],
+     [
+      7835,
+      2958
+     ]
+    ],
+    "yukseklikler_m": [
+     1600,
+     2300,
+     2100,
+     1500
+    ],
+    "yari_genislik_km": 35,
+    "yas_myo": 8,
+    "dik_yan": 0
+   },
+   {
+    "ad": "1 İç Deniz Omzu",
+    "enlem_boylam": [
+     [
+      41.085,
+      -19.314
+     ],
+     [
+      37.352,
+      -20.323
+     ],
+     [
+      33.401,
+      -21.288
+     ]
+    ],
+    "piksel_16k": [
+     [
+      7344,
+      2557
+     ],
+     [
+      7309,
+      2688
+     ],
+     [
+      7275,
+      2827
+     ]
+    ],
+    "yukseklikler_m": [
+     1200,
+     1500,
+     1100
+    ],
+    "yari_genislik_km": 50,
+    "yas_myo": 110,
+    "dik_yan": 1
+   },
+   {
+    "ad": "Doğu Düğümü",
+    "enlem_boylam": [
+     [
+      36.474,
+      30.033
+     ],
+     [
+      34.718,
+      33.542
+     ],
+     [
+      34.279,
+      37.051
+     ]
+    ],
+    "piksel_16k": [
+     [
+      9085,
+      2719
+     ],
+     [
+      9208,
+      2781
+     ],
+     [
+      9332,
+      2796
+     ]
+    ],
+    "yukseklikler_m": [
+     5200,
+     5800,
+     4200
+    ],
+    "yari_genislik_km": 50,
+    "yas_myo": 0,
+    "dik_yan": 0
+   }
+  ],
+  "platolar": [
+   {
+    "ad": "Mor Yaylası",
+    "enlem_boylam": [
+     [
+      40.953,
+      6.346
+     ],
+     [
+      44.026,
+      7.662
+     ],
+     [
+      45.431,
+      16.874
+     ],
+     [
+      44.553,
+      25.646
+     ],
+     [
+      41.743,
+      33.103
+     ],
+     [
+      38.67,
+      33.98
+     ],
+     [
+      36.913,
+      31.787
+     ],
+     [
+      38.889,
+      21.26
+     ],
+     [
+      41.085,
+      12.487
+     ]
+    ],
+    "piksel_16k": [
+     [
+      8249,
+      2561
+     ],
+     [
+      8296,
+      2453
+     ],
+     [
+      8621,
+      2404
+     ],
+     [
+      8930,
+      2435
+     ],
+     [
+      9193,
+      2533
+     ],
+     [
+      9224,
+      2642
+     ],
+     [
+      9146,
+      2703
+     ],
+     [
+      8775,
+      2634
+     ],
+     [
+      8466,
+      2557
+     ]
+    ],
+    "yukseklik_bati_dogu_m": [
+     3900,
+     4700
+    ]
+   },
+   {
+    "ad": "Kum Havzası",
+    "enlem_boylam": [
+     [
+      46.134,
+      3.715
+     ],
+     [
+      49.208,
+      5.03
+     ],
+     [
+      50.525,
+      8.978
+     ],
+     [
+      51.183,
+      14.68
+     ],
+     [
+      50.525,
+      20.383
+     ],
+     [
+      49.866,
+      24.33
+     ],
+     [
+      47.012,
+      26.304
+     ],
+     [
+      46.354,
+      22.137
+     ],
+     [
+      46.793,
+      16.874
+     ],
+     [
+      45.695,
+      11.61
+     ],
+     [
+      45.036,
+      7.224
+     ]
+    ],
+    "piksel_16k": [
+     [
+      8157,
+      2379
+     ],
+     [
+      8203,
+      2271
+     ],
+     [
+      8342,
+      2224
+     ],
+     [
+      8543,
+      2201
+     ],
+     [
+      8744,
+      2224
+     ],
+     [
+      8884,
+      2248
+     ],
+     [
+      8953,
+      2348
+     ],
+     [
+      8806,
+      2371
+     ],
+     [
+      8621,
+      2356
+     ],
+     [
+      8435,
+      2394
+     ],
+     [
+      8280,
+      2418
+     ]
+    ],
+    "yukseklik_bati_dogu_m": [
+     1150,
+     1250
+    ]
+   },
+   {
+    "ad": "Kızıl Basamaklar",
+    "enlem_boylam": [
+     [
+      27.253,
+      5.908
+     ],
+     [
+      29.01,
+      9.417
+     ],
+     [
+      28.571,
+      14.68
+     ],
+     [
+      25.497,
+      17.751
+     ],
+     [
+      21.106,
+      17.751
+     ],
+     [
+      15.837,
+      16.435
+     ],
+     [
+      11.446,
+      12.487
+     ],
+     [
+      10.568,
+      8.978
+     ],
+     [
+      13.642,
+      5.908
+     ],
+     [
+      18.911,
+      4.592
+     ],
+     [
+      23.741,
+      5.03
+     ]
+    ],
+    "piksel_16k": [
+     [
+      8234,
+      3043
+     ],
+     [
+      8358,
+      2982
+     ],
+     [
+      8543,
+      2997
+     ],
+     [
+      8651,
+      3105
+     ],
+     [
+      8651,
+      3260
+     ],
+     [
+      8605,
+      3445
+     ],
+     [
+      8466,
+      3600
+     ],
+     [
+      8342,
+      3631
+     ],
+     [
+      8234,
+      3522
+     ],
+     [
+      8187,
+      3337
+     ],
+     [
+      8203,
+      3167
+     ]
+    ],
+    "yukseklik_bati_dogu_m": [
+     900,
+     1100
+    ]
+   },
+   {
+    "ad": "Kuzey Tuzakları",
+    "enlem_boylam": [
+     [
+      61.063,
+      5.908
+     ],
+     [
+      62.6,
+      10.294
+     ],
+     [
+      61.941,
+      15.996
+     ],
+     [
+      62.38,
+      19.505
+     ],
+     [
+      59.307,
+      21.26
+     ],
+     [
+      55.794,
+      20.383
+     ],
+     [
+      54.038,
+      16.874
+     ],
+     [
+      54.477,
+      12.487
+     ],
+     [
+      53.598,
+      8.978
+     ],
+     [
+      56.233,
+      6.346
+     ]
+    ],
+    "piksel_16k": [
+     [
+      8234,
+      1853
+     ],
+     [
+      8389,
+      1799
+     ],
+     [
+      8590,
+      1823
+     ],
+     [
+      8713,
+      1807
+     ],
+     [
+      8775,
+      1915
+     ],
+     [
+      8744,
+      2039
+     ],
+     [
+      8621,
+      2101
+     ],
+     [
+      8466,
+      2085
+     ],
+     [
+      8342,
+      2116
+     ],
+     [
+      8249,
+      2023
+     ]
+    ],
+    "yukseklik_bati_dogu_m": [
+     1100,
+     1300
+    ]
+   },
+   {
+    "ad": "Köz Yaylası",
+    "enlem_boylam": [
+     [
+      23.302,
+      -37.956
+     ],
+     [
+      25.497,
+      -22.604
+     ],
+     [
+      21.106,
+      -16.024
+     ],
+     [
+      10.129,
+      -16.024
+     ],
+     [
+      7.934,
+      -29.183
+     ],
+     [
+      14.52,
+      -37.956
+     ]
+    ],
+    "piksel_16k": [
+     [
+      6687,
+      3182
+     ],
+     [
+      7228,
+      3105
+     ],
+     [
+      7460,
+      3260
+     ],
+     [
+      7460,
+      3646
+     ],
+     [
+      6996,
+      3723
+     ],
+     [
+      6687,
+      3492
+     ]
+    ],
+    "yukseklik_bati_dogu_m": [
+     650,
+     750
+    ]
+   }
+  ],
+  "ovalar": [
+   {
+    "ad": "Mor Ön Ovası",
+    "enlem_boylam": [
+     [
+      36.913,
+      3.057
+     ],
+     [
+      38.757,
+      12.487
+     ],
+     [
+      36.474,
+      21.26
+     ],
+     [
+      33.752,
+      30.033
+     ],
+     [
+      30.766,
+      26.524
+     ],
+     [
+      31.425,
+      16.874
+     ],
+     [
+      33.181,
+      8.101
+     ],
+     [
+      34.279,
+      3.276
+     ]
+    ],
+    "piksel_16k": [
+     [
+      8133,
+      2703
+     ],
+     [
+      8466,
+      2639
+     ],
+     [
+      8775,
+      2719
+     ],
+     [
+      9085,
+      2815
+     ],
+     [
+      8961,
+      2920
+     ],
+     [
+      8621,
+      2897
+     ],
+     [
+      8311,
+      2835
+     ],
+     [
+      8141,
+      2796
+     ]
+    ],
+    "hedef_yukseklik_m": 90
+   },
+   {
+    "ad": "Sarı Ön Havzası",
+    "enlem_boylam": [
+     [
+      21.106,
+      -9.883
+     ],
+     [
+      20.667,
+      -7.471
+     ],
+     [
+      14.52,
+      -6.593
+     ],
+     [
+      7.934,
+      -7.471
+     ],
+     [
+      7.407,
+      -11.111
+     ],
+     [
+      16.715,
+      -11.287
+     ]
+    ],
+    "piksel_16k": [
+     [
+      7677,
+      3260
+     ],
+     [
+      7762,
+      3275
+     ],
+     [
+      7793,
+      3492
+     ],
+     [
+      7762,
+      3723
+     ],
+     [
+      7634,
+      3742
+     ],
+     [
+      7627,
+      3414
+     ]
+    ],
+    "hedef_yukseklik_m": 140
+   },
+   {
+    "ad": "Batı Kıyı Ovası (1)",
+    "enlem_boylam": [
+     [
+      45.256,
+      -41.903
+     ],
+     [
+      51.842,
+      -39.71
+     ],
+     [
+      54.916,
+      -38.833
+     ],
+     [
+      42.182,
+      -40.149
+     ],
+     [
+      42.182,
+      -41.903
+     ]
+    ],
+    "piksel_16k": [
+     [
+      6548,
+      2410
+     ],
+     [
+      6625,
+      2178
+     ],
+     [
+      6656,
+      2070
+     ],
+     [
+      6610,
+      2518
+     ],
+     [
+      6548,
+      2518
+     ]
+    ],
+    "hedef_yukseklik_m": 60
+   }
+  ],
+  "goller": [
+   {
+    "ad": "Derin Göl",
+    "enlem_boylam": [
+     [
+      50.305,
+      25.866
+     ],
+     [
+      53.818,
+      27.839
+     ],
+     [
+      57.331,
+      30.033
+     ],
+     [
+      59.965,
+      32.445
+     ]
+    ],
+    "piksel_16k": [
+     [
+      8938,
+      2232
+     ],
+     [
+      9007,
+      2108
+     ],
+     [
+      9085,
+      1985
+     ],
+     [
+      9170,
+      1892
+     ]
+    ],
+    "yari_genislik_px": 7,
+    "su_seviyesi_m": 450
+   },
+   {
+    "ad": "Kum Gölü",
+    "enlem_boylam": [
+     [
+      47.671,
+      23.892
+     ],
+     [
+      47.232,
+      25.208
+     ]
+    ],
+    "piksel_16k": [
+     [
+      8868,
+      2325
+     ],
+     [
+      8914,
+      2340
+     ]
+    ],
+    "yari_genislik_px": 9,
+    "su_seviyesi_m": 1080
+   },
+   {
+    "ad": "Yayla Gölü",
+    "enlem_boylam": [
+     [
+      44.378,
+      17.751
+     ],
+     [
+      44.465,
+      19.944
+     ]
+    ],
+    "piksel_16k": [
+     [
+      8651,
+      2441
+     ],
+     [
+      8729,
+      2438
+     ]
+    ],
+    "yari_genislik_px": 7,
+    "su_seviyesi_m": 4550
+   },
+   {
+    "ad": "Kuzey Yayla Gölü",
+    "enlem_boylam": [
+     [
+      43.412,
+      12.487
+     ],
+     [
+      43.587,
+      14.022
+     ]
+    ],
+    "piksel_16k": [
+     [
+      8466,
+      2475
+     ],
+     [
+      8520,
+      2469
+     ]
+    ],
+    "yari_genislik_px": 5,
+    "su_seviyesi_m": 4600
+   }
+  ],
+  "volkanlar": {
+   "enlem_boylam": [
+    [
+     28.571,
+     23.672
+    ],
+    [
+     25.497,
+     22.137
+    ],
+    [
+     21.765,
+     21.26
+    ],
+    [
+     18.472,
+     21.26
+    ],
+    [
+     25.278,
+     19.725
+    ],
+    [
+     13.642,
+     21.918
+    ],
+    [
+     9.69,
+     20.821
+    ],
+    [
+     5.958,
+     19.286
+    ],
+    [
+     24.619,
+     -10.76
+    ],
+    [
+     16.276,
+     0.425
+    ],
+    [
+     19.35,
+     -11.199
+    ],
+    [
+     14.52,
+     -11.989
+    ]
+   ],
+   "piksel_16k": [
+    [
+     8860,
+     2997
+    ],
+    [
+     8806,
+     3105
+    ],
+    [
+     8775,
+     3237
+    ],
+    [
+     8775,
+     3352
+    ],
+    [
+     8721,
+     3113
+    ],
+    [
+     8798,
+     3522
+    ],
+    [
+     8760,
+     3662
+    ],
+    [
+     8706,
+     3793
+    ],
+    [
+     7646,
+     3136
+    ],
+    [
+     8040,
+     3430
+    ],
+    [
+     7631,
+     3322
+    ],
+    [
+     7603,
+     3492
+    ]
+   ]
+  },
+  "hendekler": [
+   {
+    "ad": "Doğu Hendeği",
+    "enlem_boylam": [
+     [
+      31.644,
+      26.524
+     ],
+     [
+      25.497,
+      24.769
+     ],
+     [
+      18.911,
+      23.892
+     ],
+     [
+      12.325,
+      24.769
+     ],
+     [
+      4.421,
+      26.524
+     ]
+    ],
+    "piksel_16k": [
+     [
+      8961,
+      2889
+     ],
+     [
+      8899,
+      3105
+     ],
+     [
+      8868,
+      3337
+     ],
+     [
+      8899,
+      3569
+     ],
+     [
+      8961,
+      3847
+     ]
+    ],
+    "derinlik_m": -7200,
+    "yari_genislik_km": 60
+   },
+   {
+    "ad": "Ada Hendeği",
+    "enlem_boylam": [
+     [
+      22.204,
+      -17.779
+     ],
+     [
+      21.765,
+      -12.954
+     ],
+     [
+      23.302,
+      -6.813
+     ],
+     [
+      26.375,
+      -2.426
+     ]
+    ],
+    "piksel_16k": [
+     [
+      7399,
+      3221
+     ],
+     [
+      7569,
+      3237
+     ],
+     [
+      7785,
+      3182
+     ],
+     [
+      7940,
+      3074
+     ]
+    ],
+    "derinlik_m": -3600,
+    "yari_genislik_km": 40
+   }
+  ],
+  "havzalar": [
+   {
+    "ad": "Doğu İç Deniz",
+    "enlem_boylam": [
+     [
+      38.67,
+      -5.935
+     ],
+     [
+      36.474,
+      1.521
+     ],
+     [
+      30.766,
+      4.592
+     ],
+     [
+      25.497,
+      2.837
+     ],
+     [
+      24.18,
+      -2.865
+     ],
+     [
+      29.888,
+      -5.058
+     ]
+    ],
+    "piksel_16k": [
+     [
+      7816,
+      2642
+     ],
+     [
+      8079,
+      2719
+     ],
+     [
+      8187,
+      2920
+     ],
+     [
+      8126,
+      3105
+     ],
+     [
+      7924,
+      3152
+     ],
+     [
+      7847,
+      2951
+     ]
+    ],
+    "derinlik_m": -3000
+   },
+   {
+    "ad": "Batı İç Deniz",
+    "enlem_boylam": [
+     [
+      29.01,
+      -31.376
+     ],
+     [
+      27.253,
+      -21.726
+     ],
+     [
+      23.741,
+      -18.217
+     ],
+     [
+      25.497,
+      -24.797
+     ]
+    ],
+    "piksel_16k": [
+     [
+      6919,
+      2982
+     ],
+     [
+      7259,
+      3043
+     ],
+     [
+      7383,
+      3167
+     ],
+     [
+      7151,
+      3105
+     ]
+    ],
+    "derinlik_m": -2200
+   },
+   {
+    "ad": "Kanal Kuzey",
+    "enlem_boylam": [
+     [
+      23.302,
+      -3.742
+     ],
+     [
+      22.863,
+      1.083
+     ],
+     [
+      17.594,
+      1.96
+     ],
+     [
+      17.155,
+      -1.549
+     ]
+    ],
+    "piksel_16k": [
+     [
+      7894,
+      3182
+     ],
+     [
+      8064,
+      3198
+     ],
+     [
+      8095,
+      3383
+     ],
+     [
+      7971,
+      3399
+     ]
+    ],
+    "derinlik_m": -2600
+   }
+  ],
+  "parca_cizgileri": {
+   "mavi": {
+    "enlem_boylam": [
+     [
+      65.015,
+      -9.444
+     ],
+     [
+      56.233,
+      -9.225
+     ],
+     [
+      47.451,
+      -9.006
+     ],
+     [
+      38.67,
+      -8.874
+     ]
+    ],
+    "piksel_16k": [
+     [
+      7692,
+      1714
+     ],
+     [
+      7700,
+      2023
+     ],
+     [
+      7708,
+      2333
+     ],
+     [
+      7713,
+      2642
+     ]
+    ]
+   },
+   "mor": {
+    "enlem_boylam": [
+     [
+      38.011,
+      2.837
+     ],
+     [
+      40.206,
+      5.469
+     ],
+     [
+      39.899,
+      12.487
+     ],
+     [
+      37.44,
+      21.26
+     ],
+     [
+      34.718,
+      30.91
+     ]
+    ],
+    "piksel_16k": [
+     [
+      8126,
+      2665
+     ],
+     [
+      8218,
+      2588
+     ],
+     [
+      8466,
+      2598
+     ],
+     [
+      8775,
+      2685
+     ],
+     [
+      9116,
+      2781
+     ]
+    ]
+   },
+   "sari": {
+    "enlem_boylam": [
+     [
+      24.18,
+      -9.444
+     ],
+     [
+      22.643,
+      -10.102
+     ],
+     [
+      20.887,
+      -11.418
+     ],
+     [
+      18.472,
+      -12.296
+     ],
+     [
+      15.398,
+      -12.734
+     ],
+     [
+      12.325,
+      -12.866
+     ],
+     [
+      10.129,
+      -12.603
+     ],
+     [
+      6.617,
+      -11.857
+     ],
+     [
+      3.543,
+      -11.418
+     ]
+    ],
+    "piksel_16k": [
+     [
+      7692,
+      3152
+     ],
+     [
+      7669,
+      3206
+     ],
+     [
+      7623,
+      3267
+     ],
+     [
+      7592,
+      3352
+     ],
+     [
+      7576,
+      3461
+     ],
+     [
+      7572,
+      3569
+     ],
+     [
+      7581,
+      3646
+     ],
+     [
+      7607,
+      3770
+     ],
+     [
+      7623,
+      3878
+     ]
+    ]
+   },
+   "yesil": {
+    "enlem_boylam": [
+     [
+      16.057,
+      -4.62
+     ],
+     [
+      15.31,
+      -5.146
+     ],
+     [
+      14.52,
+      -5.716
+     ],
+     [
+      13.203,
+      -5.804
+     ],
+     [
+      11.666,
+      -5.277
+     ],
+     [
+      10.349,
+      -4.4
+     ],
+     [
+      9.031,
+      -3.304
+     ],
+     [
+      8.373,
+      -2.865
+     ]
+    ],
+    "piksel_16k": [
+     [
+      7863,
+      3437
+     ],
+     [
+      7844,
+      3464
+     ],
+     [
+      7824,
+      3492
+     ],
+     [
+      7821,
+      3538
+     ],
+     [
+      7839,
+      3592
+     ],
+     [
+      7870,
+      3638
+     ],
+     [
+      7909,
+      3685
+     ],
+     [
+      7924,
+      3708
+     ]
+    ]
+   },
+   "serit": {
+    "enlem_boylam": [
+     [
+      42.182,
+      1.96
+     ],
+     [
+      45.036,
+      7.224
+     ],
+     [
+      46.354,
+      16.874
+     ],
+     [
+      45.475,
+      25.646
+     ],
+     [
+      42.402,
+      34.419
+     ],
+     [
+      40.426,
+      42.753
+     ]
+    ],
+    "piksel_16k": [
+     [
+      8095,
+      2518
+     ],
+     [
+      8280,
+      2418
+     ],
+     [
+      8621,
+      2371
+     ],
+     [
+      8930,
+      2402
+     ],
+     [
+      9239,
+      2510
+     ],
+     [
+      9533,
+      2580
+     ]
+    ]
+   },
+   "kopru": {
+    "enlem_boylam": [
+     [
+      32.522,
+      -44.535
+     ],
+     [
+      30.327,
+      -40.588
+     ],
+     [
+      29.668,
+      -37.078
+     ]
+    ],
+    "piksel_16k": [
+     [
+      6455,
+      2858
+     ],
+     [
+      6594,
+      2935
+     ],
+     [
+      6718,
+      2958
+     ]
+    ]
+   }
+  }
+ }
+}

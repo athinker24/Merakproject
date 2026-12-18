@@ -1,0 +1,353 @@
+{
+ "_not": "alt_bloklar_8k.png değerleri 'kimlik'. Şematik bloklar (61, 62, 64) rasterde yok, yalnız geri kurguda.",
+ "bloklar": [
+  {
+   "anahtar": "ak",
+   "kimlik": 11,
+   "ad": "Ak Kalkan çekirdeği",
+   "ust_parca": "1",
+   "dogum_myo": 3400,
+   "birlesme_myo": 3400,
+   "bugunku_levha": "Kuzey Levhası",
+   "dayanak": "3400 Ak Kalkan çekirdeği",
+   "sinir_guveni": "seçimim: Ak Kalkan etiketi (y≈300) ile 1'in orta kesimi arası, y≈470",
+   "goreli_konum": []
+  },
+  {
+   "anahtar": "ak_guney",
+   "kimlik": 12,
+   "ad": "Ak güney eklentisi",
+   "ust_parca": "1",
+   "dogum_myo": 1950,
+   "birlesme_myo": 1850,
+   "bugunku_levha": "Kuzey Levhası",
+   "dayanak": "1850 Ak Kalkan güney eklentisi",
+   "sinir_guveni": "seçimim: 1'in orta ve güney kesimi",
+   "goreli_konum": [
+    [
+     1850,
+     0,
+     0
+    ],
+    [
+     1900,
+     0,
+     -600
+    ],
+    [
+     1950,
+     0,
+     -1000
+    ]
+   ]
+  },
+  {
+   "anahtar": "ulu",
+   "kimlik": 13,
+   "ad": "Ulu kuşağı (Batı Kıtası'nın 1'e kaynaşmış kenarı)",
+   "ust_parca": "1",
+   "dogum_myo": 1300,
+   "birlesme_myo": 1100,
+   "bugunku_levha": "Kuzey Levhası",
+   "dayanak": "1300 Batı Kıtası yaklaşır; 1100 Ulu Dağlar orojeni",
+   "sinir_guveni": "seçimim: Ulu Dağlar çizgisinin 30 çerçeve px (~150 km) doğusuna kadar",
+   "goreli_konum": "Batı Kıtası ile birlikte"
+  },
+  {
+   "anahtar": "ata_ofiyolit",
+   "kimlik": 14,
+   "ad": "Ata ofiyolit dilimi",
+   "ust_parca": "1",
+   "dogum_myo": 490,
+   "birlesme_myo": 490,
+   "bugunku_levha": "Kuzey Levhası",
+   "dayanak": "490 Ata ofiyoliti",
+   "sinir_guveni": "seçimim: mavi çizginin batısında ~70 km",
+   "goreli_konum": []
+  },
+  {
+   "anahtar": "boz",
+   "kimlik": 22,
+   "ad": "Boz Kalkan",
+   "ust_parca": "2",
+   "dogum_myo": 3100,
+   "birlesme_myo": 3100,
+   "bugunku_levha": "Kuzey Levhası",
+   "dayanak": "3100 Boz Kalkan",
+   "sinir_guveni": "2'nin kalanı: kuzey, batı kolu ve doğu",
+   "goreli_konum": []
+  },
+  {
+   "anahtar": "kir",
+   "kimlik": 21,
+   "ad": "Kır Çekirdeği",
+   "ust_parca": "2",
+   "dogum_myo": 2700,
+   "birlesme_myo": 2000,
+   "bugunku_levha": "Kuzey Levhası",
+   "dayanak": "2000 Kaynak dikişi",
+   "sinir_guveni": "Kaynak Sırası (x≈952) doğusu, Uzak Sıra çizgisi (dosyada) güneyi, Derin Göl yarığı batısı (x≈1690, seçimim)",
+   "goreli_konum": [
+    [
+     2000,
+     0,
+     0
+    ],
+    [
+     2050,
+     0,
+     -500
+    ],
+    [
+     2100,
+     0,
+     -1200
+    ],
+    [
+     2400,
+     0,
+     -2500
+    ],
+    [
+     2700,
+     300,
+     -3500
+    ]
+   ]
+  },
+  {
+   "anahtar": "bati_ek",
+   "kimlik": 23,
+   "ad": "Batı eklentileri (Mavi yayı ve mikro kıtası)",
+   "ust_parca": "2",
+   "dogum_myo": 500,
+   "birlesme_myo": 445,
+   "bugunku_levha": "Kuzey Levhası",
+   "dayanak": "500 Ata dalması başlar; 470 Yay eklenmesi; 445 Mikro kıta eklenmesi",
+   "sinir_guveni": "seçimim: Mavi dikişinin ~370 km doğusuna kadar",
+   "goreli_konum": [
+    [
+     445,
+     0,
+     0
+    ],
+    [
+     470,
+     -500,
+     0
+    ],
+    [
+     500,
+     -1100,
+     50
+    ]
+   ]
+  },
+  {
+   "anahtar": "kacis",
+   "kimlik": 24,
+   "ad": "Kaçış Bloğu",
+   "ust_parca": "2",
+   "dogum_myo": 3100,
+   "birlesme_myo": 3100,
+   "bugunku_levha": "Kaçış Bloğu",
+   "dayanak": "26 Kaçış Bloğu",
+   "sinir_guveni": "seçimim: 2'nin GD köşesi (x>1830, y>395 çerçeve px)",
+   "goreli_konum": []
+  },
+  {
+   "anahtar": "kizil",
+   "kimlik": 41,
+   "ad": "Kızıl Kalkan çekirdeği",
+   "ust_parca": "3",
+   "dogum_myo": 2900,
+   "birlesme_myo": 2900,
+   "bugunku_levha": "Doğu Dil Levhası",
+   "dayanak": "2900 Kızıl Kalkan; 66 Kızıl Basamaklar örtüsü",
+   "sinir_guveni": "çizgi dosyada (Kızıl Basamaklar platosu)",
+   "goreli_konum": []
+  },
+  {
+   "anahtar": "kizil_kenar",
+   "kimlik": 42,
+   "ad": "Kızıl kenar orojeni",
+   "ust_parca": "3",
+   "dogum_myo": 1800,
+   "birlesme_myo": 1800,
+   "bugunku_levha": "Doğu Dil Levhası",
+   "dayanak": "1800 Kızıl kenar orojeni",
+   "sinir_guveni": "çekirdek dışı kalan",
+   "goreli_konum": []
+  },
+  {
+   "anahtar": "yeni_mor_ofiyolit",
+   "kimlik": 43,
+   "ad": "Yeni Mor ofiyolit dilimi",
+   "ust_parca": "3",
+   "dogum_myo": 70,
+   "birlesme_myo": 70,
+   "bugunku_levha": "Doğu Dil Levhası",
+   "dayanak": "70 Yeni Mor ofiyolitleri",
+   "sinir_guveni": "seçimim: 3'ün kuzey kenarında ~60 km",
+   "goreli_konum": []
+  },
+  {
+   "anahtar": "yay_temeli",
+   "kimlik": 51,
+   "ad": "Kuzey yay temeli (Güney yayı)",
+   "ust_parca": "4",
+   "dogum_myo": 400,
+   "birlesme_myo": 370,
+   "bugunku_levha": "Kuzey Levhası",
+   "dayanak": "370 Güney yayı eklenir",
+   "sinir_guveni": "Köz Masifleri dikişinin (dosyada) kuzeyi",
+   "goreli_konum": [
+    [
+     370,
+     0,
+     0
+    ],
+    [
+     385,
+     0,
+     -500
+    ],
+    [
+     400,
+     100,
+     -1000
+    ]
+   ]
+  },
+  {
+   "anahtar": "koz",
+   "kimlik": 52,
+   "ad": "Köz mikro kıtası",
+   "ust_parca": "4",
+   "dogum_myo": 400,
+   "birlesme_myo": 345,
+   "bugunku_levha": "Kuzey Levhası",
+   "dayanak": "345 Köz mikro kıtası",
+   "sinir_guveni": "dikişin güneyi",
+   "goreli_konum": [
+    [
+     345,
+     0,
+     0
+    ],
+    [
+     360,
+     0,
+     -700
+    ],
+    [
+     400,
+     200,
+     -1800
+    ]
+   ]
+  },
+  {
+   "anahtar": "koz_ofiyolit",
+   "kimlik": 53,
+   "ad": "Köz ofiyolit kuşağı",
+   "ust_parca": "4",
+   "dogum_myo": 335,
+   "birlesme_myo": 335,
+   "bugunku_levha": "Kuzey Levhası",
+   "dayanak": "335 Köz ofiyolitleri",
+   "sinir_guveni": "dikiş boyunca ±75 km (genişlik seçimim)",
+   "goreli_konum": []
+  },
+  {
+   "anahtar": "serit",
+   "kimlik": 3,
+   "ad": "İnce Şerit",
+   "ust_parca": "serit",
+   "dogum_myo": 400,
+   "birlesme_myo": 400,
+   "bugunku_levha": "Kuzey Levhası",
+   "dayanak": "270 kopar, 210 2'ye yapışır",
+   "sinir_guveni": "parça sınırı (sahibin çizgisi)",
+   "goreli_konum": []
+  },
+  {
+   "anahtar": "orta",
+   "kimlik": 6,
+   "ad": "Orta Blok (5)",
+   "ust_parca": "5",
+   "dogum_myo": 400,
+   "birlesme_myo": 400,
+   "bugunku_levha": "Orta Blok",
+   "dayanak": "150 Doğu Parça ile kopar, 22 3'ten ayrılır",
+   "sinir_guveni": "parça sınırı (sahibin çizgisi)",
+   "goreli_konum": []
+  },
+  {
+   "anahtar": "ada",
+   "kimlik": 7,
+   "ad": "Ada Bloğu (6)",
+   "ust_parca": "6",
+   "dogum_myo": 370,
+   "birlesme_myo": 370,
+   "bugunku_levha": "Ada Bloğu",
+   "dayanak": "370 yay temelinin parçası, 18 4'ten kopar",
+   "sinir_guveni": "parça sınırı (sahibin çizgisi)",
+   "goreli_konum": []
+  },
+  {
+   "anahtar": "uzun",
+   "kimlik": 8,
+   "ad": "Uzun Yarımada Bloğu (7)",
+   "ust_parca": "7",
+   "dogum_myo": 400,
+   "birlesme_myo": 400,
+   "bugunku_levha": "Uzun Yarımada Bloğu",
+   "dayanak": "40 5'e çarpar, 20 kanal fayıyla kesilir",
+   "sinir_guveni": "parça sınırı (sahibin çizgisi)",
+   "goreli_konum": []
+  },
+  {
+   "anahtar": "kopru",
+   "kimlik": 9,
+   "ad": "Köprü Kıstağı",
+   "ust_parca": "kopru",
+   "dogum_myo": 3,
+   "birlesme_myo": 3,
+   "bugunku_levha": "Kuzey Levhası",
+   "dayanak": "3 Köprü Kıstağı kapanır",
+   "sinir_guveni": "parça sınırı (sahibin çizgisi)",
+   "goreli_konum": []
+  },
+  {
+   "anahtar": "bati_kita",
+   "kimlik": 61,
+   "ad": "Batı Kıtası (bugün batık Batı Platosu)",
+   "ust_parca": null,
+   "dogum_myo": 1300,
+   "bugunku_levha": "Batı Okyanusu Levhası",
+   "dayanak": "1100 Ulu orojeni, 195 Batı yarığı",
+   "sinir_guveni": "şematik (bugün karası yok)"
+  },
+  {
+   "anahtar": "guney_kita",
+   "kimlik": 62,
+   "ad": "Güney Kıtası (bugün çoğu batık)",
+   "ust_parca": null,
+   "dogum_myo": 2900,
+   "bugunku_levha": "Güney Okyanusu Levhası",
+   "dayanak": "320 Güney Kıtası çarpışması, 160 Güney Okyanusu açılır",
+   "sinir_guveni": "şematik (bugün karası yok)"
+  },
+  {
+   "anahtar": "esik",
+   "kimlik": 64,
+   "ad": "Eşik Bloğu (çoğu sığ deniz altında)",
+   "ust_parca": null,
+   "dogum_myo": 25,
+   "bugunku_levha": "Eşik Bloğu",
+   "dayanak": "25 Eşik Bloğu kopar",
+   "sinir_guveni": "seçimim: notlar/MIKRO_LEVHA_ONERISI.md kutusu"
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 """Atlas (dunyam-atlas-mobil) için TAM tektonik tarih paketi: 3400 MYÖ'den bugüne dönemler, olaylar, katı parça hareketleri, parça ana hatlarının geçmişteki konumları,
-kuşaklar ve diğer şekiller. Atlas deposuna dokunmaz. Çıktı: atlas_tektonik_tam/
+kuşaklar ve diğer şekiller. Atlas deposuna dokunmaz. Eski çıktısı atlas_tektonik_tam/ kaldırıldı; bugün tektonik_son.py yalnız parca_kimligi() ve sekiller() işlevlerini kullanır.
   tarih.json           dönemler, olaylar, bugünkü levhalar, hareket anahtar kareleri, kuşaklar, platolar, ovalar, göller, volkanlar, hendekler (hepsi enlem boylam ve 16k piksel)
   parcalar_8k.png      8000 × 3859, parça kimliği (1 kuzeybatı, 2 kuzeydoğu, 3 ince şerit, 4 doğu dil, 5 güneybatı, 6 güney orta, 7 ada, 8 uzun yarımada, 9 Köprü Kıstağı)
   parca_gecmis.geojson her parçanın ana hattı, her yaş için (enlem boylam, WGS84 düz eşit dikdörtgen tuval), katı dönüşümle
@@ -25,7 +25,8 @@ ADLAR = {"1": "Kuzeybatı (Ak Kalkan çevresi)", "2": "Kuzeydoğu (Boz Kalkan, K
 KIMLIK = {"1": 1, "2": 2, "serit": 3, "3": 4, "4": 5, "5": 6, "6": 7, "7": 8, "kopru": 9}
 
 
-def main():
+def parca_kimligi(yol16k):
+    """8000 × 3859 parça kimliği (16k kıyısına uydurulmuş; batıdaki eski köprü artığı 4'e, Köprü Kıstağı 9). Döner: kimlik, lab, adlar."""
     ileri, geri = kayit(H16, W16)
     ksx, ksy = 3808 / O.GEN, 2914 / O.YUK
     def cerceve_16k(x, y):                                   # 2000 × 1530 çerçeve (4 km/piksel) → 16k piksel (x, y)
@@ -48,7 +49,7 @@ def main():
     fy = np.clip(np.round(my / ksy).astype(int), 0, O.YUK - 1); fx = np.clip(np.round(mx / ksx).astype(int), 0, O.GEN - 1)
     L = lab[fy, fx]; ic = (my >= 0) & (my < 2914) & (mx >= 0) & (mx < 3808)
     # yalnız kara: 16k maskesi
-    A = np.asarray(Image.open(sys.argv[1])).astype(np.int32)
+    A = np.asarray(Image.open(yol16k)).astype(np.int32)
     kara8 = np.asarray(Image.fromarray(((A > 14642) * 255).astype(np.uint8)).resize((8000, 3859), Image.BOX)) > 127
     kimlik = np.zeros((3859, 8000), np.uint8)
     for i, ad in enumerate(adlar, 1):
@@ -74,6 +75,44 @@ def main():
         _, (ii_, jj_) = ndimage.distance_transform_edt(kimlik == 0, return_indices=True)
         kimlik[kalan] = kimlik[ii_[kalan], jj_[kalan]]
     print("batı kanat 1→4:", tasinan, "8k px; Köprü Kıstağı 8k px:", int(kopru8.sum()), "nearest doldurulan:", int(kalan.sum()))
+    return kimlik, lab, adlar, geri, ksx, ksy
+
+
+def sekiller(ksx, ksy):
+    """Adlı yer şekilleri (kuşaklar, platolar, ovalar, göller, volkanlar, hendekler, havzalar, parça çizgileri) enlem boylam ve 16k pikselde."""
+    ileri, _ = kayit(H16, W16)
+    def pts(lst):
+        a = np.array(lst, float); y16, x16 = ileri(a[:, 1] * ksy, a[:, 0] * ksx); x16 = np.asarray(x16); y16 = np.asarray(y16)
+        lo = (OX + SX * x16) / TW * 360 - 180; la = 90 - (OY + SY * y16) / TH * 180
+        return {"enlem_boylam": [[round(float(u), 3), round(float(v), 3)] for u, v in zip(la, lo)], "piksel_16k": [[round(float(u)), round(float(v))] for u, v in zip(x16, y16)]}
+    def cizgi_listesi(lst):
+        return [dict(ad=a[0], **pts(a[1]), **({"yukseklikler_m": a[2], "yari_genislik_km": a[3], "yas_myo": a[4], "dik_yan": a[5]} if len(a) == 6 else {})) for a in lst]
+    return dict(
+        kusaklar=cizgi_listesi(O.KUSAKLAR),
+        platolar=[dict(ad=a[0], **pts(a[1]), yukseklik_bati_dogu_m=a[2]) for a in O.PLATOLAR],
+        ovalar=[dict(ad=a[0], **pts(a[1]), hedef_yukseklik_m=a[2]) for a in O.OVALAR],
+        goller=[dict(ad=a[0], **pts(a[1]["cizgi"]), yari_genislik_px=a[1]["gen"], su_seviyesi_m=a[2]) for a in O.GOLLER],
+        volkanlar=dict(**pts(O.VOLKANLAR)),
+        hendekler=[dict(ad=a[0], **pts(a[1]), derinlik_m=a[2], yari_genislik_km=a[3]) for a in O.DIP["hendekler"]],
+        havzalar=[dict(ad=a[0], **pts(a[1]), derinlik_m=a[2]) for a in O.DIP["havzalar"]],
+        parca_cizgileri={k: pts(v) for k, v in O.CIZGI.items()})
+
+
+def main():
+    kimlik, lab, adlar, geri, ksx, ksy = parca_kimligi(sys.argv[1])
+    ileri, _ = kayit(H16, W16)
+    def cerceve_16k(x, y):
+        x = np.asarray(x, float); y = np.asarray(y, float)
+        y16, x16 = ileri(y * ksy, x * ksx)
+        return np.asarray(x16), np.asarray(y16)
+    def ll(x16, y16):
+        c = OX + SX * np.asarray(x16, float); r = OY + SY * np.asarray(y16, float)
+        return c / TW * 360 - 180, 90 - r / TH * 180
+    def cerceve_ll(x, y):
+        a, b = cerceve_16k(x, y); return ll(a, b)
+    def pts(lst):
+        a = np.array(lst, float); lo, la = cerceve_ll(a[:, 0], a[:, 1]); x16, y16 = cerceve_16k(a[:, 0], a[:, 1])
+        return {"enlem_boylam": [[round(float(u), 3), round(float(v), 3)] for u, v in zip(la, lo)], "piksel_16k": [[round(float(u)), round(float(v))] for u, v in zip(x16, y16)]}
     os.makedirs(CIK, exist_ok=True)
     Image.fromarray(kimlik).save(f"{CIK}/parcalar_8k.png")
     # parça merkezleri ve dönüşümler
@@ -139,4 +178,5 @@ def main():
     print("dönem", len(O.DONEMLER), "olay", sum(len(d["olaylar"]) for d in O.DONEMLER), "kuşak", len(kusaklar), "geojson öğe", len(feats))
 
 
-main()
+if __name__ == "__main__":
+    main()

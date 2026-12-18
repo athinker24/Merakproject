@@ -112,3 +112,15 @@ bağlantısı kesildi; iç deniz yalnız güneydoğu kanalıyla açık denize ba
 
 ## 18 Aralık: bileşik parçalar alt bloklara bölündü (sahip: "kaç parçaysa ona böl")
 Parça 1: 2, parça 2: 4, doğu dil: 2, güneybatı: 3 alt blok (toplam 11); diğerleri tek blok kaldı. Sınırlar seçimimdir, yalnız Köz Masifleri çizgisi ve Kızıl Basamaklar çokgeni dosyadandır. Kıyı ve harita değişmedi. `atlas_alt_parcalar.py`.
+- Bu bölme geçersiz: 1 ve 2'nin alt blokları HIKAYE.md'nin yaklaşık 5° güneye kaymış enlem boylamıyla konmuştu. Aşağıdaki son paket yerini aldı.
+
+## 18 Aralık: son tektonik paket (sahip: "Her şeyi düzelt, muğlak veya çelişkili şeyleri de... Deniz - okyanus plakaları da dahil")
+- `tektonik_son.py` → `atlas_tektonik_son/`; denetim `tektonik_denetim.py` → `denetim.json`. `atlas_tektonik/`, `atlas_tektonik_tam/`,
+  `atlas_tektonik.py`, `atlas_alt_parcalar.py` kaldırıldı. `gecmis.geojson` (11 MB) git dışında, betikle üretilir.
+- 22 blok (19 rasterde, 3 şematik), 13 levha (6 okyanus levhası dahil, bütün küre), 29 sınır, 10 eski okyanus, 34 satır sınır çizelgesi, 91 yaş, 119 olay.
+- Çelişkiler giderildi: Kır merkezde çanak altında, Boz kuzeyde ve kenarlarda, Kaynak dikişi L biçimli; Kuzey Tuzakları Boz'da; Doğu Havza
+  Yeni Mor kalıntısı; Batı Kıtası (Batı Platosu) ve Güney Kıtası bugün batık kıta; 1 Ata Okyanusu sırasında 3000 km batıda; 3 ve Şerit
+  320 ile 400 MYÖ arası Güney Kıtası'yla hareketli; Güney Kıtası kutbu aşmıyor (bugün 30 ile 73°G); Eşik Bloğu ve Kaçış Bloğu hikâyede ve
+  levhalarda; Büyük Okyanus hikâyede; her blok doğumu ve okyanus açılışı bir olaya bağlı.
+- Bird uyumu uzunluk ağırlıklı 0,91; en düşük Doğu Havza / Eşik 0,52.
+- Seçimlerim README'de listeli (alt blok sınırları, okyanus sırtı uzaklıkları, batık kıtaların yeri ve boyu, 400 MYÖ öncesi konumlar).

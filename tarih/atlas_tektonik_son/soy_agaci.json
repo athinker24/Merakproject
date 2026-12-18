@@ -1,0 +1,402 @@
+[
+ {
+  "ad": "Ak Kalkan çekirdeği",
+  "tur": "blok",
+  "dogum_myo": 3400,
+  "katildigi": "parça 1",
+  "katilma_myo": 3400,
+  "bugun": "Kuzey Levhası"
+ },
+ {
+  "ad": "Ak güney eklentisi",
+  "tur": "blok",
+  "dogum_myo": 1950,
+  "katildigi": "parça 1",
+  "katilma_myo": 1850,
+  "bugun": "Kuzey Levhası"
+ },
+ {
+  "ad": "Ulu kuşağı (Batı Kıtası'nın 1'e kaynaşmış kenarı)",
+  "tur": "blok",
+  "dogum_myo": 1300,
+  "katildigi": "parça 1",
+  "katilma_myo": 1100,
+  "bugun": "Kuzey Levhası"
+ },
+ {
+  "ad": "Ata ofiyolit dilimi",
+  "tur": "blok",
+  "dogum_myo": 490,
+  "katildigi": "parça 1",
+  "katilma_myo": 490,
+  "bugun": "Kuzey Levhası"
+ },
+ {
+  "ad": "Boz Kalkan",
+  "tur": "blok",
+  "dogum_myo": 3100,
+  "katildigi": "parça 2",
+  "katilma_myo": 3100,
+  "bugun": "Kuzey Levhası"
+ },
+ {
+  "ad": "Kır Çekirdeği",
+  "tur": "blok",
+  "dogum_myo": 2700,
+  "katildigi": "parça 2",
+  "katilma_myo": 2000,
+  "bugun": "Kuzey Levhası"
+ },
+ {
+  "ad": "Batı eklentileri (Mavi yayı ve mikro kıtası)",
+  "tur": "blok",
+  "dogum_myo": 500,
+  "katildigi": "parça 2",
+  "katilma_myo": 445,
+  "bugun": "Kuzey Levhası"
+ },
+ {
+  "ad": "Kaçış Bloğu",
+  "tur": "blok",
+  "dogum_myo": 3100,
+  "katildigi": "parça 2",
+  "katilma_myo": 3100,
+  "bugun": "Kaçış Bloğu"
+ },
+ {
+  "ad": "Kızıl Kalkan çekirdeği",
+  "tur": "blok",
+  "dogum_myo": 2900,
+  "katildigi": "parça 3",
+  "katilma_myo": 2900,
+  "bugun": "Doğu Dil Levhası"
+ },
+ {
+  "ad": "Kızıl kenar orojeni",
+  "tur": "blok",
+  "dogum_myo": 1800,
+  "katildigi": "parça 3",
+  "katilma_myo": 1800,
+  "bugun": "Doğu Dil Levhası"
+ },
+ {
+  "ad": "Yeni Mor ofiyolit dilimi",
+  "tur": "blok",
+  "dogum_myo": 70,
+  "katildigi": "parça 3",
+  "katilma_myo": 70,
+  "bugun": "Doğu Dil Levhası"
+ },
+ {
+  "ad": "Kuzey yay temeli (Güney yayı)",
+  "tur": "blok",
+  "dogum_myo": 400,
+  "katildigi": "parça 4",
+  "katilma_myo": 370,
+  "bugun": "Kuzey Levhası"
+ },
+ {
+  "ad": "Köz mikro kıtası",
+  "tur": "blok",
+  "dogum_myo": 400,
+  "katildigi": "parça 4",
+  "katilma_myo": 345,
+  "bugun": "Kuzey Levhası"
+ },
+ {
+  "ad": "Köz ofiyolit kuşağı",
+  "tur": "blok",
+  "dogum_myo": 335,
+  "katildigi": "parça 4",
+  "katilma_myo": 335,
+  "bugun": "Kuzey Levhası"
+ },
+ {
+  "ad": "İnce Şerit",
+  "tur": "blok",
+  "dogum_myo": 400,
+  "katildigi": "parça serit",
+  "katilma_myo": 400,
+  "bugun": "Kuzey Levhası"
+ },
+ {
+  "ad": "Orta Blok (5)",
+  "tur": "blok",
+  "dogum_myo": 400,
+  "katildigi": "parça 5",
+  "katilma_myo": 400,
+  "bugun": "Orta Blok"
+ },
+ {
+  "ad": "Ada Bloğu (6)",
+  "tur": "blok",
+  "dogum_myo": 370,
+  "katildigi": "parça 6",
+  "katilma_myo": 370,
+  "bugun": "Ada Bloğu"
+ },
+ {
+  "ad": "Uzun Yarımada Bloğu (7)",
+  "tur": "blok",
+  "dogum_myo": 400,
+  "katildigi": "parça 7",
+  "katilma_myo": 400,
+  "bugun": "Uzun Yarımada Bloğu"
+ },
+ {
+  "ad": "Köprü Kıstağı",
+  "tur": "blok",
+  "dogum_myo": 3,
+  "katildigi": "parça kopru",
+  "katilma_myo": 3,
+  "bugun": "Kuzey Levhası"
+ },
+ {
+  "ad": "Batı Kıtası (bugün batık Batı Platosu)",
+  "tur": "blok",
+  "dogum_myo": 1300,
+  "katildigi": "-",
+  "katilma_myo": null,
+  "bugun": "Batı Okyanusu Levhası"
+ },
+ {
+  "ad": "Güney Kıtası (bugün çoğu batık)",
+  "tur": "blok",
+  "dogum_myo": 2900,
+  "katildigi": "-",
+  "katilma_myo": null,
+  "bugun": "Güney Okyanusu Levhası"
+ },
+ {
+  "ad": "Eşik Bloğu (çoğu sığ deniz altında)",
+  "tur": "blok",
+  "dogum_myo": 25,
+  "katildigi": "-",
+  "katilma_myo": null,
+  "bugun": "Eşik Bloğu"
+ },
+ {
+  "ad": "Kaynak Okyanusu",
+  "tur": "okyanus",
+  "dogum_myo": 2700,
+  "kapanis_myo": 2000,
+  "yakalar": [
+   [
+    "boz"
+   ],
+   [
+    "kir"
+   ]
+  ],
+  "bugun": "kapandı, dikişi: Kaynak Sırası ve Uzak Sıra"
+ },
+ {
+  "ad": "Ata Okyanusu",
+  "tur": "okyanus",
+  "dogum_myo": 790,
+  "kapanis_myo": 430,
+  "yakalar": [
+   [
+    "ak",
+    "ak_guney",
+    "ulu",
+    "ata_ofiyolit"
+   ],
+   [
+    "boz",
+    "kir",
+    "bati_ek"
+   ]
+  ],
+  "bugun": "kapandı, dikişi: Mavi Dağlar"
+ },
+ {
+  "ad": "Orta Okyanus",
+  "tur": "okyanus",
+  "dogum_myo": 780,
+  "kapanis_myo": 320,
+  "yakalar": [
+   [
+    "ak",
+    "ak_guney",
+    "boz",
+    "kir",
+    "yay_temeli",
+    "koz"
+   ],
+   [
+    "guney_kita"
+   ]
+  ],
+  "bugun": "kapandı, dikişi: Köz Masifleri"
+ },
+ {
+  "ad": "Mor Okyanusu (kama)",
+  "tur": "okyanus",
+  "dogum_myo": 320,
+  "kapanis_myo": 270,
+  "yakalar": [
+   [
+    "boz",
+    "kir",
+    "kacis"
+   ],
+   [
+    "guney_kita",
+    "serit"
+   ]
+  ],
+  "bugun": "kapandı, dikişi: Eski ve Yeni Mor'a bölündü"
+ },
+ {
+  "ad": "Eski Mor Okyanusu",
+  "tur": "okyanus",
+  "dogum_myo": 270,
+  "kapanis_myo": 210,
+  "yakalar": [
+   [
+    "boz",
+    "kir",
+    "kacis"
+   ],
+   [
+    "serit"
+   ]
+  ],
+  "bugun": "kapandı, dikişi: Şerit dikişi (Şerit Yaylası'nın kuzeyi)"
+ },
+ {
+  "ad": "Yeni Mor Okyanusu",
+  "tur": "okyanus",
+  "dogum_myo": 270,
+  "kapanis_myo": 32,
+  "yakalar": [
+   [
+    "serit",
+    "boz",
+    "kacis"
+   ],
+   [
+    "guney_kita",
+    "kizil",
+    "kizil_kenar"
+   ]
+  ],
+  "bugun": "Doğu Havza Levhası (kalıntı)"
+ },
+ {
+  "ad": "Batı Okyanusu",
+  "tur": "okyanus",
+  "dogum_myo": 190,
+  "kapanis_myo": 0,
+  "yakalar": [
+   [
+    "ak",
+    "ak_guney",
+    "ulu",
+    "yay_temeli",
+    "koz"
+   ],
+   [
+    "bati_kita"
+   ]
+  ],
+  "bugun": "açık"
+ },
+ {
+  "ad": "Güney Okyanusu",
+  "tur": "okyanus",
+  "dogum_myo": 160,
+  "kapanis_myo": 0,
+  "yakalar": [
+   [
+    "yay_temeli",
+    "koz",
+    "koz_ofiyolit",
+    "kizil_kenar",
+    "orta",
+    "uzun"
+   ],
+   [
+    "guney_kita"
+   ]
+  ],
+  "bugun": "açık"
+ },
+ {
+  "ad": "Batı iç deniz (makas havzası)",
+  "tur": "okyanus",
+  "dogum_myo": 130,
+  "kapanis_myo": 0,
+  "yakalar": [
+   [
+    "ak_guney"
+   ],
+   [
+    "yay_temeli",
+    "ada"
+   ]
+  ],
+  "bugun": "açık"
+ },
+ {
+  "ad": "Güneydoğu Kanalı",
+  "tur": "okyanus",
+  "dogum_myo": 22,
+  "kapanis_myo": 0,
+  "yakalar": [
+   [
+    "kizil_kenar"
+   ],
+   [
+    "orta"
+   ]
+  ],
+  "bugun": "açık"
+ },
+ {
+  "ad": "Büyük Okyanus",
+  "tur": "okyanus",
+  "dogum_myo": 3400,
+  "kapanis_myo": 0,
+  "bugun": "Büyük Okyanus Levhası"
+ },
+ {
+  "ad": "Doğu Okyanusu",
+  "tur": "okyanus",
+  "dogum_myo": 90,
+  "kapanis_myo": 0,
+  "bugun": "Doğu Okyanusu Levhası"
+ },
+ {
+  "ad": "Kutup Okyanusu",
+  "tur": "okyanus",
+  "dogum_myo": 160,
+  "kapanis_myo": 0,
+  "bugun": "Kutup Levhası"
+ },
+ {
+  "ad": "İlk Birlik",
+  "tur": "kıta topluluğu",
+  "dogum_myo": 1000,
+  "dagilma_myo": 750
+ },
+ {
+  "ad": "Büyük Birlik",
+  "tur": "kıta topluluğu",
+  "dogum_myo": 295,
+  "dagilma_myo": 190
+ },
+ {
+  "ad": "Kuzey Kıtası",
+  "tur": "kıta topluluğu",
+  "dogum_myo": 430,
+  "dagilma_myo": 0
+ },
+ {
+  "ad": "Doğu Parça",
+  "tur": "kıta topluluğu",
+  "dogum_myo": 150,
+  "dagilma_myo": 22
+ }
+]

@@ -34,7 +34,7 @@ KM_PX_ATLAS = SY * 180 / 2048 * 111.2 * MASKE_GEN / O.GEN
 
 
 def etiket_bas(im):
-    """Adlar atlasa verilen tektonik hikâyeye göre (atlas_tektonik/HIKAYE.md); konumlar sahibin son haritasında ölçüldü (2000 px çerçeve)."""
+    """Adlar atlasa verilen tektonik hikâyeye göre (atlas_tektonik_son/tarih.json; eski atlas_tektonik/HIKAYE.md kaldırıldı); konumlar sahibin son haritasında ölçüldü (2000 px çerçeve)."""
     cikar = {"Batı Körfezi", "KÖPRÜ DAĞLARI", "Doğu Hendeği"}
     ekle = [("KÖPRÜ DAĞLARI", (108, 812), 14, False),          # 4'ün kuzeybatı lobu; 130-55 MYÖ kara köprüsü sıkışması
             ("Batı Körfezi", (268, 850), 15, False),            # Kıstak'ın batısında okyanusa açık körfez

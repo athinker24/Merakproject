@@ -43,9 +43,11 @@ HAREKET = {
           (115, -17, -64, -132), (130, -22, -76, -164), (400, -22, -76, -164)],
     # 3: Güney Kıtası'ndan 150 MYÖ'de kopar, kuzeye koşar, 50 MYÖ'de 2'ye (İnce Şerit) çarpar
     "3": [(0, 0, 0, 0), (10, 3, 0, 38), (20, 6, 0, 80), (35, 10, -5, 150), (50, 16, -20, 260), (66, 22, -40, 520),
-          (85, 28, -60, 800), (120, 32, -80, 1150), (150, 35, -90, 1400), (400, 35, -90, 1400)],
+          (85, 28, -60, 800), (120, 32, -80, 1150), (150, 35, -90, 1400), (320, 35, -90, 1400), (340, 35, -90, 1510), (400, 35, -90, 1640)],
+    # 18 Aralık: 150 MYÖ'den önce 3 Güney Kıtası'na bağlı; 320 MYÖ'den önce onunla birlikte güneyde (GUNEY_KITA ile aynı öteleme)
     # İnce Şerit: 2'nin güney kuşağı; 270 MYÖ'de Güney Kıtası'ndan kopar, 210 MYÖ'de 2'ye yapışır
-    "serit": [(0, 0, 0, 0), (210, 0, 0, 0), (225, 2, 0, 300), (240, 4, -10, 650), (255, 6, -20, 1000), (270, 8, -30, 1330), (400, 8, -30, 1330)],
+    "serit": [(0, 0, 0, 0), (210, 0, 0, 0), (225, 2, 0, 300), (240, 4, -10, 650), (255, 6, -20, 1000), (270, 8, -30, 1330), (320, 8, -30, 1330),
+              (340, 8, -30, 1440), (400, 8, -30, 1570)],   # 270 MYÖ'den önce Güney Kıtası'nın kuzey kenarı
 }
 # 5 ve 7: 22 MYÖ'ye kadar 3'ün batısına bağlı (göreli konum: 3'ün bugünkü çerçevesinde)
 BAGLI_3 = {
@@ -54,7 +56,8 @@ BAGLI_3 = {
 }
 KOPMA_5_7 = 22.0  # MYÖ
 # Güney Kıtası (çerçeve dışı, şematik): 320 MYÖ'de 4'ün güneyine çarpar, 160 MYÖ'de ayrılıp güneye gider
-GUNEY_KITA = [(0, 0, 1500), (60, 0, 1150), (100, 0, 700), (130, 0, 380), (160, 0, 0), (320, 0, 0), (340, 0, 260), (400, 0, 600)]
+# 18 Aralık: bugünkü konumu kutba taşmasın diye ölçek küçültüldü (bugün merkezi yaklaşık 70°G; 160 MYÖ'den beri ortalama 3, bugün 1,5 cm/yıl)
+GUNEY_KITA = [(0, 0, 1420), (60, 0, 1045), (100, 0, 640), (130, 0, 340), (160, 0, 0), (320, 0, 0), (340, 0, 110), (400, 0, 240)]
 
 # ---------------------------------------------------------------------------------------------
 # Bugünkü levhalar
@@ -65,12 +68,14 @@ LEVHALAR = [
     ("Orta Blok", "mikro", "5", "batıya yaklaşık 2,8 cm/yıl, saat yönünde dönüş; 4'ün altına dalıyor"),
     ("Uzun Yarımada Bloğu", "mikro", "7", "kuzeybatıya yaklaşık 4,6 cm/yıl; 3'e göre kanal fayı boyunca yanal kayma"),
     ("Ada Bloğu", "mikro", "6", "güneye yaklaşık 0,7 cm/yıl; yay ardı gerilmesi"),
-    ("Doğu Havza Levhası", "mikro (okyanusal)", "doğu iç denizin tabanı, eski Mor Okyanusu kalıntısı", "batıya 0,5 cm/yıl; 6'nın altına dalıyor; kuzey kıyısında yanal ağırlıklı, güneyde Güneydoğu Kanalı'nın ucunda ayrılma"),
+    ("Doğu Havza Levhası", "mikro (okyanusal)", "doğu iç denizin tabanı, Yeni Mor Okyanusu kalıntısı", "batıya 0,5 cm/yıl; 6'nın altına dalıyor; kuzey kıyısında yanal ağırlıklı, doğu kenarında yanal ve Doğu Dil'in dönüşüyle sıkışma, güneyde Güneydoğu Kanalı'nın ucunda ayrılma"),
     ("Kaçış Bloğu", "mikro", "2'nin güneydoğu köşesi", "doğuya yaklaşık 1,2 cm/yıl; Büyük Kaçış Fayı boyunca sol yanal"),
+    ("Eşik Bloğu", "mikro (çoğu sığ deniz altında)", "iç denizin kuzey ucu, 2'nin kıyısı ile 6 arası", "neredeyse durgun: kuzeybatıya 0,3 cm/yıldan az, saat yönünün tersine yavaş dönüş; kuzey kenarı 2'nin altına yavaşça dalıyor"),
     ("Doğu Okyanusu Levhası", "büyük (okyanusal)", "doğudaki açık okyanus", "batıya yaklaşık 6,5 cm/yıl; 3'ün doğu kıyısının altına dalıyor (açık hendek yalnız kuzeydoğu açığında)"),
-    ("Batı Okyanusu Levhası", "büyük (okyanusal)", "batıdaki okyanus", "sırt çerçeve dışında, yılda 2,4 cm açılma; kıyılar edilgen kenar"),
-    ("Güney Okyanusu Levhası", "büyük (okyanusal)", "güneydeki okyanus", "sırt çerçeve dışında; 4 ve 5 kıyıları edilgen kenar"),
+    ("Batı Okyanusu Levhası", "büyük (okyanusal, batık Batı Platosu'nu taşır)", "batıdaki okyanus", "batıya 2,4 cm/yıl; sırt çerçeve dışında, yılda 2,4 cm açılma; kıyılar edilgen kenar"),
+    ("Güney Okyanusu Levhası", "büyük (okyanusal, batık Güney Kıtası'nı taşır)", "güneydeki okyanus", "güneye yaklaşık 1,5 cm/yıl; sırt çerçeve dışında; 4 ve 5 kıyıları edilgen kenar"),
     ("Kutup Levhası", "küçük (okyanusal)", "kuzey okyanusu", "Kuzey Levhası'ndan yılda 0,6 cm ayrılıyor; sırt çerçeve dışında"),
+    ("Büyük Okyanus Levhası", "en büyük (okyanusal)", "haritanın dışındaki uzak yarıküre; Büyük Birlik'i çevreleyen dünya okyanusunun bugünkü kalıntısı", "kuzeydoğuya yaklaşık 1,8 cm/yıl; Batı Hendeği'nde Batı Okyanusu Levhası'nın, Kutup Hendeği'nde Kutup Levhası'nın altına dalıyor"),
 ]
 
 # ---------------------------------------------------------------------------------------------
@@ -81,45 +86,48 @@ DONEMLER = [
         "ad": "Kalkanların doğuşu",
         "aralik": (3400, 2500),
         "ozet": (
-            "Kıtanın en eski kabuğu dört ayrı çekirdekte oluştu. Bugün 1'in kuzeyinde Ak Kalkan, 2'nin doğu yarısında "
-            "Boz Kalkan, 2'nin batısında Kır Çekirdeği ve 3'ün ortasında Kızıl Kalkan bu dönemin kayalarını taşır. "
+            "Kıtanın en eski kabuğu dört ayrı çekirdekte oluştu. Bugün 1'in kuzeyinde Ak Kalkan, 2'nin kuzeyinde "
+            "ve kenarlarında Boz Kalkan, 2'nin ortasında (Tuzak Çanağı'nın altında) Kır Çekirdeği ve 3'ün ortasında Kızıl Kalkan bu dönemin kayalarını taşır. "
             "Bu çekirdekler o zaman birbirinden binlerce kilometre uzaktı. Hepsi kalın, soğuk ve yüzer bir kök "
-            "geliştirdi; sonraki üç milyar yıl boyunca hemen hiç deforme olmamalarının nedeni bu köktür. Bugün düz, "
-            "alçak ve buzulların kazıdığı göllerle dolu ovalar olarak görünürler."),
+            "geliştirdi; sonraki üç milyar yıl boyunca hemen hiç deforme olmamalarının nedeni bu köktür. Ak ve Boz bugün düz, "
+            "alçak ve buzulların kazıdığı göllerle dolu ovalardır; Kır Çekirdeği Tuzak Çanağı'nın tabanı olarak bütün halinde yükseltildi, Kızıl Kalkan bazalt örtünün altındadır."),
         "olaylar": [
             (3400, "Ak Kalkan çekirdeği", "1'in kuzeyindeki granit ve gnays çekirdeği; kıtanın bilinen en yaşlı kayaları."),
-            (3100, "Boz Kalkan", "2'nin doğu yarısının çekirdeği; sonradan en geniş kalkan."),
+            (3100, "Boz Kalkan", "2'nin kuzey yarısının çekirdeği; Kır Çekirdeği'ni kuzeyden, batıdan ve doğudan saran en geniş kalkan."),
             (2900, "Kızıl Kalkan", "3'ün ortasındaki çekirdek; bugün bazalt örtünün altında."),
-            (2700, "Kır Çekirdeği", "2'nin batısında kalın ve sert bir çekirdek; sonraki çarpışmalarda kıvrılmadan bütün olarak itilir."),
+            (2700, "Kır Çekirdeği", "2'nin ortasında (bugün Tuzak Çanağı'nın altında) kalın ve sert bir çekirdek; sonraki çarpışmalarda kıvrılmadan bütün olarak itilir."),
         ],
     },
     {
         "ad": "Kaynak orojenleri",
         "aralik": (2100, 1700),
         "ozet": (
-            "Kır Çekirdeği ile Boz Kalkan arasındaki dar okyanus kapandı ve 2'nin bugünkü iç kısmı tek parça oldu. "
+            "Kır Çekirdeği ile Boz Kalkan arasındaki dar Kaynak Okyanusu, Boz'un altına dalarak kapandı ve 2'nin bugünkü iç kısmı tek parça oldu. "
             "Ak Kalkan'ın güney kenarına da yaylar ve küçük kıta parçaları eklendi. Bu dönemin sıradağları çoktan "
-            "aşındı; izleri yalnız 2'nin ortasında kuzey güney uzanan hafif sırtlar, göl dizileri ve nehirlerin "
-            "aniden yön değiştirdiği yerlerde görülür."),
+            "aşındı; izleri yalnız Kır'ın batısında kuzey güney (Kaynak Sırası) ve kuzeyinde doğu batı (Uzak Sıra ve Çanak Sıraları) "
+            "uzanan hafif sırtlar, göl dizileri ve nehirlerin aniden yön değiştirdiği yerlerde görülür."),
         "olaylar": [
-            (2000, "Kaynak dikişi", "Kır Çekirdeği ile Boz Kalkan birleşir; 2'nin ortasında kuzey güney uzanan eski dikiş."),
+            (2100, "Kaynak dalması", "Kaynak Okyanusu Boz Kalkan'ın güney kenarının altına kuzeye dalar."),
+            (2000, "Kaynak dikişi", "Kır Çekirdeği Boz Kalkan'a kaynaşır; Kır'ı batıdan (Kaynak Sırası, kuzey güney) ve kuzeyden (Uzak Sıra boyunca, doğu batı) saran L biçimli eski dikiş."),
             (1850, "Ak Kalkan güney eklentisi", "Ak Kalkan'ın güneyine yay kabuğu eklenir; 1'in bugünkü orta kesimi."),
             (1750, "Kaynak sıradağlarının çöküşü", "Kalınlaşmış kabuk yayılarak incelir; geniş granit sokulumları."),
         ],
     },
     {
         "ad": "İlk Birlik",
-        "aralik": (1150, 750),
+        "aralik": (1300, 750),
         "ozet": (
-            "Bütün çekirdekler ve dünyanın başka kıtaları İlk Birlik adını verdiğim bir süper kıtada toplandı. "
-            "1'in batı kenarında, bugünkü batı kıyısına paralel uzun bir çarpışma kuşağı yükseldi: Ulu Dağlar. "
+            "Kuzey çekirdekleri (Ak, Boz ve Kır), Kızıl Kalkan'ı taşıyan Güney Kıtası ve küçük Batı Kıtası İlk Birlik adını verdiğim bir "
+            "süper kıtada toplandı. Batı Kıtası 1'in batı kenarına çarptı ve bugünkü batı kıyısına paralel uzun bir çarpışma kuşağı yükseldi: Ulu Dağlar. "
             "Süper kıta 800 ile 750 milyon yıl önce parçalandığında 1 ile 2 arasında Ata Okyanusu açıldı. "
             "Ulu Dağlar bugün 1'in batısında yuvarlak sırtlı, 1300 metreyi pek aşmayan eski dağlardır."),
         "olaylar": [
-            (1100, "Ulu Dağlar orojeni", "1'in batı kenarında kıta çarpışması; bugünkü batı kıyısına paralel kuşak."),
-            (1000, "İlk Birlik tamamlanır", "Bütün çekirdekler tek kıtada."),
+            (1300, "Batı Kıtası yaklaşır", "Batı Kıtası'nın doğu kenarında, 1'e bakan okyanusun dalmasıyla bir volkan yayı doğar; bu yayın kabuğu bugün Ulu kuşağının temelidir."),
+            (1100, "Ulu Dağlar orojeni", "Batı Kıtası 1'in batı kenarına çarpar; bugünkü batı kıyısına paralel kuşak (Ulu kuşağı)."),
+            (1000, "İlk Birlik tamamlanır", "Kuzey çekirdekleri, Güney Kıtası ve Batı Kıtası tek kıtada."),
             (800, "Ata yarığı", "1 ile 2 arasında yarılma; bugünkü mavi çizginin yerinde."),
-            (750, "Ata Okyanusu", "Yarık okyanusa dönüşür; 1 ile 2 ayrı kıtalar olarak uzaklaşır."),
+            (780, "Orta Okyanus açılır", "Güney Kıtası kuzey çekirdeklerinden ayrılır; aralarında Orta Okyanus açılır (390'da dalmaya başlar, 320'de kapanır)."),
+            (750, "Ata Okyanusu", "Yarık okyanusa dönüşür (okyanus kabuğu 790'dan beri); 1 ile 2 ayrı kıtalar olarak uzaklaşır."),
         ],
     },
     {
@@ -163,10 +171,12 @@ DONEMLER = [
             "bu parçalardan oluşur. 320 milyon yıl önce Güney Kıtası çarptı ve Köz orojeni yükseldi. Böylece "
             "Büyük Birlik süper kıtası oluştu. Çarpışma batıdan başladığı için doğuda kapanmayan kama biçimli bir "
             "okyanus kaldı: Mor Okyanusu. 4'ün içindeki granit masifleri ve yuvarlak tepeler bu dağların aşınmış "
-            "kökleridir. Ön ülke havzalarında, o zaman ekvatorda olan bataklıklarda kalın kömür katmanları birikti."),
+            "kökleridir. Ön ülke havzalarında, o zaman ekvatorda olan bataklıklarda kalın kömür katmanları birikti. Büyük Birlik'i "
+            "dünya okyanusu (Büyük Okyanus) çevreliyordu."),
         "olaylar": [
+            (400, "Güney kenar blokları", "Güney Kıtası'nın kuzey kenarı ayrı bloklardan oluşur: kuzey yay temeli, Köz bloğu, Şerit, Orta Blok ve Uzun Yarımada'nın temelleri. Geri kurgu bu bloklarla bu yaştan başlar; daha eski konumları Güney Kıtası'yla birlikte şematiktir."),
             (390, "Orta Okyanus dalması", "Okyanus 1'in güney kenarının altına kuzeye dalar."),
-            (370, "Güney yayı eklenir", "Bugünkü 4'ün kuzey kesiminin temeli."),
+            (370, "Güney yayı eklenir", "Bugünkü 4'ün kuzey kesiminin ve 6'nın (iç deniz adası) temeli."),
             (345, "Köz mikro kıtası", "4'ün güneyindeki kıta parçası; bugünkü güney kıyısının temeli."),
             (320, "Güney Kıtası çarpışması", "Köz orojeni; 4'ün tamamı kıvrılır."),
             (305, "Kömür bataklıkları", "Ekvator ormanları; ön ülke havzalarında kömür."),
@@ -182,12 +192,12 @@ DONEMLER = [
             "açılırken önündeki Eski Mor Okyanusu 2'nin altına daldı. İnce Şerit 210 milyon yıl önce 2'nin güney "
             "kenarına yapıştı. Bugünkü Şerit Yaylası'nın kabuğu çoğunlukla bu şerittir; yaylanın içindeki doğu batı "
             "uzanan sırtlar bu eski dikişlerin yeniden sıkışmasıdır. 252 milyon yıl önce 2'nin kuzeyinde büyük bir "
-            "bazalt püskürmesi oldu; o dönemde canlıların büyük kısmı yok oldu. Kuzey Tuzakları bugün Kır Çekirdeği'nin üzerinde, Tuzak Çanağı'nın düz tabanını örten "
-            "basamaklı bir bazalt yaylası olarak duruyor."),
+            "bazalt püskürmesi oldu; o dönemde canlıların büyük kısmı yok oldu. Kuzey Tuzakları'nın kalın kesimi bugün Boz Kalkan'ın üzerinde, Tuzak Çanağı'nın "
+            "kuzeyinde basamaklı bir bazalt yaylasıdır; ince akıntıları çanağın tabanında, Kır Çekirdeği'nin üstünde genç çökellerin altında kalır (çanağın adı buradan)."),
         "olaylar": [
             (280, "Kurak iç kıta", "Kızıl kumtaşı, kum tepeleri, tuz gölleri."),
             (270, "İnce Şerit kopar", "Güney Kıtası'nın kuzeyinden şerit ayrılır; Yeni Mor Okyanusu açılmaya başlar."),
-            (252, "Kuzey Tuzakları", "Kır Çekirdeği'nin üzerine yayılan taşkın bazaltları; büyük yok oluş."),
+            (252, "Kuzey Tuzakları", "Boz Kalkan'ın ve Kır Çekirdeği'nin üzerine yayılan taşkın bazaltları; büyük yok oluş."),
             (240, "Eski Mor dalması", "Eski Mor Okyanusu 2'nin güney kenarının altına dalar; yay volkanları."),
             (210, "Şerit çarpışması", "İnce Şerit 2'ye yapışır; Şerit dağları (bugün Şerit Yaylası'nın içindeki sırtlar)."),
         ],
@@ -196,14 +206,17 @@ DONEMLER = [
         "ad": "Büyük Birlik'in parçalanması",
         "aralik": (200, 130),
         "ozet": (
-            "Süper kıta batıdan ve güneyden yarıldı. 190 milyon yıl önce 1 ile 4'ün batısında Batı Okyanusu "
-            "açılmaya başladı; batı kıyıları o zamandan beri sakin, geniş sahanlıklı edilgen kenarlardır. 160 "
-            "milyon yıl önce Güney Kıtası 4'ten ayrıldı ve Güney Okyanusu açıldı. 150 milyon yıl önce Güney "
+            "Süper kıta batıdan ve güneyden yarıldı. 190 milyon yıl önce 1 ile 4'ün batısında, eski Ulu dikişinin batısından Batı Kıtası "
+            "koptu ve Batı Okyanusu açılmaya başladı; batı kıyıları o zamandan beri sakin, geniş sahanlıklı edilgen kenarlardır. Batı Kıtası "
+            "gerilerek inceldi; bugün Batı Okyanusu sırtının ötesinde, çoğu deniz altında kalan Batı Platosu'dur. 160 "
+            "milyon yıl önce Güney Kıtası 4'ten ayrıldı ve Güney Okyanusu açıldı; Güney Kıtası da yarılmalarla inceldi ve bugün güneyde, "
+            "Güney Sırtı'nın ötesinde, yaklaşık 30 ile 73°G arasında çoğu deniz altında kalan bir kıtadır (Zealandia benzeri). Aynı sıralarda kuzeyde Büyük Okyanus ile Kutup Levhası arasındaki sırt "
+            "kuzey kenarın hendeğine vardı; kuzey kenarındaki dalma durdu ve kuzey kıyısı edilgen kenar oldu. 150 milyon yıl önce Güney "
             "Kıtası'nın kuzeydoğusundan 3, 5 ve 7'yi taşıyan bir parça koptu ve kuzeye, Yeni Mor Okyanusu'na doğru "
             "yola çıktı. Yeni Mor Okyanusu'nun kuzey kenarı İnce Şerit'in altına dalmaya başladı ve 2'nin güney "
             "kenarında And tipi bir volkan sırası yükseldi."),
         "olaylar": [
-            (195, "Batı yarığı", "1 ile 4'ün batısında kıta yarılır; kısa bir bazalt evresi."),
+            (195, "Batı yarığı", "Batı Kıtası eski Ulu dikişinin batısından 1 ile 4'ten ayrılır; kısa bir bazalt evresi."),
             (185, "Batı Okyanusu", "Okyanus kabuğu oluşur; batı kıyıları edilgen kenar."),
             (170, "Yeni Mor dalması", "Yeni Mor Okyanusu İnce Şerit'in altına dalar; 2'nin güneyinde volkan yayı."),
             (160, "Güney Okyanusu açılır", "Güney Kıtası 4'ten ayrılır."),
@@ -266,7 +279,7 @@ DONEMLER = [
             (32, "Doğu iç deniz kuşatılır", "Yeni Mor Okyanusu'nun kalıntısı iç denizde kapana kısılır."),
             (30, "Derin Göl Yarığı", "2'nin içinde çarpışmanın uzak etkisiyle kuzeydoğu güneybatı uzanan yarık açılır."),
             (28, "Uzak Sıra ve Kum Havzası", "Eski dikişler boyunca yeniden yükselme; arada çöküntü havzası."),
-            (26, "Kaçış Bloğu", "2'nin güneydoğu köşesi Büyük Kaçış Fayı boyunca doğuya kaymaya başlar."),
+            (26, "Kaçış Bloğu", "2'nin güneydoğu köşesi Büyük Kaçış Fayı (bloğun kuzey kenarı, sol yanal; batı kenarında gerilme çöküntüleri) boyunca doğuya, Doğu Hendeği'ne doğru kaymaya başlar; bugüne dek yaklaşık 300 km."),
         ],
     },
     {
@@ -294,8 +307,8 @@ DONEMLER = [
             (8, "Kanalda okyanus kabuğu", "Güneydoğu kanalının kuzeyinde deniz tabanı yayılması."),
             (5, "Sarı Sıradağları hızla yükselir", "Genç, dik, hızla aşınan dağlar; Tayvan benzeri."),
             (4, "Mor Sıradağları bugünkü yüksekliğinde", "En yüksek doruk 6,4 km (atlas çözünürlüğünde 5,5 km), sırt çoğunlukla 4 ile 5 km; arkadaki yayla ortalama 1 km."),
-            (12, "Kaynak eşiği", "Mor çarpışmasının batıya iletilen sıkışması Kaynak Sırası'nın güney ucunu iç deniz kıyısı boyunca yaklaşık "
-                "1 km'lik bir eşik olarak kaldırır; eşik üçgen koyun başında Mor'un batı ucuna kaynaşır. Çanaktan iç denize en alçak geçit yaklaşık "
+            (12, "Kaynak eşiği", "Eşik Bloğu'nun 2'nin kıyısı altına dalan kuzey kenarındaki bindirme kuşağı (Dinar tipi, kıyıya paralel çok sıralı) ve Mor "
+                "çarpışmasının batıya iletilen sıkışması Kaynak Sırası'nın güney ucunu iç deniz kıyısı boyunca yaklaşık 1 km'lik bir eşik olarak kaldırır; eşik üçgen koyun başında Mor'un batı ucuna kaynaşır. Çanaktan iç denize en alçak geçit yaklaşık "
                 "1000 m. Eşik Tuzak Çanağı'nı iç denizden fiziksel olarak ayırır ve çanağın batı lobunu kapalı tutar. Çanağın batısındaki bozkırın asıl "
                 "sebebi eşik değil, denizden uzaklık ve baskın rüzgâr düzenidir (atlas modelinde eşik bozkır payını değiştirmedi)."),
             (6, "Doğu Hendeği dolar", "Doğu Yay Dağları'ndan inen tortu, 3'ün doğu kıyısı önündeki hendeği güneyde doldurur; dalma sürer ama "
@@ -322,7 +335,7 @@ DONEMLER = [
             (0.9, "Büyük buz örtüleri", "Kuzeyde 100 bin yıllık döngüler; Mavi fiyordu derinleşir."),
             (0.02, "Son buzul maksimumu", "Deniz seviyesi 120 m aşağıda; sahanlıklar kara."),
             (0.007, "Boğulmuş vadiler", "Deniz yükselir; 4'ün güney kıyısında dallı girintiler."),
-            (0, "Bugün", "İki etkin çarpışma, bir yanal fay, bir yay ardı gerilmesi, bir yarık."),
+            (0, "Bugün", "İki etkin çarpışma (Mor, Sarı), iki yanal fay (Kanal Fayı, Büyük Kaçış Fayı), üç dalma (Doğu Hendeği, Ada Hendeği, Eşik), bir yay ardı gerilmesi (6), bir yarık (Güneydoğu Kanalı)."),
         ],
     },
 ]
@@ -412,21 +425,31 @@ _EK = {
     "Köz orojeni ve Büyük Birlik": [(380, "Orta yay volkanları", "1'in güney kenarında volkan yayı."),
                                     (335, "Köz ofiyolitleri", "Orta Okyanus tabanından dilimler 4'e bindirilir."),
                                     (300, "Köz granitleri", "Çarpışma sonrası granitler; bugünkü Köz Masifleri.")],
-    "Mor kaması ve İnce Şerit": [(230, "Yeni Mor sırtı hızlanır", "Şerit kuzeye yılda 9 cm'ye varan hızla ilerler."),
+    "Mor kaması ve İnce Şerit": [(215, "Kuzey kenar dalması", "Büyük Okyanus'un tabanı Kuzey Kıtası'nın kuzey kenarının altına güneye dalar; kuzey kıyısında küçük bir volkan yayı (bugün aşınmış, buzulla kazınmış)."),
+                                 (230, "Yeni Mor sırtı hızlanır", "Şerit kuzeye yılda 9 cm'ye varan hızla ilerler."),
                                  (220, "Şerit önü yayı", "Şerit'in önündeki okyanus içi yay, Şerit'le birlikte 2'ye eklenir."),
                                  (205, "Çarpışma sonrası tuz havzaları", "2'nin güneyinde kapalı havzalarda kalın tuz.")],
-    "Büyük Birlik'in parçalanması": [(180, "Batı kıyı havzaları", "Batı Okyanusu kıyısında tuz ve organik çamur birikir."),
+    "Büyük Birlik'in parçalanması": [(160, "Kutup sırtı kıyıya varır", "Büyük Okyanus ile Kutup Levhası arasındaki sırt kuzey kenarın hendeğine varır; dalma durur, açıktaki okyanus tabanı Kuzey Levhası'na geçer, Kutup Levhası kuzeye yavaşça uzaklaşır (Kutup Sırtı)."),
+                                     (165, "Batı Hendeği", "Büyük Okyanus, Batı Okyanusu'nun batı kenarının altına doğuya dalmaya başlar; uzak batıda okyanus içi yay."),
+                                     (180, "Batı kıyı havzaları", "Batı Okyanusu kıyısında tuz ve organik çamur birikir."),
                                      (155, "Kireçtaşı platformları", "Yeni Mor Okyanusu kıyılarında sığ deniz platformları."),
-                                     (140, "Güney sırt atlaması", "Güney Okyanusu sırtı yön değiştirir; küçük bir kıta parçası batıya sürüklenir (çerçeve dışında).")],
-    "Makas açılması": [(125, "Batı körfezi tuzları", "Dar açılan körfezde tuz birikir."),
+                                     (140, "Güney sırt atlaması", "Güney Okyanusu sırtı yön değiştirir; Güney Kıtası'nın kuzey kenarından küçük bir kıta parçası kopar, bugün Güney Okyanusu'nda batık bir sırttır (Kopuk Sırt).")],
+    "Makas açılması": [(90, "Doğu Sırtı", "Büyük Okyanus'un doğusunda yeni bir sırt açılır; batı kanadı Doğu Okyanusu Levhası olur ve kıtaya doğru hızla (bugün yılda 6,5 cm) ilerler."),
+                       (125, "Batı körfezi tuzları", "Dar açılan körfezde tuz birikir."),
                        (105, "Aşırı incelme", "Batı iç denizin batısında manto yüzeye yaklaşır; kıta kabuğu 10 km'nin altına iner.")],
-    "Kuzeye koşu": [(70, "Yeni Mor ofiyolitleri", "Okyanus kabuğu dilimleri 3'ün kuzey kenarına bindirilir; bugün Mor Sıradağları'nın güney yamacında."),
+    "Kuzeye koşu": [
+                    (70, "Yeni Mor ofiyolitleri", "Okyanus kabuğu dilimleri 3'ün kuzey kenarına bindirilir; bugün Mor Sıradağları'nın güney yamacında."),
                     (62, "Sıcak nokta izi", "3 ayrıldıktan sonra sıcak nokta okyanus tabanında deniz altı dağları dizer.")],
     "Mor çarpışması": [(42, "Ön ova çöker", "3'ün kuzeyi sıradağın yükü altında esner; Mor Ön Ovası oluşur."),
                        (38, "Doğu Düğümü", "Doğu köşede sıkışma düğümü; nehirler keskin dirsekler yapar."),
-                       (40, "Uzun Yarımada çarpışması", "7'yi oluşturacak kıta parçası 5'in doğu kenarına çarpar; ikisinin arasında platonun doğu ucu boyunca kuzey güney bir sıra yükselir (Ural benzeri çarpışma kuşağı)."),
+                       (40, "Uzun Yarımada çarpışması", "7'yi oluşturacak kıta parçası (Yarımada parçası: Doğu Parça ile 150 MYÖ'de Güney Kıtası'ndan kopan küçük bir kıta dilimi) 5'in doğu kenarına çarpar; ikisinin arasında platonun doğu ucu boyunca kuzey güney bir sıra yükselir (Ural benzeri çarpışma kuşağı)."),
                        (30, "Eski sıra aşınır", "Çarpışma durur; sıra uzun aşınmayla bugünkü alçak ve geniş haline iner (plato yüksekliğinin en çok 250 ile 300 m üstü). 22 MYÖ'de 5 kopar, 20 MYÖ'de kanal fayı 5'in güney ucunu keser ve 7 olarak kuzeybatıya kayar; sıra 7 ile 5 arasındaki eski dikiş olarak kalır.")],
-    "İç deniz evresi": [(15, "Güney kubbesi", "Ekvator kuşağındaki kara (4'ün ve 3'ün güneyi, 5, 7) geniş bir manto kabarmasının üstünde yaklaşık 500 m yükselir; kıyılar basamaklı kalır, içeri yayla olur (Afrika ve Brezilya yaylaları benzeri)."),
+    "İç deniz evresi": [(25, "Eşik Bloğu kopar", "6 güneye çekilirken 2'nin güney kenarındaki ince kıta kabuğundan bir şerit ayrılır; arasında sığ yay ardı havzası açılır."),
+                        (18, "Eşik Bloğu itilir", "Mor sıkışmasının batıya iletilen kısmı bloğu kuzeybatıya iter; blok saat yönünün tersine yavaşça döner (Adria benzeri), yılda 1 cm'den az."),
+                        (15, "Eşik dalması", "Eşik Bloğu'nun kuzey kenarı 2'nin kıyısı altına girer; kıyıya paralel 3 ile 5 dar sıra (Dinar benzeri), doğuda yüksek, batıya incelir."),
+                        (10, "Eşik ön oluğu", "Sıra ile blok arasında dar ön havza çöker, tortuyla dolup kıyı ovası olur (Po Ovası benzeri)."),
+                        (8, "Eşik batı ucu söner", "Blok batıda dalmaz, kopar ve geri çekilir; sıra batıya alçalan dağınık tepelerle kıyıda biter (Apenin benzeri)."),
+                        (15, "Güney kubbesi", "Ekvator kuşağındaki kara (4'ün ve 3'ün güneyi, 5, 7) geniş bir manto kabarmasının üstünde yaklaşık 500 m yükselir; kıyılar basamaklı kalır, içeri yayla olur (Afrika ve Brezilya yaylaları benzeri)."),
                         (12, "Ada Bloğu bağımsızlaşır", "6 kendi hareketi olan bir mikro levha olur."),
                         (3, "Kanal çekme havzaları", "Kanal fayı boyunca derin, dik kenarlı havzalar.")],
     "Buzul çağları ve bugün": [(1.5, "Dağ buzulları", "Mor Sıradağları'nda vadi buzulları ve moren setleri."),
@@ -435,3 +458,130 @@ _EK = {
 }
 for _D in DONEMLER:
     _D["olaylar"] = sorted(_D["olaylar"] + _EK.get(_D["ad"], []), key=lambda q: -q[0])
+
+# =============================================================================================
+# 18 Aralık: tam geri kurgu ve bugünkü küresel levhalar (atlas için). Bütün alt bloklar, okyanuslar, sınırlar.
+# Uzaklıklar km (doğu, kuzey); "seçimim" yazanlar hikâyede sayısı olmayan, tutarlı olsun diye benim seçtiğim değerlerdir.
+# =============================================================================================
+
+# Alt bloklar. ust: atlas_tektonik_son/bloklar/parcalar_8k.png'deki parça (1 kuzeybatı, 2 kuzeydoğu, serit, 3 doğu dil, 4 güneybatı, 5, 6, 7, kopru);
+# kimlik: alt_parcalar_8k.png değeri; dogum: kabuğun oluşumu (MYÖ; daha eskide çizilmez); birlesme: üst parçaya kaynaştığı yaş;
+# goreli: birleşmeden önceki konumu, birleşme konumuna göre (yaş, doğu km, kuzey km), şematik (seçimim).
+ALT_BLOKLAR = {
+    "ak":           dict(kimlik=11, ad="Ak Kalkan çekirdeği", ust="1", dogum=3400, birlesme=3400, goreli=[], olay="3400 Ak Kalkan çekirdeği"),
+    "ak_guney":     dict(kimlik=12, ad="Ak güney eklentisi", ust="1", dogum=1950, birlesme=1850, goreli=[(1850, 0, 0), (1900, 0, -600), (1950, 0, -1000)], olay="1850 Ak Kalkan güney eklentisi"),
+    "ulu":          dict(kimlik=13, ad="Ulu kuşağı (Batı Kıtası'nın 1'e kaynaşmış kenarı)", ust="1", dogum=1300, birlesme=1100, goreli="bati_kita", olay="1300 Batı Kıtası yaklaşır; 1100 Ulu Dağlar orojeni"),
+    "ata_ofiyolit": dict(kimlik=14, ad="Ata ofiyolit dilimi", ust="1", dogum=490, birlesme=490, goreli=[], olay="490 Ata ofiyoliti"),
+    "boz":          dict(kimlik=22, ad="Boz Kalkan", ust="2", dogum=3100, birlesme=3100, goreli=[], olay="3100 Boz Kalkan"),
+    "kir":          dict(kimlik=21, ad="Kır Çekirdeği", ust="2", dogum=2700, birlesme=2000, goreli=[(2000, 0, 0), (2050, 0, -500), (2100, 0, -1200), (2400, 0, -2500), (2700, 300, -3500)], olay="2000 Kaynak dikişi"),
+    "bati_ek":      dict(kimlik=23, ad="Batı eklentileri (Mavi yayı ve mikro kıtası)", ust="2", dogum=500, birlesme=445, goreli=[(445, 0, 0), (470, -500, 0), (500, -1100, 50)], olay="500 Ata dalması başlar; 470 Yay eklenmesi; 445 Mikro kıta eklenmesi"),
+    "kacis":        dict(kimlik=24, ad="Kaçış Bloğu", ust="2", dogum=3100, birlesme=3100, goreli=[], olay="26 Kaçış Bloğu", kayma=[(0, 0, 0), (26, -310, 0)]),
+    "kizil":        dict(kimlik=41, ad="Kızıl Kalkan çekirdeği", ust="3", dogum=2900, birlesme=2900, goreli=[], olay="2900 Kızıl Kalkan; 66 Kızıl Basamaklar örtüsü"),
+    "kizil_kenar":  dict(kimlik=42, ad="Kızıl kenar orojeni", ust="3", dogum=1800, birlesme=1800, goreli=[], olay="1800 Kızıl kenar orojeni"),
+    "yeni_mor_ofiyolit": dict(kimlik=43, ad="Yeni Mor ofiyolit dilimi", ust="3", dogum=70, birlesme=70, goreli=[], olay="70 Yeni Mor ofiyolitleri"),
+    "yay_temeli":   dict(kimlik=51, ad="Kuzey yay temeli (Güney yayı)", ust="4", dogum=400, birlesme=370, goreli=[(370, 0, 0), (385, 0, -500), (400, 100, -1000)], olay="370 Güney yayı eklenir"),
+    "koz":          dict(kimlik=52, ad="Köz mikro kıtası", ust="4", dogum=400, birlesme=345, goreli=[(345, 0, 0), (360, 0, -700), (400, 200, -1800)], olay="345 Köz mikro kıtası"),
+    "koz_ofiyolit": dict(kimlik=53, ad="Köz ofiyolit kuşağı", ust="4", dogum=335, birlesme=335, goreli=[], olay="335 Köz ofiyolitleri"),
+}
+# Bölünmeyen parçalar ve yalnız geri kurguda görünen bloklar
+TEK_BLOKLAR = {
+    "serit": dict(kimlik=3, ad="İnce Şerit", dogum=400, olay="270 kopar, 210 2'ye yapışır"),
+    "orta":  dict(kimlik=6, ad="Orta Blok (5)", dogum=400, olay="150 Doğu Parça ile kopar, 22 3'ten ayrılır"),
+    "ada":   dict(kimlik=7, ad="Ada Bloğu (6)", dogum=370, olay="370 yay temelinin parçası, 18 4'ten kopar"),
+    "uzun":  dict(kimlik=8, ad="Uzun Yarımada Bloğu (7)", dogum=400, olay="40 5'e çarpar, 20 kanal fayıyla kesilir"),
+    "kopru": dict(kimlik=9, ad="Köprü Kıstağı", dogum=3, olay="3 Köprü Kıstağı kapanır"),
+}
+# Hikâyede adı geçen, bugün haritada karası olmayan bloklar (şematik çokgen, kodda kurulur)
+SEMATIK_BLOKLAR = {
+    "bati_kita":  dict(kimlik=61, ad="Batı Kıtası (bugün batık Batı Platosu)", dogum=1300, genislik_km=650,
+                       # 1100 ile 190 arası 1'in batısına yapışık; 190'dan sonra Batı Okyanusu Levhası'yla batıya (bugün 4440 km; 2,4 cm/yıl)
+                       yaklasma=[(1100, 0, 0), (1150, -300, 0), (1300, -1500, -200)], kopma=190, bugun_bati_km=4440),
+    "guney_kita": dict(kimlik=62, ad="Güney Kıtası (bugün çoğu batık)", dogum=2900, guney_kenar_y=1700),
+    "esik":       dict(kimlik=64, ad="Eşik Bloğu (çoğu sığ deniz altında)", dogum=25,
+                       # bugünkü çokgen 16k pikseli; geri kurguda 2'ye göre (yaş, doğu km, kuzey km)
+                       cokgen_16k=[(7760, 2590), (7900, 2570), (8050, 2575), (8095, 2610), (8080, 2690), (8000, 2760), (7880, 2790), (7790, 2760), (7755, 2680)],
+                       goreli=[(0, 0, 0), (15, 0, -60), (18, 30, -90), (25, 60, 140)]),
+}
+# 1. parçanın (Ak, Ak güney, Ulu, Ata ofiyolit) 2'ye göre derin zaman konumu (yaş, doğu km, kuzey km); 430 MYÖ'den gençte sıfır
+DERIN_1 = [(430, 0, 0), (445, -300, 0), (470, -1000, -100), (500, -1900, -150), (540, -3000, -200), (600, -2900, -200), (700, -1600, -100),
+           (750, -400, 0), (800, 0, 0), (1000, 0, 0), (1100, -300, -200), (1500, -3000, -1000), (2000, -5000, -1500), (3400, -6000, -500)]
+# Güney Kıtası ve ona bağlı bloklar (3, şerit, 5, 7) için 400 MYÖ'den eskide ek öteleme (yaş, doğu km, kuzey km)
+DERIN_GK = [(400, 0, 0), (520, 0, 0), (600, 0, 1000), (750, 0, 3000), (800, 0, 4200), (1000, 0, 4200), (1500, 2000, 2500), (2000, 3000, 1500), (2900, 4000, 0)]
+
+# Okyanuslar (geri kurgu): ad, açılış, kapanış (MYÖ), iki yakası (blok anahtarları), dalma [(başlangıç MYÖ, üstteki yaka "A" ya da "B")], sırt (başlangıç, bitiş)
+OKYANUSLAR = [
+    dict(ad="Kaynak Okyanusu", acilis=2700, kapanis=2000, A=["boz"], B=["kir"], dalma=[(2100, "A")], sirt=(2700, 2150)),
+    dict(ad="Ata Okyanusu", acilis=790, kapanis=430, A=["ak", "ak_guney", "ulu", "ata_ofiyolit"], B=["boz", "kir", "bati_ek"], dalma=[(500, "B")], sirt=(750, 500)),
+    dict(ad="Orta Okyanus", acilis=780, kapanis=320, A=["ak", "ak_guney", "boz", "kir", "yay_temeli", "koz"], B=["guney_kita"], dalma=[(390, "A")], sirt=(780, 400)),
+    dict(ad="Mor Okyanusu (kama)", acilis=320, kapanis=270, A=["boz", "kir", "kacis"], B=["guney_kita", "serit"], dalma=[], sirt=None),
+    dict(ad="Eski Mor Okyanusu", acilis=270, kapanis=210, A=["boz", "kir", "kacis"], B=["serit"], dalma=[(240, "A")], sirt=None),
+    dict(ad="Yeni Mor Okyanusu", acilis=270, kapanis=32, A=["serit", "boz", "kacis"], B=["guney_kita", "kizil", "kizil_kenar"], dalma=[(170, "A")], sirt=(270, 90)),
+    dict(ad="Batı Okyanusu", acilis=190, kapanis=0, A=["ak", "ak_guney", "ulu", "yay_temeli", "koz"], B=["bati_kita"], dalma=[], sirt=(190, 0)),
+    dict(ad="Güney Okyanusu", acilis=160, kapanis=0, A=["yay_temeli", "koz", "koz_ofiyolit", "kizil_kenar", "orta", "uzun"], B=["guney_kita"], dalma=[], sirt=(160, 0)),
+    dict(ad="Batı iç deniz (makas havzası)", acilis=130, kapanis=0, A=["ak_guney"], B=["yay_temeli", "ada"], dalma=[], sirt=(120, 85)),
+    dict(ad="Güneydoğu Kanalı", acilis=22, kapanis=0, A=["kizil_kenar"], B=["orta"], dalma=[], sirt=(8, 0)),
+]
+# Sınır zaman çizelgesi: ad, tür, yakalar, başlangıç, bitiş (MYÖ; 0 = bugün etkin), dayanak olay
+SINIR_CIZELGESI = [
+    ("Kaynak dalması ve dikişi", "dalma → kıta çarpışması", "Kaynak Okyanusu / Boz Kalkan; Kır / Boz", 2100, 2000, "2100 Kaynak dalması; 2000 Kaynak dikişi"),
+    ("Ak güney yayı", "dalma → eklenme", "Ak Kalkan / yay kabuğu", 1950, 1850, "1850 Ak Kalkan güney eklentisi"),
+    ("Kızıl kenar orojeni", "eklenme", "Kızıl Kalkan / çevresi", 1850, 1800, "1800 Kızıl kenar orojeni"),
+    ("Ulu dikişi", "kıta çarpışması", "1 / Batı Kıtası", 1100, 1050, "1100 Ulu Dağlar orojeni"),
+    ("Ata yarığı ve sırtı", "ayrılma", "1 / 2", 800, 500, "800 Ata yarığı; 750 Ata Okyanusu"),
+    ("Ata dalması", "dalma", "Ata Okyanusu / 2", 500, 430, "500 Ata dalması başlar"),
+    ("Mavi dikişi", "kıta çarpışması", "1 / 2", 430, 410, "430 1 ile 2 çarpışır; 410 yanal faylar"),
+    ("Orta Okyanus dalması", "dalma", "Orta Okyanus / 1", 390, 320, "390 Orta Okyanus dalması"),
+    ("Köz dikişi", "kıta çarpışması", "Kuzey Kıtası (4'ün yay temeli) / Köz mikro kıtası, Güney Kıtası", 345, 300, "345 Köz mikro kıtası; 320 Güney Kıtası çarpışması"),
+    ("Eski Mor dalması", "dalma", "Eski Mor Okyanusu / 2", 240, 210, "240 Eski Mor dalması"),
+    ("Yeni Mor sırtı", "ayrılma", "İnce Şerit / Güney Kıtası", 270, 90, "270 İnce Şerit kopar; 230 sırt hızlanır"),
+    ("Şerit dikişi", "kıta çarpışması", "İnce Şerit / 2", 210, 200, "210 Şerit çarpışması"),
+    ("Kuzey kenar dalması", "dalma", "Büyük Okyanus / Kuzey Kıtası", 215, 160, "215 Kuzey kenar dalması; 160 Kutup sırtı kıyıya varır"),
+    ("Kutup Sırtı", "ayrılma", "Kuzey / Kutup", 160, 0, "160 Kutup sırtı kıyıya varır"),
+    ("Batı Sırtı", "ayrılma", "Kuzey / Batı Okyanusu", 190, 0, "195 Batı yarığı; 185 Batı Okyanusu"),
+    ("Batı Hendeği", "dalma", "Büyük Okyanus / Batı Okyanusu", 165, 0, "165 Batı Hendeği"),
+    ("Yeni Mor dalması", "dalma", "Yeni Mor Okyanusu / İnce Şerit (2)", 170, 50, "170 Yeni Mor dalması"),
+    ("Güney Sırtı", "ayrılma", "Kuzey (4), Doğu Dil, Orta, Uzun / Güney Okyanusu", 160, 0, "160 Güney Okyanusu açılır; 140 sırt atlaması"),
+    ("Doğu Parça yarığı", "ayrılma", "Doğu Parça (3, 5, 7) / Güney Kıtası", 150, 140, "150 Doğu Parça kopar"),
+    ("Makas yarığı", "ayrılma (dönen)", "1 / 4 ve 6", 130, 85, "130 Makas yarığı; 85 dönüş durur"),
+    ("Köprü sıkışması", "kıta çarpışması (küçük)", "1 / 4 (kara köprüsü)", 95, 55, "95 Köprü sıkışması; 55 zirve"),
+    ("Doğu Sırtı", "ayrılma", "Doğu Okyanusu / Büyük Okyanus", 90, 0, "90 Doğu Sırtı"),
+    ("Doğu Hendeği", "dalma", "Doğu Okyanusu / Doğu Dil, Kaçış, Kuzey", 60, 0, "60 Doğu dalması; 6 hendek dolar"),
+    ("Mor çarpışması", "kıta çarpışması", "Doğu Dil / Kuzey (İnce Şerit)", 50, 0, "50 doğu ucunda ilk temas; 35 batı ucu kapanır"),
+    ("Uzun Yarımada dikişi", "kıta çarpışması (eski)", "Yarımada parçası / 5", 40, 30, "40 Uzun Yarımada çarpışması; 30 eski sıra aşınır"),
+    ("Büyük Kaçış Fayı", "yanal (sol)", "Kaçış Bloğu / Kuzey", 26, 0, "26 Kaçış Bloğu"),
+    ("Ada Hendeği", "dalma", "Doğu Havza / Ada Bloğu", 25, 0, "25 Ada Hendeği"),
+    ("Eşik yay ardı havzası", "ayrılma", "Eşik Bloğu / 2", 25, 18, "25 Eşik Bloğu kopar"),
+    ("Eşik dalması", "dalma (yavaş)", "Eşik Bloğu / Kuzey (2)", 15, 0, "15 Eşik dalması; 12 Kaynak eşiği"),
+    ("Güneydoğu Kanalı", "ayrılma", "Doğu Dil / Orta Blok", 22, 0, "22 5 kopar; 8 kanalda okyanus kabuğu"),
+    ("Kanal Fayı", "yanal", "Orta Blok / Uzun Yarımada", 20, 0, "20 Kanal Fayı ve 7"),
+    ("Ada yay ardı ayrılması", "ayrılma", "Kuzey / Ada Bloğu", 18, 0, "18 6, 4'ten kopar"),
+    ("Sarı dalması ve çarpışması", "dalma → kıta çarpışması", "Orta Blok / Kuzey (4)", 14, 0, "14 Sarı yayı; 8 Sarı çarpışması"),
+    ("Köprü Kıstağı", "kapanma (tortu ve sıkışma)", "1 / 4", 3, 0, "3 Köprü Kıstağı kapanır"),
+]
+# Bugünkü levhalar (küresel). hiz: (pusula açısı, cm/yıl) Kuzey Levhası'na göre, tohumdaki vektör; donme: derece/My, saat yönünün tersi +.
+# atlas_ad: atlasın kullandığı ad (aynı kimlik 1 ile 11). Kaçış ve Eşik yeni (12, 13).
+BUGUN_LEVHALAR = [
+    dict(kimlik=1, ad="Kuzey Levhası", hiz=(None, 0.0), donme=0.0, kabuk="kıta ve okyanus", renk=(214, 170, 110)),
+    dict(kimlik=2, ad="Doğu Dil Levhası", hiz=(0, 1.8), donme=0.3, kabuk="kıta", renk=(120, 190, 110)),
+    dict(kimlik=3, ad="Orta Blok", hiz=(270, 2.8), donme=-0.2, kabuk="kıta", renk=(200, 120, 200)),
+    dict(kimlik=4, ad="Uzun Yarımada Bloğu", hiz=(315, 4.6), donme=0.0, kabuk="kıta", renk=(240, 230, 120)),
+    dict(kimlik=5, ad="Ada Bloğu", hiz=(180, 0.7), donme=0.0, kabuk="kıta", renk=(240, 150, 70)),
+    dict(kimlik=6, ad="Doğu Havza Levhası", hiz=(270, 0.5), donme=0.0, kabuk="okyanus (Yeni Mor kalıntısı)", renk=(90, 160, 210)),
+    dict(kimlik=7, ad="Doğu Okyanusu Levhası", hiz=(270, 6.5), donme=0.0, kabuk="okyanus", tohum=(25.0, 62.0), renk=(70, 90, 190)),
+    dict(kimlik=8, ad="Batı Okyanusu Levhası", hiz=(270, 2.4), donme=0.0, kabuk="okyanus (batık Batı Platosu)", tohum=(25.0, -85.0), renk=(60, 120, 150)),
+    dict(kimlik=9, ad="Kutup Levhası", hiz=(0, 0.6), donme=0.0, kabuk="okyanus", tohum=(76.0, 0.0), renk=(120, 120, 190)),
+    dict(kimlik=10, ad="Güney Okyanusu Levhası", hiz=(180, 1.5), donme=0.0, kabuk="okyanus (batık Güney Kıtası)", tohum=(-45.0, 0.0), renk=(90, 140, 120)),
+    dict(kimlik=11, ad="Büyük Okyanus Levhası", hiz=(34, 1.8), donme=0.0, kabuk="okyanus", tohum=(0.0, 135.0), renk=(100, 110, 170)),
+    dict(kimlik=12, ad="Kaçış Bloğu", hiz=(90, 1.2), donme=0.0, kabuk="kıta", renk=(230, 90, 140)),
+    dict(kimlik=13, ad="Eşik Bloğu", hiz=(315, 0.3), donme=0.3, kabuk="ince kıta (çoğu sığ deniz)", renk=(150, 200, 200)),
+]
+# Bugünkü okyanus sırtları ve hendekleri (küresel; seçimim, hikâyedeki yaş ve hızlardan): kıyıya uzaklık km ya da sabit enlem
+OKYANUS_GEOMETRI = dict(
+    bati_sirt_km=2280,            # 190 My × 1,2 cm/yıl yarı hız
+    bati_hendek_km=5600,          # Batı Kıtası'nın (4440 km) ötesi
+    kutup_sirt_km=500,            # 160 MYÖ'de kıyıya varan sırt, sonra 0,3 cm/yıl yarı hız
+    guney_sirt_km=2400,           # sırt 4'ün kıyısından 2400 km; Güney Kıtası 160 MYÖ'den beri yaklaşık 6900 km güneye gitti (asimetrik açılma, seçimim)
+    dogu_sirt_km=3000,            # hendekten; Doğu Okyanusu tabanı hendekte yaklaşık 80 My (Doğu Sırtı 90 MYÖ)
+    uzak_kutup_enlem=63.0,        # uzak yarıkürede Kutup / Büyük Okyanus sınırı (Kutup Hendeği)
+    uzak_guney_enlem=-36.0,       # uzak yarıkürede Güney / Büyük Okyanus sırtı
+)

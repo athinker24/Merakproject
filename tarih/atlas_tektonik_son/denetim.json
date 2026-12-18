@@ -1,0 +1,382 @@
+{
+ "blok_sayisi": 22,
+ "kimlikler_tekil": true,
+ "kara_px_parca": 1072267,
+ "kara_px_alt_blok": 1072267,
+ "alt_blok_parca_esit": true,
+ "rasterde_olup_belgede_olmayan": [],
+ "belgede_olup_rasterde_olmayan": [
+  61,
+  62,
+  64
+ ],
+ "alt_blok_ust_parca_px": {
+  "3": {
+   "3": 86035
+  },
+  "6": {
+   "6": 36434
+  },
+  "7": {
+   "7": 25937
+  },
+  "8": {
+   "8": 11902
+  },
+  "9": {
+   "9": 748
+  },
+  "11": {
+   "1": 130927
+  },
+  "12": {
+   "1": 75713
+  },
+  "13": {
+   "1": 16479
+  },
+  "14": {
+   "1": 3256
+  },
+  "21": {
+   "2": 71664
+  },
+  "22": {
+   "2": 188414
+  },
+  "23": {
+   "2": 20388
+  },
+  "24": {
+   "2": 13656
+  },
+  "41": {
+   "4": 57416
+  },
+  "42": {
+   "4": 125725
+  },
+  "43": {
+   "4": 4321
+  },
+  "51": {
+   "5": 90135
+  },
+  "52": {
+   "5": 99785
+  },
+  "53": {
+   "5": 13332
+  }
+ },
+ "levha_sayisi": 13,
+ "tuval_boyut": [
+  2048,
+  4096
+ ],
+ "tuval_sifir_px": 0,
+ "tuvalde_olup_belgede_olmayan_levha": [],
+ "belgede_olup_tuvalde_olmayan_levha": [],
+ "levha8k_sifir_px": 0,
+ "levha8k_kara_dagilimi": {
+  "1": 796876,
+  "12": 13656,
+  "2": 187462,
+  "5": 25937,
+  "3": 36434,
+  "4": 11902
+ },
+ "taban_yasi_kod_px": {
+  "255_kita": 560210,
+  "254_batik_kita": 318034,
+  "253": 0,
+  "okyanus": 7510364,
+  "okyanus_en_yasli_my": 230
+ },
+ "sinir_sayisi": 29,
+ "sinir_uyum": [
+  {
+   "levhalar": [
+    "Güney Okyanusu Levhası",
+    "Büyük Okyanus Levhası"
+   ],
+   "uzunluk_km": 26335,
+   "tur": "ayrılma ve dalma",
+   "uyum": 0.99
+  },
+  {
+   "levhalar": [
+    "Kuzey Levhası",
+    "Batı Okyanusu Levhası"
+   ],
+   "uzunluk_km": 11428,
+   "tur": "ayrılma",
+   "uyum": 1.0
+  },
+  {
+   "levhalar": [
+    "Batı Okyanusu Levhası",
+    "Büyük Okyanus Levhası"
+   ],
+   "uzunluk_km": 11190,
+   "tur": "dalma",
+   "uyum": 0.96
+  },
+  {
+   "levhalar": [
+    "Doğu Okyanusu Levhası",
+    "Büyük Okyanus Levhası"
+   ],
+   "uzunluk_km": 11133,
+   "tur": "ayrılma",
+   "uyum": 1.0
+  },
+  {
+   "levhalar": [
+    "Kuzey Levhası",
+    "Kutup Levhası"
+   ],
+   "uzunluk_km": 6163,
+   "tur": "ayrılma",
+   "uyum": 0.92
+  },
+  {
+   "levhalar": [
+    "Doğu Dil Levhası",
+    "Doğu Okyanusu Levhası"
+   ],
+   "uzunluk_km": 5304,
+   "tur": "dalma",
+   "uyum": 0.81
+  },
+  {
+   "levhalar": [
+    "Kuzey Levhası",
+    "Güney Okyanusu Levhası"
+   ],
+   "uzunluk_km": 5012,
+   "tur": "ayrılma",
+   "uyum": 0.98
+  },
+  {
+   "levhalar": [
+    "Kutup Levhası",
+    "Büyük Okyanus Levhası"
+   ],
+   "uzunluk_km": 4922,
+   "tur": "dalma",
+   "uyum": 0.9
+  },
+  {
+   "levhalar": [
+    "Batı Okyanusu Levhası",
+    "Güney Okyanusu Levhası"
+   ],
+   "uzunluk_km": 4890,
+   "tur": "yanal ve ayrılma (seçimim)",
+   "uyum": 0.69
+  },
+  {
+   "levhalar": [
+    "Kuzey Levhası",
+    "Doğu Dil Levhası"
+   ],
+   "uzunluk_km": 4417,
+   "tur": "kıta çarpışması",
+   "uyum": 0.8
+  },
+  {
+   "levhalar": [
+    "Kuzey Levhası",
+    "Doğu Okyanusu Levhası"
+   ],
+   "uzunluk_km": 4371,
+   "tur": "dalma",
+   "uyum": 0.94
+  },
+  {
+   "levhalar": [
+    "Kuzey Levhası",
+    "Orta Blok"
+   ],
+   "uzunluk_km": 4341,
+   "tur": "kıta çarpışması",
+   "uyum": 0.82
+  },
+  {
+   "levhalar": [
+    "Kuzey Levhası",
+    "Ada Bloğu"
+   ],
+   "uzunluk_km": 3519,
+   "tur": "ayrılma (kuzey kolu) ve yanal (yan kolları)",
+   "uyum": 0.73
+  },
+  {
+   "levhalar": [
+    "Doğu Okyanusu Levhası",
+    "Kutup Levhası"
+   ],
+   "uzunluk_km": 3340,
+   "tur": "karışık (seçimim)",
+   "uyum": 0.99
+  },
+  {
+   "levhalar": [
+    "Doğu Dil Levhası",
+    "Doğu Havza Levhası"
+   ],
+   "uzunluk_km": 3243,
+   "tur": "yanal ve yaklaşma",
+   "uyum": 0.81
+  },
+  {
+   "levhalar": [
+    "Doğu Dil Levhası",
+    "Uzun Yarımada Bloğu"
+   ],
+   "uzunluk_km": 3119,
+   "tur": "ayrılma ve yanal",
+   "uyum": 0.72
+  },
+  {
+   "levhalar": [
+    "Batı Okyanusu Levhası",
+    "Kutup Levhası"
+   ],
+   "uzunluk_km": 3116,
+   "tur": "yanal ve ayrılma (seçimim)",
+   "uyum": 0.93
+  },
+  {
+   "levhalar": [
+    "Orta Blok",
+    "Uzun Yarımada Bloğu"
+   ],
+   "uzunluk_km": 2926,
+   "tur": "yanal",
+   "uyum": 0.86
+  },
+  {
+   "levhalar": [
+    "Doğu Okyanusu Levhası",
+    "Güney Okyanusu Levhası"
+   ],
+   "uzunluk_km": 2905,
+   "tur": "yanal ve ayrılma (seçimim)",
+   "uyum": 0.96
+  },
+  {
+   "levhalar": [
+    "Kuzey Levhası",
+    "Doğu Havza Levhası"
+   ],
+   "uzunluk_km": 2154,
+   "tur": "yanal",
+   "uyum": 0.61
+  },
+  {
+   "levhalar": [
+    "Doğu Dil Levhası",
+    "Güney Okyanusu Levhası"
+   ],
+   "uzunluk_km": 1907,
+   "tur": "ayrılma",
+   "uyum": 0.83
+  },
+  {
+   "levhalar": [
+    "Kuzey Levhası",
+    "Kaçış Bloğu"
+   ],
+   "uzunluk_km": 1656,
+   "tur": "yanal ve ayrılma",
+   "uyum": 0.93
+  },
+  {
+   "levhalar": [
+    "Orta Blok",
+    "Doğu Havza Levhası"
+   ],
+   "uzunluk_km": 1639,
+   "tur": "ayrılma ve yanal",
+   "uyum": 0.83
+  },
+  {
+   "levhalar": [
+    "Kuzey Levhası",
+    "Eşik Bloğu"
+   ],
+   "uzunluk_km": 1572,
+   "tur": "dalma (yavaş)",
+   "uyum": 0.88
+  },
+  {
+   "levhalar": [
+    "Ada Bloğu",
+    "Doğu Havza Levhası"
+   ],
+   "uzunluk_km": 1548,
+   "tur": "dalma",
+   "uyum": 0.94
+  },
+  {
+   "levhalar": [
+    "Doğu Okyanusu Levhası",
+    "Kaçış Bloğu"
+   ],
+   "uzunluk_km": 1391,
+   "tur": "dalma",
+   "uyum": 0.87
+  },
+  {
+   "levhalar": [
+    "Doğu Dil Levhası",
+    "Orta Blok"
+   ],
+   "uzunluk_km": 1070,
+   "tur": "ayrılma",
+   "uyum": 0.8
+  },
+  {
+   "levhalar": [
+    "Doğu Havza Levhası",
+    "Eşik Bloğu"
+   ],
+   "uzunluk_km": 798,
+   "tur": "yanal ve ayrılma",
+   "uyum": 0.52
+  },
+  {
+   "levhalar": [
+    "Ada Bloğu",
+    "Eşik Bloğu"
+   ],
+   "uzunluk_km": 579,
+   "tur": "ayrılma ve yanal",
+   "uyum": 1.0
+  }
+ ],
+ "uyum_0_6_alti": [
+  [
+   "Doğu Havza Levhası",
+   "Eşik Bloğu"
+  ]
+ ],
+ "niyetsiz_sinir": [],
+ "uyum_uzunluk_agirlikli": 0.911,
+ "gecmis_yas_sayisi": 91,
+ "gecmis_oge": {
+  "blok": 3489,
+  "hendek": 59,
+  "okyanus": 130,
+  "sirt": 97
+ },
+ "gecmis_tarih_cizgisini_kesen_blok": [],
+ "bugun_eksik_blok": [],
+ "dogumundan_eski_yasta_gorunen": [],
+ "olay_sayisi": 119,
+ "donem_disi_olay": [],
+ "olaysiz_dogum": [],
+ "sorunlar": []
+}
